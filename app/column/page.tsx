@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { COLUMN_ARTICLES } from "@/data/column";
@@ -69,7 +70,7 @@ export default function ColumnPage() {
 
       <div className="py-8 bg-kiji/40 text-center">
         <p className="text-sm text-sumi/60 mb-3">日々の施工レポートはブログで公開しています。</p>
-        <a href="/blog" className="text-sm text-ai hover:underline">ブログ・施工レポートを見る →</a>
+        <Link href="/blog" className="text-sm text-ai hover:underline">ブログ・施工レポートを見る →</Link>
       </div>
 
       <CTASection />

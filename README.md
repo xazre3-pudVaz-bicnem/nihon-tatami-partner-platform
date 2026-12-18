@@ -26,6 +26,7 @@ export const SITE_LINE  = "";  // LINE公式アカウントURL（未設定）
 | フォーム送信先 | フロントのみ（要実装 → README 下部参照）| |
 | プライバシーポリシー制定日 | 2026-06-21（本番公開時に確認）| |
 | 施工事例が実績か対応例か | works-detail.ts の各 status 確認 | |
+| 施工実績の写真（/works の上の区画）の掲載の了承 | 2026-12-18 に1件。写真のお客様の掲載の了承は未確認（断られたら data/partner-works.ts から外す） | |
 | 料金の税込/税別 | price/page.tsx 全行に税込表示済み | |
 
 ---
@@ -90,6 +91,27 @@ async function handleSubmit(e: React.FormEvent) {
   if (res.ok) setSent(true);
 }
 ```
+
+---
+
+## 変更履歴（施工実績の写真 — 2026-12-18）
+
+運営者から「同じ写真を複数サイトに使ってよい」「施工写真は共有して」（2026-12-18）。提携の施工店が施工した現場の写真を、/works の上に「施工実績（実際の工事の写真）」として載せた（施工対応例・施工イメージの30件とは別の区画）。
+
+| 対象 | 変更内容 |
+|------|----------|
+| `data/partner-works.ts` | 新規。施工実績1件（縁あり畳から、縁なし畳（半畳）への変更）。施工前・施工後の写真と説明は、写真で言えることだけ（施工した地域・金額・工期・畳表の素材は書かない。素材が分からないため「琉球畳」とは書かない） |
+| `components/ui/PartnerWorks.tsx` | 新規。施工前・施工後の写真を並べる区画。「提携施工店の施工」という札は付けず、提携の施工店の施工であることを説明文に書く |
+| `app/works/page.tsx` | 冒頭の下に施工実績の区画を追加（title・description・h1・構造化データは変えていない） |
+| `public/images/nihon-tatami/jisseki/` | 施工前・施工後の写真（幅1200px の webp。位置情報などの埋め込みなし。人・持ち物・窓の外は写っていない） |
+
+同じ日に、次も直した。
+
+| 対象 | 変更内容 |
+|------|----------|
+| `eslint.config.mjs` | 新規。設定ファイルが無く `npm run lint` が動かなかった。ほかの Next.js 16 のサイトと同じ設定（core-web-vitals＋typescript）。`.claude/` は見ない |
+| lint の誤り6件 | `components/layout/Header.tsx`（effect の中の setState 3か所）・`components/ui/AnimatedNumber.tsx`・`app/column/page.tsx`（`<a href="/blog">` → `<Link>`）・`scripts/generate-daily-post.ts`（`let` → `const`）。動きは変えていない。警告18件（使っていない読み込みなど）は残っている |
+| `components/layout/Header.tsx` | スマホで下へスクロールしてからメニューを開くと、ヘッダー（閉じるボタン）が画面の外へ動き、メニューを閉じられなかった。Lenis を止めると html が `overflow: clip` になり、そのとき body に `overflow: hidden` を付けていたため。背面を止める先を html に変えた（Chrome と Safari〔WebKit〕、「動きを減らす」設定のあり・なしで確かめた） |
 
 ---
 

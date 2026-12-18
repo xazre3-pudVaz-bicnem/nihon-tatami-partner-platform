@@ -152,7 +152,7 @@ function todayJST(): string {
 }
 
 function uniqueSlug(desired: string, existing: Set<string>, dateStr: string): string {
-  let slug = desired || `tatami-post-${dateStr}`;
+  const slug = desired || `tatami-post-${dateStr}`;
   if (!existing.has(slug)) return slug;
   let i = 2;
   while (existing.has(`${slug}-${i}`)) i++;

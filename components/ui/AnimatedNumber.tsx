@@ -21,13 +21,9 @@ export default function AnimatedNumber({
   const shouldReduce = useReducedMotion();
   const [count, setCount] = useState(0);
 
+  // 動きを減らす設定のときは、数えずに最後の値を出す（effect の中で setState しない）
   useEffect(() => {
-    if (!isInView) return;
-
-    if (shouldReduce) {
-      setCount(value);
-      return;
-    }
+    if (!isInView || shouldReduce) return;
 
     const startTime = Date.now();
     const timer = setInterval(() => {
@@ -45,7 +41,7 @@ export default function AnimatedNumber({
   return (
     <span ref={ref}>
       {prefix}
-      {count.toLocaleString("ja-JP")}
+      {(isInView && shouldReduce ? value : count).toLocaleString("ja-JP")}
       {suffix}
     </span>
   );

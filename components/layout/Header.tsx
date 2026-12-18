@@ -27,27 +27,34 @@ export default function Header() {
     else if (y < prev - 4 || y <= 200) setHidden(false);
   });
 
+  // 読み込んだ時点のスクロール位置に合わせる（effect の中で直接 setState しない。次の描画の前に1回だけ）
   useEffect(() => {
-    setScrolled(window.scrollY > 56);
+    const frame = requestAnimationFrame(() => setScrolled(window.scrollY > 56));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  // ページ遷移したらメニューを閉じる
-  useEffect(() => {
+  // ページ遷移したらメニューを閉じる（描画の中で前のパスと比べる。React の「props が変わったら state を直す」書き方）
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   // メニューを開いている間は背面のスクロールを止める（Lenis とネイティブの両方）
+  // ヘッダーを出す（setHidden(false)）のは、メニューのボタンを押したとき
+  // 止めるのは html（body にしない）。Lenis を止めると html が overflow: clip になり、そのとき body に overflow: hidden を付けると
+  // body がスクロールの箱になって、sticky のヘッダーがページの先頭（スクロールした分だけ画面の外）へ動き、閉じるボタンが見えなくなる（2026-12-18 に直した）
   useEffect(() => {
+    const root = document.documentElement;
     if (open) {
-      setHidden(false);
       lenis?.stop();
-      document.body.style.overflow = "hidden";
+      root.style.overflow = "hidden";
     } else {
       lenis?.start();
-      document.body.style.overflow = "";
+      root.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
     };
   }, [open, lenis]);
 
@@ -152,7 +159,10 @@ export default function Header() {
             {/* Hamburger（1280px 未満） */}
             <button
               className={`xl:hidden relative w-10 h-10 -mr-2 flex items-center justify-center transition-colors ${solid && !open ? "text-sumi" : "text-white"}`}
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                setOpen((v) => !v);
+                setHidden(false);
+              }}
               aria-label={open ? "メニューを閉じる" : "メニューを開く"}
               aria-expanded={open}
               aria-controls="site-menu"
