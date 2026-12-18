@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { WORKS_DETAIL, WORK_CATEGORIES } from "@/data/works-detail";
 import WorksFilter from "@/components/ui/WorksFilter";
+import PartnerWorks from "@/components/ui/PartnerWorks";
 import CTASection from "@/components/ui/CTASection";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import FaqSection from "@/components/ui/FaqSection";
@@ -85,6 +86,8 @@ export default function WorksPage() {
           </p>
         </div>
       </section>
+
+      <PartnerWorks />
 
       <WorksFilter works={WORKS_DETAIL} categories={WORK_CATEGORIES} />
 
