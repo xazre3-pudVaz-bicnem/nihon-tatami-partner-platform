@@ -262,7 +262,7 @@ export default async function ColumnArticlePage({ params }: Props) {
               <p className="text-xs text-white/60 mb-4 leading-relaxed">
                 畳の張替え・内装工事・原状回復のご相談はお気軽に。現地確認無料。
               </p>
-              <Link href="/contact" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">
+              <Link href="/contact#form" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">
                 無料見積もりを依頼する
               </Link>
             </div>

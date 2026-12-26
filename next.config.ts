@@ -73,6 +73,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // お問い合わせフォームの送信先。葛飾畳店の Vercel には送信の設定（Resend の鍵）が無いため、
+  // 運営会社（株式会社サイプレス）のサイトの受け口へ転送する（リポジトリ cypress の app/api/contact/tatami）。
+  // 手元で試すときは CONTACT_RELAY_ORIGIN に、手元で動かした受け口の URL を入れる
+  async rewrites() {
+    const origin = process.env.CONTACT_RELAY_ORIGIN || "https://www.cypress-all.co.jp";
+    return [{ source: "/api/contact", destination: `${origin}/api/contact/tatami` }];
+  },
   async redirects() {
     return [
       ...MOVED_AREA_PAGES.map((page) => ({

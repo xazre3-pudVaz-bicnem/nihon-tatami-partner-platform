@@ -13,6 +13,7 @@ import {
   subdivisionLabel,
 } from "@/data/areas";
 import { getLocalAreaContent } from "@/data/katsushika-areas";
+import { areaRobots, isIndexedArea } from "@/lib/area-index";
 import AreaPageTemplate from "@/components/templates/AreaPageTemplate";
 
 type Props = { params: Promise<{ prefecture: string; citySlug: string }> };
@@ -39,11 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (isAreaServiceSlug(citySlug)) {
     const service = getAreaService(citySlug)!;
     const scope = pref.schemaType === "City" ? `区内の各${subdivisionLabel(pref)}` : `各${subdivisionLabel(pref)}`;
-    return buildMetadata({
+    return { ...areaRobots(isIndexedArea(prefecture, undefined, citySlug)), ...buildMetadata({
       title: `${pref.name}の${service.name} | ${SITE_NAME}`,
       description: `${pref.name}で${service.name}に対応。${scope}へお伺いします。現地確認・お見積もり無料。素材や枚数により費用は変動します。法人・複数物件もご相談ください。`,
       path: `/area/${prefecture}/${citySlug}`,
-    });
+    }) };
   }
 
   const found = getCity(prefecture, citySlug);
@@ -59,11 +60,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
 
-  return buildMetadata({
+  return { ...areaRobots(isIndexedArea(prefecture, citySlug)), ...buildMetadata({
     title: `${pref.name}${found.city.name}の畳張替え・襖障子・原状回復 | ${SITE_NAME}`,
     description: `${pref.name}${found.city.name}で畳の表替え・新調、襖・障子の張替え、原状回復・内装工事に対応。現地確認・お見積もり無料。法人・複数物件もご相談ください。`,
     path: `/area/${prefecture}/${citySlug}`,
-  });
+  }) };
 }
 
 export default async function CityOrServicePage({ params }: Props) {

@@ -168,7 +168,7 @@ export default function ServicePageTemplate({
               <p className="text-xs text-white/60 mb-4 leading-relaxed">
                 現地確認・お見積もりは無料です。お気軽にご相談ください。
               </p>
-              <Link href="/contact" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">
+              <Link href="/contact#form" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">
                 お問い合わせ →
               </Link>
             </div>

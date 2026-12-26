@@ -84,7 +84,7 @@ export default function FaqPage() {
 
           <div className="mt-8 bg-kiji/40 border border-border p-6 text-center">
             <p className="text-sm text-sumi/70 mb-4">お探しの質問が見つからない場合は、お気軽にお問い合わせください。</p>
-            <a href="/contact" className="inline-block bg-sumi text-white text-sm px-8 py-3 tracking-wider hover:bg-sumi-light transition-colors duration-300">
+            <a href="/contact#form" className="inline-block bg-sumi text-white text-sm px-8 py-3 tracking-wider hover:bg-sumi-light transition-colors duration-300">
               お問い合わせはこちら
             </a>
           </div>

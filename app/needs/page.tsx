@@ -63,7 +63,7 @@ export default function NeedsPage() {
         title="お悩みをご相談ください"
         subtitle="状況をお伝えいただければ、最適な解決策をご提案します。お気軽にどうぞ。"
         primaryLabel="無料で相談する"
-        primaryHref="/contact"
+        primaryHref="/contact#form"
       />
     </>
   );

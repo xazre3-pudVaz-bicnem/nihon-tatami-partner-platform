@@ -307,7 +307,7 @@ export default function ServicesPage() {
               { label: "法人向けサービス", href: "/business" },
               { label: "コラム", href: "/column" },
               { label: "お悩みから探す", href: "/needs" },
-              { label: "お問い合わせ", href: "/contact" },
+              { label: "お問い合わせ", href: "/contact#form" },
             ].map((link) => (
               <Link key={link.href} href={link.href} className="border border-border text-sm text-sumi text-center py-3 hover:border-ai hover:text-ai transition-colors duration-200">
                 {link.label}

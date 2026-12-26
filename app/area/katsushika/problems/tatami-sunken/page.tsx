@@ -415,7 +415,7 @@ export default function TatamiSunkenPage() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-kincya hover:underline">
+              <Link href="/contact#form" className="text-kincya hover:underline">
                 お問い合わせ・無料見積もり →
               </Link>
             </li>

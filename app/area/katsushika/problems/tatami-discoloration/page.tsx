@@ -304,7 +304,7 @@ export default function TatamiDiscolorationPage() {
               <tbody className="divide-y divide-border">
                 <tr>
                   <td className="py-3 pr-6 text-sumi/80">裏返し</td>
-                  <td className="py-3 pr-6 text-sumi/80">2,500円〜</td>
+                  <td className="py-3 pr-6 text-sumi/80">3,300円〜</td>
                   <td className="py-3 text-sumi/60">使用2〜3年程度の畳表に有効</td>
                 </tr>
                 <tr>
@@ -314,7 +314,7 @@ export default function TatamiDiscolorationPage() {
                 </tr>
                 <tr>
                   <td className="py-3 pr-6 text-sumi/80">表替え（和紙畳表）</td>
-                  <td className="py-3 pr-6 text-sumi/80">6,500円〜</td>
+                  <td className="py-3 pr-6 text-sumi/80">8,000円〜</td>
                   <td className="py-3 text-sumi/60">変色しにくく耐久性が高い</td>
                 </tr>
                 <tr>
@@ -376,7 +376,7 @@ export default function TatamiDiscolorationPage() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-kincya hover:underline">
+              <Link href="/contact#form" className="text-kincya hover:underline">
                 お問い合わせ・無料見積もり →
               </Link>
             </li>

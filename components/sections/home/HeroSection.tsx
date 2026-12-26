@@ -12,7 +12,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 function EstimateBadge() {
   return (
     <Link
-      href="/contact"
+      href="/contact#form"
       className="group absolute right-8 bottom-32 z-20 hidden lg:flex h-36 w-36 items-center justify-center anim-fade-in"
       style={d(1800)}
       aria-label="無料見積もりを依頼する"
@@ -100,7 +100,7 @@ export default function HeroSection({ areas }: { areas: string[] }) {
           <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:items-center anim-fade-up" style={d(1400)}>
             <Magnetic>
               <Link
-                href="/contact"
+                href="/contact#form"
                 className="btn-shine group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-kincya px-8 py-4 text-sm text-white tracking-[0.15em] transition-colors duration-300 hover:bg-do"
               >
                 無料で見積もりを相談する
@@ -109,10 +109,10 @@ export default function HeroSection({ areas }: { areas: string[] }) {
             </Magnetic>
             <Magnetic strength={0.2}>
               <Link
-                href="/area/katsushika"
+                href="/price#calc"
                 className="inline-flex w-full sm:w-auto items-center justify-center border border-white/30 px-8 py-4 text-sm text-white tracking-[0.15em] transition-colors duration-300 hover:bg-white/10"
               >
-                葛飾区の対応エリア
+                料金の目安を計算する
               </Link>
             </Magnetic>
           </div>

@@ -81,7 +81,7 @@ export default function ShojiForRyokanPage() {
         },
       ]}
       price={[
-        { service: "障子張替え（普通紙）", price: "1,500円〜/枚", note: "一般客室" },
+        { service: "障子張替え（普通紙）", price: "2,000円〜/枚", note: "一般客室" },
         { service: "障子張替え（強化紙・プラスチック）", price: "2,200円〜/枚", note: "廊下・大広間" },
         { service: "複数客室・継続取引", price: "別途見積もり", note: "枚数・スケジュールにより" },
       ]}

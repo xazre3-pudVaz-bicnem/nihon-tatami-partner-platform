@@ -48,12 +48,12 @@ const faqs = [
   {
     category: "price" as const,
     q: "畳の表替えの費用の目安を教えてください。",
-    a: "裏返し2,500円〜/枚、表替え（い草）4,500円〜/枚、表替え（和紙）6,500円〜/枚、新調15,000円〜/枚が目安です。実際の費用は現地確認後にお見積もりで確定します。",
+    a: "裏返し3,300円〜/枚、表替え（い草）4,500円〜/枚、表替え（和紙）8,000円〜/枚、新調15,000円〜/枚が目安です。実際の費用は現地確認後にお見積もりで確定します。",
   },
   {
     category: "price" as const,
     q: "6畳の表替えはいくらかかりますか？",
-    a: "い草（一般）で6枚×4,500円＝約27,000円〜が目安です。和紙畳なら約39,000円〜、新調なら約90,000円〜が参考値です。枚数・素材・現場状況によって変動します。正確な費用は現地確認後にご案内します。",
+    a: "い草（一般）で6枚×4,500円＝約27,000円〜が目安です。和紙畳なら約48,000円〜、新調なら約90,000円〜が参考値です。枚数・素材・現場状況によって変動します。正確な費用は現地確認後にご案内します。",
   },
   {
     category: "price" as const,
@@ -63,7 +63,7 @@ const faqs = [
   {
     category: "price" as const,
     q: "和紙畳・樹脂畳の費用はい草と比べてどうですか？",
-    a: "和紙畳・樹脂畳の表替えは6,500円〜/枚が目安です。一般い草より高くなりますが、耐久性・耐汚性が高く長期間使用できるため、長い目で見るとコスト差が縮まる場合があります。",
+    a: "表替えは、和紙畳が8,000円〜/枚、樹脂畳が9,000円〜/枚が目安です。一般い草より高くなりますが、耐久性・耐汚性が高く長期間使用できるため、長い目で見るとコスト差が縮まる場合があります。",
   },
   {
     category: "price" as const,
@@ -164,7 +164,7 @@ export default function PriceEstimatePage() {
           </h2>
           <div className="bg-kiji/30 p-5 rounded-sm space-y-4 text-sm text-sumi/80 leading-relaxed">
             <p>
-              裏返し2,500円〜/枚、表替え（い草）4,500円〜/枚、表替え（和紙）6,500円〜/枚、新調15,000円〜/枚が目安です。これらはあくまで目安で、実際の費用は現地確認後にお見積もりで確定します。
+              裏返し3,300円〜/枚、表替え（い草）4,500円〜/枚、表替え（和紙）8,000円〜/枚、新調15,000円〜/枚が目安です。これらはあくまで目安で、実際の費用は現地確認後にお見積もりで確定します。
             </p>
             <div className="overflow-x-auto mt-3">
               <table className="w-full text-sm border-collapse">
@@ -178,7 +178,7 @@ export default function PriceEstimatePage() {
                 <tbody>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">裏返し</td>
-                    <td className="p-3 text-kincya font-medium">2,500円〜</td>
+                    <td className="p-3 text-kincya font-medium">3,300円〜</td>
                     <td className="p-3 text-sumi/70">使用2〜3年後の初回メンテナンス</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -188,7 +188,7 @@ export default function PriceEstimatePage() {
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">表替え（和紙）</td>
-                    <td className="p-3 text-kincya font-medium">6,500円〜</td>
+                    <td className="p-3 text-kincya font-medium">8,000円〜</td>
                     <td className="p-3 text-sumi/70">耐光性・撥水性重視</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -212,7 +212,7 @@ export default function PriceEstimatePage() {
           </h2>
           <div className="border border-border p-5 rounded-sm space-y-4 text-sm text-sumi/80 leading-relaxed">
             <p>
-              い草（中国産）4,500円〜：コスト重視。い草（国産機械すき）5,500円〜：標準グレード。い草（国産手刈り）8,000円〜：高品質。和紙畳6,500円〜：耐光性・撥水性。樹脂畳8,000円〜：水拭き可能。
+              い草（中国産）4,500円〜：コスト重視。い草（国産機械すき）5,500円〜：標準グレード。い草（国産手刈り）8,000円〜：高品質。和紙畳8,000円〜：耐光性・撥水性。樹脂畳9,000円〜：水拭き可能。
             </p>
             <div className="overflow-x-auto mt-3">
               <table className="w-full text-sm border-collapse">
@@ -241,12 +241,12 @@ export default function PriceEstimatePage() {
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">和紙畳</td>
-                    <td className="p-3 text-kincya font-medium">6,500円〜</td>
+                    <td className="p-3 text-kincya font-medium">8,000円〜</td>
                     <td className="p-3 text-sumi/70">耐光性・撥水性・色あせに強い</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">樹脂畳</td>
-                    <td className="p-3 text-kincya font-medium">8,000円〜</td>
+                    <td className="p-3 text-kincya font-medium">9,000円〜</td>
                     <td className="p-3 text-sumi/70">水拭き可能・ペット・子ども向け</td>
                   </tr>
                 </tbody>
@@ -282,8 +282,8 @@ export default function PriceEstimatePage() {
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">裏返し</td>
                     <td className="p-3 text-sumi/70">既存い草</td>
-                    <td className="p-3 text-kincya font-medium">約11,250円〜</td>
-                    <td className="p-3 text-kincya font-medium">約15,000円〜</td>
+                    <td className="p-3 text-kincya font-medium">約14,850円〜</td>
+                    <td className="p-3 text-kincya font-medium">約19,800円〜</td>
                     <td className="p-3 text-sumi/70">最もコストを抑えた整備</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -296,8 +296,8 @@ export default function PriceEstimatePage() {
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">表替え</td>
                     <td className="p-3 text-sumi/70">和紙畳</td>
-                    <td className="p-3 text-kincya font-medium">約29,250円〜</td>
-                    <td className="p-3 text-kincya font-medium">約39,000円〜</td>
+                    <td className="p-3 text-kincya font-medium">約36,000円〜</td>
+                    <td className="p-3 text-kincya font-medium">約48,000円〜</td>
                     <td className="p-3 text-sumi/70">耐久性・耐汚性重視</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -420,7 +420,7 @@ export default function PriceEstimatePage() {
           <ul className="space-y-3">
             {[
               { href: "/price", label: "料金・費用目安（全サービス）" },
-              { href: "/contact", label: "お問い合わせ・無料見積もり" },
+              { href: "/contact#form", label: "お問い合わせ・無料見積もり" },
               { href: "/flow", label: "ご依頼の流れ" },
               { href: "/area/katsushika", label: "葛飾区の対応エリア一覧" },
             ].map(({ href, label }) => (

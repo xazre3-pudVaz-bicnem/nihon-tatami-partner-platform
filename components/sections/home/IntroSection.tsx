@@ -52,7 +52,7 @@ export default function IntroSection() {
                 <Link href="/about" className="link-draw pb-0.5 text-sm text-sumi tracking-wide">
                   会社情報を見る →
                 </Link>
-                <Link href="/contact" className="link-draw pb-0.5 text-sm text-kincya-ink tracking-wide">
+                <Link href="/contact#form" className="link-draw pb-0.5 text-sm text-kincya-ink tracking-wide">
                   お問い合わせはこちら →
                 </Link>
               </div>

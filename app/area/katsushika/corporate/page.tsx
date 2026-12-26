@@ -436,7 +436,7 @@ export default function CorporatePage() {
               { href: "/area/katsushika/for-property-management", label: "不動産管理会社の方へ" },
               { href: "/area/katsushika/for-ryokan", label: "旅館・宿泊施設の方へ" },
               { href: "/business", label: "法人・施設サービス案内" },
-              { href: "/contact", label: "お問い合わせ・無料見積もり" },
+              { href: "/contact#form", label: "お問い合わせ・無料見積もり" },
               { href: "/area/katsushika/shibamata", label: "柴又エリアの畳工事" },
               { href: "/area/katsushika/tateishi", label: "立石エリアの畳工事" },
             ].map((link) => (
@@ -462,7 +462,7 @@ export default function CorporatePage() {
         title="法人・施設のご相談はこちら"
         subtitle="複数物件・継続案件のご相談もお気軽にどうぞ。見積書・報告書対応も承ります。"
         secondaryLabel="法人・管理会社のご相談"
-        secondaryHref="/contact#business"
+        secondaryHref="/contact?topic=business#form"
       />
     </>
   );

@@ -292,7 +292,7 @@ export default function EmergencyPage() {
               { href: "/area/katsushika/problems/tatami-flood-damage", label: "畳の水濡れ・浸水被害への対応" },
               { href: "/area/katsushika/before-move-in", label: "入居前の畳整備について" },
               { href: "/area/katsushika", label: "葛飾区の対応エリア一覧" },
-              { href: "/contact", label: "お問い合わせ・無料見積もり" },
+              { href: "/contact#form", label: "お問い合わせ・無料見積もり" },
             ].map(({ href, label }) => (
               <li key={href}>
                 <Link

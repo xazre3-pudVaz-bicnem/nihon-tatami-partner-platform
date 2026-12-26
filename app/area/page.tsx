@@ -240,7 +240,7 @@ export default function AreaPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              href="/contact"
+              href="/contact#form"
               className="inline-block bg-kincya text-white text-sm px-8 py-3 hover:opacity-90 transition-opacity tracking-wider"
             >
               無料相談・見積もりを依頼する

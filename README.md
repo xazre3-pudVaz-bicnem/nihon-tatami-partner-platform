@@ -20,10 +20,12 @@ export const SITE_LINE  = "";  // LINE公式アカウントURL（未設定）
 | 正式電話番号 | ✅ 設定済み: 090-2360-0052 | |
 | 正式メールアドレス | ✅ 設定済み: info@cypress-all.co.jp | |
 | LINE公式URL | 未設定（取得後に site.ts を更新） | |
-| 正式屋号/社名 | app/about/page.tsx 要確認 | |
-| 正式所在地 | app/about/page.tsx 要追加 | |
+| 正式屋号/社名 | ✅ 運営会社 株式会社サイプレス（`lib/site.ts` の `OPERATOR`。2026-12-26） | |
+| 正式所在地 | ✅ 運営会社の所在地（同上） | |
 | 対応エリア | ✅ 東京都葛飾区（主対象・区内12エリア）＋1都6県のご相談 | |
-| フォーム送信先 | フロントのみ（要実装 → README 下部参照）| |
+| フォーム送信先 | ✅ 送信できる（下の「お問い合わせフォーム」） | |
+| アクセス解析（GA4） | 未設定。測定 ID を Vercel の `NEXT_PUBLIC_GA_ID` に入れて公開し直すと動く（`lib/analytics.ts`） | |
+| 電話の受付時間 | トップに 9:00〜18:00 とある（要確認） | |
 | プライバシーポリシー制定日 | 2026-06-21（本番公開時に確認）| |
 | 施工事例が実績か対応例か | works-detail.ts の各 status 確認 | |
 | 施工実績の写真（/works の上の区画）の掲載の了承 | ✅ 了承済み（2026-12-21 に運営者から「了承もらってる」）。施工実績は 2026-12-18 に足した1件 | |
@@ -35,10 +37,10 @@ export const SITE_LINE  = "";  // LINE公式アカウントURL（未設定）
 
 ### 必須（情報差し替え）
 - [x] lib/site.ts に正式電話番号・メール を設定済み（LINE URL は取得後に追加）
-- [ ] app/about/page.tsx に正式所在地・屋号を追加
-- [ ] Organization/LocalBusiness スキーマに正式情報を追記
-- [ ] フォーム送信先を実装（Formspree 等、下部参照）
-- [ ] プライバシーポリシーの問い合わせ窓口を正式情報に更新
+- [x] app/about/page.tsx に正式所在地・屋号を追加
+- [x] Organization/LocalBusiness スキーマに正式情報を追記
+- [x] フォーム送信先を実装
+- [x] プライバシーポリシーの問い合わせ窓口を正式情報に更新
 
 ### SEO・構造化データ
 - [ ] Google Search Console にサイトを登録
@@ -70,27 +72,28 @@ export const SITE_LINE  = "";  // LINE公式アカウントURL（未設定）
 
 ---
 
-## フォーム送信実装（公開前必須）
+## お問い合わせフォーム（2026-12-26 から送信できる）
 
-現在 contact フォームはフロントのみ（`setSent(true)` で完了画面表示）。
+それまでは送信先が無く、完了の画面だけを出して、内容はどこにも届いていなかった（2026-12-26 に見つけて直した。それ以前の送信内容は残っていない）。
 
-**Formspree（無料）での実装手順:**
-1. [formspree.io](https://formspree.io) でアカウント作成・フォーム ID を取得
-2. `app/contact/page.tsx` の `handleSubmit` を以下に変更:
+- 画面：`components/contact/ContactForm.tsx`（必須はお名前・電話かメール・相談の種類。写真は3枚まで）。項目と選択肢は `lib/contact-fields.ts`
+- 送信：`/api/contact` → `next.config.ts` の `rewrites` → 運営会社（株式会社サイプレス）のサイトの受け口 `https://www.cypress-all.co.jp/api/contact/tatami`
+  （リポジトリ cypress の `lib/contact-tatami.ts`）→ info@cypress-all.co.jp。お客様がメールを書いたときは、受付の控えも送る。
+  このリポジトリと Vercel プロジェクトに、メール送信の鍵は要らない
+- **相談の種類の選択肢を変えるときは、両方のリポジトリを同じ文字に直す**（違うと受け口が 400 を返す）
+- 本番で、正しい内容の試し送信をしない（受信先に届く）。動きは、空の内容の POST が 400 を返すことで確かめる
+- フォームへのリンクは `contactHref()`（相談の種類を選んでおける）。料金の計算の結果は、sessionStorage で「くわしい内容」に入る
 
-```tsx
-async function handleSubmit(e: React.FormEvent) {
-  e.preventDefault();
-  const errs = validate();
-  if (Object.keys(errs).length > 0) { setErrors(errs); return; }
-  const res = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(form),
-  });
-  if (res.ok) setSent(true);
-}
-```
+## 料金
+
+金額は `data/prices.ts` が正（すべて税込の目安）。`/price` の表・構造化データ・料金の計算（`components/price/PriceCalculator.tsx`）はここから出る。
+2026-12-26 に、葛飾区・地域・お悩みのページに残っていた古い金額（裏返し 2,500円〜・和紙 6,500円〜 など。税別の表示もあった）を、この表に合わせた。
+地域のページなどに直接書いてある金額もあるので、`data/prices.ts` を直したら `円〜` で全体を探して合わせる。
+
+## 検索に出す地域ページ
+
+`lib/area-index.ts` が正。葛飾区の全ページと、近隣（足立区・江戸川区・墨田区・松戸市・市川市・三郷市・八潮市）・都県の入口だけを index にし、
+そのほかの市区（文章が市区名の違いだけの約 2,000 ページ）は noindex・sitemap に載せない（ページは残る）。その市区の施工の実例が書けたら index に戻す。
 
 ---
 

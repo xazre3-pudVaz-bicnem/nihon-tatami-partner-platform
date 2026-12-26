@@ -58,7 +58,7 @@ const faqItems = [
   },
   {
     q: "費用の目安を教えてください。",
-    a: "表替えは1枚あたり4,500円〜、裏返しは2,500円〜、新調は15,000円〜が目安です。物件の状態・枚数・素材によって変動します。",
+    a: "表替えは1枚あたり4,500円〜、裏返しは3,300円〜、新調は15,000円〜が目安です。物件の状態・枚数・素材によって変動します。",
     category: "price" as const,
   },
 ];
@@ -221,12 +221,12 @@ export default function ForPropertyManagementPage() {
           },
         ]}
         price={[
-          { service: "裏返し", price: "2,500円〜/枚", note: "使用年数が短く状態が良い場合" },
+          { service: "裏返し", price: "3,300円〜/枚", note: "使用年数が短く状態が良い場合" },
           { service: "表替え（一般グレード）", price: "4,500円〜/枚", note: "退去後の標準的な整備" },
           { service: "表替え（上位グレード）", price: "8,000円〜/枚", note: "高品質素材を希望する場合" },
           { service: "新調（建材床）", price: "15,000円〜/枚", note: "長期入居後など劣化が進んでいる場合" },
-          { service: "襖張替え", price: "3,500円〜/枚", note: "畳とセット対応で和室全体を整備" },
-          { service: "障子張替え", price: "2,500円〜/枚", note: "同上" },
+          { service: "襖張替え", price: "3,000円〜/枚", note: "畳とセット対応で和室全体を整備" },
+          { service: "障子張替え", price: "2,000円〜/枚", note: "同上" },
         ]}
         faqs={faqItems}
         relatedServices={[
@@ -239,7 +239,7 @@ export default function ForPropertyManagementPage() {
           { label: "不動産会社向けページ", href: "/area/katsushika/for-real-estate" },
           { label: "青戸の畳張替え", href: "/area/katsushika/aoto" },
           { label: "高砂の畳張替え", href: "/area/katsushika/takasago" },
-          { label: "お問い合わせ", href: "/contact" },
+          { label: "お問い合わせ", href: "/contact#form" },
         ]}
         canonicalPath="/area/katsushika/for-property-management"
         serviceTypeName="管理会社向け畳交換・原状回復"

@@ -181,7 +181,7 @@ export default function FullServicePageTemplate({ data, extraSections = null }: 
                 ))}
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/contact" className="inline-block bg-kincya text-white text-sm px-7 py-3.5 tracking-wider hover:bg-do transition-colors duration-300 text-center">
+                <Link href="/contact#form" className="inline-block bg-kincya text-white text-sm px-7 py-3.5 tracking-wider hover:bg-do transition-colors duration-300 text-center">
                   無料見積もりを依頼する
                 </Link>
                 <Link href="/price" className="inline-block border border-white/30 text-white text-sm px-7 py-3.5 tracking-wider hover:bg-white/10 transition-colors duration-300 text-center">

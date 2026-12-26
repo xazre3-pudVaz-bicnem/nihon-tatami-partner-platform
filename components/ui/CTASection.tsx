@@ -23,9 +23,9 @@ export default function CTASection({
   showLine = true,
   showTel = true,
   primaryLabel = "無料見積もりを依頼する",
-  primaryHref = "/contact",
+  primaryHref = "/contact#form",
   secondaryLabel = "法人・管理会社のご相談",
-  secondaryHref = "/contact#business",
+  secondaryHref = "/contact?topic=business#form",
 }: Props) {
   const dark = variant === "dark";
   const bgClass = dark ? "bg-sumi text-white" : variant === "light" ? "bg-shiro text-sumi" : "bg-kiji text-sumi";

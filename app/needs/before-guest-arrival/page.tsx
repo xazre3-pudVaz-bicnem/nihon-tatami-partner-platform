@@ -62,7 +62,7 @@ export default function NeedsBeforeGuestArrivalPage() {
       ]}
       relatedPages={[
         { label: "施工事例：旅館", href: "/works" },
-        { label: "法人向けお問い合わせ", href: "/contact#business" },
+        { label: "法人向けお問い合わせ", href: "/contact?topic=business#form" },
       ]}
     />
   );

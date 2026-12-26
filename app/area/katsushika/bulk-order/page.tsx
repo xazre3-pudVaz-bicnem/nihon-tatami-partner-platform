@@ -83,7 +83,7 @@ const faqs = [
   {
     category: "price" as const,
     q: "複数物件を依頼する場合の費用の目安はどのくらいですか？",
-    a: "費用は物件ごとの畳の状態・施工内容・枚数によって異なります。各物件の現地確認を行い、物件ごとにお見積もりをご提示します。表替え4,500円〜/枚、裏返し2,500円〜/枚が基本の目安です。まとめ依頼で効率化できる部分についてはご相談ください。",
+    a: "費用は物件ごとの畳の状態・施工内容・枚数によって異なります。各物件の現地確認を行い、物件ごとにお見積もりをご提示します。表替え4,500円〜/枚、裏返し3,300円〜/枚が基本の目安です。まとめ依頼で効率化できる部分についてはご相談ください。",
   },
   {
     category: "btob" as const,
@@ -283,7 +283,7 @@ export default function BulkOrderPage() {
                 <tbody>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">裏返し</td>
-                    <td className="p-3 text-kincya font-medium">2,500円〜</td>
+                    <td className="p-3 text-kincya font-medium">3,300円〜</td>
                     <td className="p-3 text-sumi/70">状態が比較的良い場合</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -293,7 +293,7 @@ export default function BulkOrderPage() {
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">表替え（和紙）</td>
-                    <td className="p-3 text-kincya font-medium">6,500円〜</td>
+                    <td className="p-3 text-kincya font-medium">8,000円〜</td>
                     <td className="p-3 text-sumi/70">耐光性・撥水性重視</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -327,7 +327,7 @@ export default function BulkOrderPage() {
               { href: "/area/katsushika", label: "葛飾区の対応エリア一覧" },
               { href: "/area/katsushika/kanamachi", label: "金町エリアの畳工事" },
               { href: "/area/katsushika/aoto", label: "青戸エリアの畳工事" },
-              { href: "/contact", label: "お問い合わせ・無料見積もり" },
+              { href: "/contact#form", label: "お問い合わせ・無料見積もり" },
             ].map(({ href, label }) => (
               <li key={href}>
                 <Link

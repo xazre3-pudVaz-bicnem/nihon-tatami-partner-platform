@@ -204,7 +204,7 @@ export default function SeasonalMaintenancePage() {
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
                     <td className="p-3">裏返し</td>
                     <td className="p-3 text-sumi/70">2〜3年後</td>
-                    <td className="p-3 text-kincya font-medium">2,500円〜</td>
+                    <td className="p-3 text-kincya font-medium">3,300円〜</td>
                     <td className="p-3 text-sumi/70">初回メンテナンスとして</td>
                   </tr>
                   <tr className="hover:bg-kiji/20 transition-colors border-t border-border">
@@ -321,7 +321,7 @@ export default function SeasonalMaintenancePage() {
               { href: "/services/tatami-omotegae", label: "畳の表替えサービス詳細" },
               { href: "/area/katsushika/okudo", label: "奥戸エリアの畳工事" },
               { href: "/area/katsushika/mizumoto", label: "水元エリアの畳工事" },
-              { href: "/contact", label: "お問い合わせ・無料見積もり" },
+              { href: "/contact#form", label: "お問い合わせ・無料見積もり" },
             ].map(({ href, label }) => (
               <li key={href}>
                 <Link

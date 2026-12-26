@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
                 畳の張替え・和室リフォーム・原状回復のご相談はお気軽に。内容確認後にご連絡します。
               </p>
               <Link
-                href="/contact"
+                href="/contact#form"
                 className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300"
               >
                 お問い合わせ →

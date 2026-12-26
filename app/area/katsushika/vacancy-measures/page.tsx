@@ -57,7 +57,7 @@ const faqItems = [
   {
     category: "general" as const,
     q: "費用の目安を教えてください。",
-    a: "裏返しは2,500円〜/枚、表替え（一般い草）は4,500円〜/枚、表替え（和紙）は6,500円〜/枚、縁なし畳・新調は15,000円〜/枚が目安です。素材・枚数・現場状況によって異なります。正確な費用は現地確認後にご案内します。",
+    a: "裏返しは3,300円〜/枚、表替え（一般い草）は4,500円〜/枚、表替え（和紙）は8,000円〜/枚、縁なし畳・新調は15,000円〜/枚が目安です。素材・枚数・現場状況によって異なります。正確な費用は現地確認後にご案内します。",
   },
   {
     category: "general" as const,
@@ -306,7 +306,7 @@ export default function VacancyMeasuresPage() {
               <tbody className="divide-y divide-border">
                 <tr className="bg-white">
                   <td className="px-4 py-3">裏返し</td>
-                  <td className="px-4 py-3">2,500円〜</td>
+                  <td className="px-4 py-3">3,300円〜</td>
                   <td className="px-4 py-3 text-sumi/70">状態が比較的よい場合</td>
                 </tr>
                 <tr className="bg-shiro">
@@ -316,7 +316,7 @@ export default function VacancyMeasuresPage() {
                 </tr>
                 <tr className="bg-white">
                   <td className="px-4 py-3">表替え（和紙）</td>
-                  <td className="px-4 py-3">6,500円〜</td>
+                  <td className="px-4 py-3">8,000円〜</td>
                   <td className="px-4 py-3 text-sumi/70">長持ち・色あせに強い</td>
                 </tr>
                 <tr className="bg-shiro">
@@ -388,7 +388,7 @@ export default function VacancyMeasuresPage() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-kincya hover:underline">
+              <Link href="/contact#form" className="text-kincya hover:underline">
                 お問い合わせ・無料見積もり →
               </Link>
             </li>

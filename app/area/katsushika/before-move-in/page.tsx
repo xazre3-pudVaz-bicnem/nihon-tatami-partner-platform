@@ -125,7 +125,7 @@ const faqSchema = {
       name: "入居前の畳整備の費用目安を教えてください。",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "表替えい草4,500円〜/枚、和紙畳6,500円〜/枚が目安です。枚数・サイズにより変動します。引越し日に合わせて施工できるよう早めの相談をお勧めします。正確な費用は現地確認後にご案内します。",
+        text: "表替えい草4,500円〜/枚、和紙畳8,000円〜/枚が目安です。枚数・サイズにより変動します。引越し日に合わせて施工できるよう早めの相談をお勧めします。正確な費用は現地確認後にご案内します。",
       },
     },
   ],
@@ -180,7 +180,7 @@ const faqs: { q: string; a: string; category: "general" | "price" | "timing" | "
   {
     category: "price",
     q: "入居前の畳整備の費用目安を教えてください。",
-    a: "表替えい草4,500円〜/枚、和紙畳6,500円〜/枚が目安です。枚数・サイズにより変動します。引越し日に合わせて施工できるよう早めの相談をお勧めします。正確な費用は現地確認後にご案内します。",
+    a: "表替えい草4,500円〜/枚、和紙畳8,000円〜/枚が目安です。枚数・サイズにより変動します。引越し日に合わせて施工できるよう早めの相談をお勧めします。正確な費用は現地確認後にご案内します。",
   },
 ];
 
@@ -331,7 +331,7 @@ export default function BeforeMoveInPage() {
               </div>
               <div className="border border-border rounded-sm p-4">
                 <h3 className="text-sumi font-medium mb-2 text-sm">和紙畳</h3>
-                <p className="text-xs text-sumi/70">色あせに強く長持ち。子ども・ペットがいる家庭に適。6,500円〜/枚。</p>
+                <p className="text-xs text-sumi/70">色あせに強く長持ち。子ども・ペットがいる家庭に適。8,000円〜/枚。</p>
               </div>
               <div className="border border-border rounded-sm p-4">
                 <h3 className="text-sumi font-medium mb-2 text-sm">樹脂畳</h3>
@@ -404,7 +404,7 @@ export default function BeforeMoveInPage() {
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-sumi/80">和紙畳</td>
-                  <td className="py-3 px-4 text-sumi/80">6,500円〜</td>
+                  <td className="py-3 px-4 text-sumi/80">8,000円〜</td>
                   <td className="py-3 px-4 text-sumi/60">耐久性・耐湿性が高い</td>
                 </tr>
               </tbody>
@@ -440,7 +440,7 @@ export default function BeforeMoveInPage() {
               葛飾区の対応エリア一覧 →
             </Link>
             <Link
-              href="/contact"
+              href="/contact#form"
               className="border border-border rounded-sm p-4 text-sm text-sumi/80 hover:border-kincya transition-colors"
             >
               お問い合わせ・無料見積もり →

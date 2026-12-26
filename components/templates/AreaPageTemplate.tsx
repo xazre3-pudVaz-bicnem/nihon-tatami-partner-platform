@@ -31,10 +31,10 @@ const SM: Record<string, ServiceContent> = {
     desc: "畳の表替え・裏返し・新調・縁なし畳・和紙畳・樹脂畳など、畳に関するすべての工事に対応します。",
     detail: "畳の状態により、表面のイ草だけを交換する「表替え」、使用2〜3年で裏面を活用する「裏返し」、畳床ごと交換する「新調」を使い分けます。カビ・ダニ対策には和紙畳・樹脂畳への素材変更も承ります。一般住宅から賃貸物件・旅館・寺社・店舗まで、幅広い用途に対応します。",
     priceRows: [
-      { label: "畳 裏返し", price: "2,500円〜/枚", note: "使用2〜3年、表面に損傷がない場合" },
+      { label: "畳 裏返し", price: "3,300円〜/枚", note: "使用2〜3年、表面に損傷がない場合" },
       { label: "畳 表替え（い草・一般品）", price: "4,500円〜/枚", note: "畳床が健全な場合" },
-      { label: "畳 表替え（和紙）", price: "6,500円〜/枚", note: "ダニ対策・傷に強い素材" },
-      { label: "畳 表替え（樹脂）", price: "7,500円〜/枚", note: "防水・水拭き可能タイプ" },
+      { label: "畳 表替え（和紙）", price: "8,000円〜/枚", note: "ダニ対策・傷に強い素材" },
+      { label: "畳 表替え（樹脂）", price: "9,000円〜/枚", note: "防水・水拭き可能タイプ" },
       { label: "畳 新調（建材床）", price: "15,000円〜/枚", note: "床ごと交換。サイズにより変動" },
       { label: "畳 新調（わら床）", price: "20,000円〜/枚", note: "本格的な畳床。旅館・寺社向け" },
     ],
@@ -75,8 +75,8 @@ const SM: Record<string, ServiceContent> = {
     priceRows: [
       { label: "い草（一般品）", price: "4,500円〜/枚", note: "コスト重視。国産・輸入品で変動" },
       { label: "い草（中〜上質品）", price: "6,000円〜/枚", note: "太さ・産地・等級により変動" },
-      { label: "和紙畳", price: "6,500円〜/枚", note: "カラー・グレードにより変動" },
-      { label: "樹脂畳", price: "7,500円〜/枚", note: "防水・耐久タイプ" },
+      { label: "和紙畳", price: "8,000円〜/枚", note: "カラー・グレードにより変動" },
+      { label: "樹脂畳", price: "9,000円〜/枚", note: "防水・耐久タイプ" },
     ],
     timing: [
       "畳の色がくすんできた・日焼けした",
@@ -144,7 +144,7 @@ const SM: Record<string, ServiceContent> = {
     desc: "使用2〜3年の畳を裏返して使う「裏返し」工事に対応します。費用を抑えた畳のリフレッシュ方法です。",
     detail: "裏返しは、畳表（ゴザ面）の裏面がまだきれいな状態の場合に使用できる工事です。表替えより費用を抑えながら畳を清潔な状態に戻せます。使用期間2〜3年、床が健全なことが条件です。",
     priceRows: [
-      { label: "畳 裏返し", price: "2,500円〜/枚", note: "使用2〜3年・表面に損傷がない場合のみ" },
+      { label: "畳 裏返し", price: "3,300円〜/枚", note: "使用2〜3年・表面に損傷がない場合のみ" },
     ],
     timing: [
       "畳を使い始めて2〜3年が経過した",
@@ -167,7 +167,7 @@ const SM: Record<string, ServiceContent> = {
     desc: "縁なし畳（琉球畳・半畳畳）の張替え・新調に対応します。モダンな和室・リビング和室の整備に。",
     detail: "縁なし畳は正方形の半畳サイズで、縁（布）がないのが特徴です。い草・和紙・樹脂の素材を選べます。モダンな和室・リビング和室・和モダンインテリアに多く使われます。",
     priceRows: [
-      { label: "縁なし畳 表替え（い草）", price: "7,000円〜/枚", note: "半畳サイズ" },
+      { label: "縁なし畳 表替え（い草）", price: "8,000円〜/枚", note: "半畳サイズ" },
       { label: "縁なし畳 表替え（和紙）", price: "8,000円〜/枚", note: "カラー・グレードにより変動" },
       { label: "縁なし畳 新調（建材床）", price: "18,000円〜/枚", note: "床込み。半畳サイズ" },
     ],
@@ -196,7 +196,7 @@ const SM: Record<string, ServiceContent> = {
     desc: "和紙素材の畳（表替え・新調）に対応します。ダニが繁殖しにくく傷に強い特徴があります。",
     detail: "和紙畳はい草の代わりに和紙（またはポリプロピレン含有和紙）を使用した畳表です。ダニが繁殖しにくい・傷に強い・カラーバリエーションが豊富という特徴があります。アレルギー対策・ペット対応・子ども部屋に多く選ばれます。",
     priceRows: [
-      { label: "和紙畳 表替え", price: "6,500円〜/枚", note: "カラー・グレードにより変動" },
+      { label: "和紙畳 表替え", price: "8,000円〜/枚", note: "カラー・グレードにより変動" },
       { label: "和紙畳 表替え（縁なし）", price: "8,000円〜/枚", note: "半畳サイズ" },
       { label: "和紙畳 新調", price: "18,000円〜/枚", note: "床込み" },
     ],
@@ -225,7 +225,7 @@ const SM: Record<string, ServiceContent> = {
     desc: "樹脂（ポリプロピレン）素材の畳（表替え・新調）に対応します。完全防水で水拭き可能です。",
     detail: "樹脂畳はポリプロピレン素材の畳表を使用した畳です。完全防水・水拭き可能・ダニが繁殖しにくい特徴があります。飲食店・ペット対応・水気のある場所に最適です。",
     priceRows: [
-      { label: "樹脂畳 表替え", price: "7,500円〜/枚", note: "グレードにより変動" },
+      { label: "樹脂畳 表替え", price: "9,000円〜/枚", note: "グレードにより変動" },
       { label: "樹脂畳 新調", price: "20,000円〜/枚", note: "床込み" },
     ],
     timing: [
@@ -275,7 +275,7 @@ const SM: Record<string, ServiceContent> = {
     desc: "障子の張替えに対応します。通常の和紙から機能紙（UVカット・防汚）まで選べます。",
     detail: "障子張替えは、劣化・破れた障子紙を新しくする工事です。通常の和紙から、UVカット・防汚・採光機能のある機能紙まで対応します。",
     priceRows: [
-      { label: "障子 張替え（並）", price: "2,500円〜/枚", note: "一般的な白い和紙" },
+      { label: "障子 張替え（並）", price: "2,000円〜/枚", note: "一般的な白い和紙" },
       { label: "障子 張替え（機能紙）", price: "4,000円〜/枚", note: "UVカット・採光・防汚機能あり" },
     ],
     timing: [
@@ -299,7 +299,7 @@ const SM: Record<string, ServiceContent> = {
     desc: "網戸の張替えに対応します。通常の防虫網・防犯ネット・省エネタイプなど素材を選べます。",
     detail: "網戸の張替えは、劣化・破れた網を新しくする工事です。一般用防虫網・防犯メッシュ・虫が入りにくい細目タイプなど用途に合わせた素材を選べます。",
     priceRows: [
-      { label: "網戸 張替え（標準）", price: "1,500円〜/枚", note: "一般的なグレー網" },
+      { label: "網戸 張替え（標準）", price: "2,500円〜/枚", note: "一般的なグレー網" },
       { label: "網戸 張替え（防犯・細目）", price: "2,500円〜/枚", note: "機能性素材" },
     ],
     timing: [
@@ -325,7 +325,7 @@ const SM: Record<string, ServiceContent> = {
       { label: "畳 表替え", price: "4,500円〜/枚", note: "通常損耗の場合" },
       { label: "畳 新調", price: "15,000円〜/枚", note: "経年劣化を超えた損傷の場合" },
       { label: "ふすま 張替え", price: "3,000円〜/枚", note: "素材により変動" },
-      { label: "障子 張替え", price: "2,500円〜/枚", note: "素材により変動" },
+      { label: "障子 張替え", price: "2,000円〜/枚", note: "素材により変動" },
       { label: "クロス張替え", price: "800円〜/m²", note: "壁・天井別途" },
       { label: "現場まとめ見積もり", price: "別途", note: "現地確認後にご提示" },
     ],
@@ -381,11 +381,11 @@ const DEFAULT_CONTENT: ServiceContent = {
   desc: "畳の表替え・新調から、ふすま・障子・内装・原状回復まで幅広くご相談いただけます。",
   detail: "一般住宅・賃貸物件・旅館・寺社・店舗など、さまざまな用途の工事に対応しています。まずはお気軽にお問い合わせください。",
   priceRows: [
-    { label: "畳 裏返し", price: "2,500円〜/枚", note: "使用2〜3年・状態良好な場合" },
+    { label: "畳 裏返し", price: "3,300円〜/枚", note: "使用2〜3年・状態良好な場合" },
     { label: "畳 表替え（い草）", price: "4,500円〜/枚", note: "素材・グレードにより変動" },
     { label: "畳 新調", price: "15,000円〜/枚", note: "床ごと交換" },
     { label: "ふすま 張替え", price: "3,000円〜/枚", note: "素材により変動" },
-    { label: "障子 張替え", price: "2,500円〜/枚", note: "素材により変動" },
+    { label: "障子 張替え", price: "2,000円〜/枚", note: "素材により変動" },
   ],
   timing: [
     "畳表がささくれてきた",
@@ -520,7 +520,7 @@ export default function AreaPageTemplate({ pref, city, service, breadcrumbs, loc
                 {SITE_TEL} に電話する
               </a>
             )}
-            <Link href="/contact" className="inline-block border border-white/30 text-white text-sm px-5 py-2.5 tracking-wide hover:bg-white/10 transition-colors">
+            <Link href="/contact#form" className="inline-block border border-white/30 text-white text-sm px-5 py-2.5 tracking-wide hover:bg-white/10 transition-colors">
               フォームで相談する
             </Link>
           </div>
@@ -640,7 +640,10 @@ export default function AreaPageTemplate({ pref, city, service, breadcrumbs, loc
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-sumi/40 mt-2">税別表示。正確な費用は現地確認後にお見積もりします。</p>
+            <p className="text-xs text-sumi/60 mt-2">すべて税込の目安です。正確な費用は現地確認後にお見積もりします。</p>
+            <p className="mt-4">
+              <Link href="/price#calc" className="text-sm text-ai underline decoration-border underline-offset-4 hover:decoration-ai">お部屋の広さから、料金の目安を計算する →</Link>
+            </p>
           </div>
 
           {/* 素材の選び方 */}
@@ -812,7 +815,7 @@ export default function AreaPageTemplate({ pref, city, service, breadcrumbs, loc
               { label: "畳サービス一覧", href: "/services" },
               { label: "料金目安", href: "/price" },
               { label: "施工の流れ", href: "/flow" },
-              { label: "お問い合わせ", href: "/contact" },
+              { label: "お問い合わせ", href: "/contact#form" },
             ].map((link) => (
               <Link
                 key={link.href}

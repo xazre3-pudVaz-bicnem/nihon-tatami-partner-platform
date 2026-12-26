@@ -104,7 +104,7 @@ export default function WorkDetailTemplate({ work }: Props) {
               <p className="text-xs text-white/60 mb-4 leading-relaxed">
                 類似の施工も承ります。現地確認・お見積もりは無料です。法人案件・複数物件もご相談ください。
               </p>
-              <Link href="/contact" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">
+              <Link href="/contact#form" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">
                 無料見積もりを依頼する
               </Link>
             </div>

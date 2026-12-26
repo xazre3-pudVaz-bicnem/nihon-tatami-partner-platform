@@ -126,7 +126,7 @@ export default function FlowPage() {
       </section>
 
       <div className="py-10 bg-shiro text-center">
-        <Link href="/contact" className="inline-block bg-sumi text-white text-sm px-10 py-4 tracking-wider hover:bg-sumi-light transition-colors duration-300">
+        <Link href="/contact#form" className="inline-block bg-sumi text-white text-sm px-10 py-4 tracking-wider hover:bg-sumi-light transition-colors duration-300">
           お問い合わせ・無料見積もり
         </Link>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
-import { SITE_NAME, SITE_URL, SITE_TEL, SITE_EMAIL, AREA_SERVED_SCHEMA } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SITE_TEL, SITE_EMAIL, AREA_SERVED_SCHEMA, ADDRESS_SCHEMA, GROUP_SITES, OPERATOR, OPERATOR_ADDRESS, PARENT_ORG_SCHEMA } from "@/lib/site";
 import CTASection from "@/components/ui/CTASection";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
@@ -12,11 +12,13 @@ export const metadata: Metadata = buildMetadata({
 
 const COMPANY_INFO = [
   { label: "屋号", value: "葛飾畳店" },
+  { label: "運営会社", value: OPERATOR.name, href: OPERATOR.url },
+  { label: "所在地", value: OPERATOR_ADDRESS },
   { label: "事業内容", value: "畳工事・内装工事・原状回復工事" },
-  { label: "電話番号", value: SITE_TEL },
-  { label: "メールアドレス", value: SITE_EMAIL },
+  { label: "電話番号", value: SITE_TEL, href: `tel:${SITE_TEL.replace(/-/g, "")}` },
+  { label: "メールアドレス", value: SITE_EMAIL, href: `mailto:${SITE_EMAIL}` },
   { label: "対応地域", value: "東京都葛飾区の全域（亀有・金町・柴又・新小岩・立石など）。1都6県のご相談にも対応" },
-  { label: "お問い合わせ", value: "サイト内フォームよりご連絡ください" },
+  { label: "お問い合わせ", value: "お問い合わせフォーム（24時間受付）", href: "/contact#form" },
 ];
 
 const STRENGTHS = [
@@ -51,6 +53,8 @@ const ORG_SCHEMA = {
   ],
   serviceType: ["畳工事", "内装工事", "原状回復"],
   areaServed: AREA_SERVED_SCHEMA,
+  address: ADDRESS_SCHEMA,
+  parentOrganization: PARENT_ORG_SCHEMA,
 };
 
 export default function AboutPage() {
@@ -110,13 +114,38 @@ export default function AboutPage() {
                 {COMPANY_INFO.map((row) => (
                   <tr key={row.label}>
                     <th className="text-left text-xs text-sumi/50 bg-kiji/40 py-4 px-6 font-normal w-32 sm:w-40 tracking-wide">{row.label}</th>
-                    <td className="text-sm text-sumi py-4 px-6">{row.value}</td>
+                    <td className="text-sm text-sumi py-4 px-6 [overflow-wrap:anywhere]">
+                      {"href" in row && row.href ? (
+                        <a href={row.href} className="underline decoration-border underline-offset-4 hover:text-ai">{row.value}</a>
+                      ) : (
+                        row.value
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-sumi/40 mt-4 text-center">※ 詳細情報は順次更新予定です。ご質問はお問い合わせフォームよりご連絡ください。</p>
+        </div>
+      </section>
+
+      <section className="py-16 bg-shiro">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl text-sumi mb-4 text-center" style={{ fontFamily: "var(--font-serif)" }}>
+            <span className="inline-block">給湯器・太陽光の</span><span className="inline-block">ご相談はこちら</span>
+          </h2>
+          <p className="text-sm text-sumi/70 leading-relaxed text-center mb-8">同じ{OPERATOR.name}が、葛飾区で運営しているサイトです。</p>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {GROUP_SITES.map((g) => (
+              <li key={g.url}>
+                <a href={g.url} className="group block h-full border border-border bg-white p-6 transition-colors hover:border-kincya">
+                  <span className="block text-xs text-kincya-ink">{g.what}</span>
+                  <span className="mt-1 block text-base text-sumi group-hover:text-ai" style={{ fontFamily: "var(--font-serif)" }}>{g.name} →</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-sumi/70">{g.note}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

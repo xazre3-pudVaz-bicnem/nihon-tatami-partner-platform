@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
-import { SITE_NAME, SITE_TEL, SITE_EMAIL, SITE_URL, AREA_SERVED_SCHEMA } from "@/lib/site";
+import { SITE_NAME, SITE_TEL, SITE_EMAIL, SITE_URL, AREA_SERVED_SCHEMA, ADDRESS_SCHEMA, PARENT_ORG_SCHEMA } from "@/lib/site";
 import { COLUMN_ARTICLES } from "@/data/column";
 import { AREAS, PRIMARY_AREA_SLUG } from "@/data/areas";
 import { KATSUSHIKA_AREA_CONTENT } from "@/data/katsushika-areas";
@@ -40,6 +40,8 @@ const STRUCTURED_DATA = {
   description: "東京都葛飾区を中心に、畳の表替え・新調から内装工事・原状回復まで。東京・千葉・埼玉・神奈川・群馬・栃木・茨城のご相談にも対応する畳と空間整備の専門パートナー。",
   ...(_hasTel ? { telephone: SITE_TEL } : {}),
   priceRange: "¥¥",
+  address: ADDRESS_SCHEMA,
+  parentOrganization: PARENT_ORG_SCHEMA,
   areaServed: AREA_SERVED_SCHEMA,
   knowsAbout: ["畳張替え", "畳表替え", "畳新調", "縁なし畳", "琉球畳", "和紙畳", "樹脂畳", "襖張替え", "障子張替え", "原状回復工事", "内装工事", "葛飾区での施工", "東京都での施工", "千葉県での施工", "埼玉県での施工"],
   serviceType: ["畳工事", "内装工事", "原状回復"],

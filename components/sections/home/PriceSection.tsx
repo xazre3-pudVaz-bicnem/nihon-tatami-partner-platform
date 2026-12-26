@@ -46,12 +46,12 @@ export default function PriceSection() {
           </div>
           <p className="mt-3 text-center text-xs text-sumi/65">※ 表示価格は税込の目安です。法人・大口案件は個別にお見積もりします。</p>
           <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
-            <Link href="/price" className="link-draw pb-0.5 text-sm text-ai tracking-wide">
-              詳細な料金ページを見る →
+            <Link href="/price#calc" className="link-draw pb-0.5 text-sm text-ai tracking-wide">
+              お部屋の広さから料金の目安を計算する →
             </Link>
             <Magnetic>
               <Link
-                href="/contact"
+                href="/contact#form"
                 className="btn-shine inline-block bg-sumi px-8 py-3.5 text-xs tracking-[0.2em] text-white transition-colors duration-300 hover:bg-ai"
               >
                 無料見積もりを依頼する

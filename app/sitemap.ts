@@ -5,6 +5,7 @@ import { WORKS_DETAIL } from "@/data/works-detail";
 import { MATERIALS } from "@/data/materials";
 import { PROBLEMS } from "@/data/problems";
 import { AREAS, AREA_SERVICES, PRIMARY_AREA_SLUG, generatedCities } from "@/data/areas";
+import { isIndexedArea } from "@/lib/area-index";
 import { PURPOSE_PAGES } from "@/data/purpose";
 import { getAllPosts, getUsedCategories } from "@/lib/blog";
 
@@ -40,12 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const boost = pref.slug === PRIMARY_AREA_SLUG ? 0.1 : 0;
     areaUrls.push(url(`/area/${pref.slug}`, 0.8 + boost, "monthly"));
     for (const s of AREA_SERVICES) {
-      areaUrls.push(url(`/area/${pref.slug}/${s.slug}`, 0.7 + boost, "monthly"));
+      if (isIndexedArea(pref.slug, undefined, s.slug)) areaUrls.push(url(`/area/${pref.slug}/${s.slug}`, 0.7 + boost, "monthly"));
     }
     for (const city of generatedCities(pref)) {
-      areaUrls.push(url(`/area/${pref.slug}/${city.slug}`, 0.7 + boost, "monthly"));
+      if (isIndexedArea(pref.slug, city.slug)) areaUrls.push(url(`/area/${pref.slug}/${city.slug}`, 0.7 + boost, "monthly"));
       for (const s of AREA_SERVICES) {
-        areaUrls.push(url(`/area/${pref.slug}/${city.slug}/${s.slug}`, 0.6 + boost, "monthly"));
+        if (isIndexedArea(pref.slug, city.slug, s.slug)) areaUrls.push(url(`/area/${pref.slug}/${city.slug}/${s.slug}`, 0.6 + boost, "monthly"));
       }
     }
   }

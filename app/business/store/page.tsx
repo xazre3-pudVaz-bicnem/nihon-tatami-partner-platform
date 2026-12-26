@@ -233,7 +233,7 @@ export default function StorePage() {
       ]}
       price={[
         { service: "座敷・小上がり 畳新調", price: "別途見積もり", note: "面積・仕様により" },
-        { service: "店舗座敷 畳表替え（樹脂畳）", price: "8,000円〜/枚", note: "汚れに強い" },
+        { service: "店舗座敷 畳表替え（樹脂畳）", price: "9,000円〜/枚", note: "汚れに強い" },
         { service: "店舗座敷 畳表替え（和紙畳）", price: "8,000円〜/枚", note: "清掃性・風合い" },
         { service: "店舗内装一式（クロス・床含む）", price: "別途見積もり", note: "範囲により" },
         { service: "店舗退去時の原状回復", price: "別途見積もり", note: "契約内容により" },

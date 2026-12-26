@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
 const faqItems = [
   {
     q: "葛飾区で畳工事を依頼する場合、料金の目安はいくらですか？",
-    a: "表替え（一般い草）は4,500円〜/枚、裏返しは2,500円〜/枚、新調は15,000円〜/枚が目安です。ただし素材・枚数・現場条件により大きく変動します。最も一般的な6畳間の表替えで27,000円〜程度が目安です。",
+    a: "表替え（一般い草）は4,500円〜/枚、裏返しは3,300円〜/枚、新調は15,000円〜/枚が目安です。ただし素材・枚数・現場条件により大きく変動します。最も一般的な6畳間の表替えで27,000円〜程度が目安です。",
     category: "price" as const,
   },
   {
@@ -57,7 +57,7 @@ const faqItems = [
   },
   {
     q: "支払い方法は何がありますか？",
-    a: "施工完了後のお支払いが基本です。一般住宅の場合は現金・銀行振込・クレジットカード対応が可能です。法人様・管理会社様は請求書払い（月末締め翌月払い）にも対応しておりますので、お気軽にご相談ください。",
+    a: "施工完了後のお支払いが基本です。一般住宅の場合は、現金・お振込に対応しています。法人様・管理会社様は請求書払い（月末締め翌月払い）にも対応しておりますので、お気軽にご相談ください。",
     category: "price" as const,
   },
   {
@@ -154,7 +154,7 @@ export default function TatamiGuidePricePage() {
             <div className="bg-sumi/5 p-4 rounded space-y-2">
               <p>
                 <span className="font-medium text-sumi">裏返し（3～5年使用の畳）：</span>
-                2,500円〜/枚（6畳で約15,000円〜）
+                3,300円〜/枚（6畳で約19,800円〜）
               </p>
               <p>
                 <span className="font-medium text-sumi">表替え（一般い草）：</span>
@@ -162,7 +162,7 @@ export default function TatamiGuidePricePage() {
               </p>
               <p>
                 <span className="font-medium text-sumi">表替え（国産上級い草）：</span>
-                7,000円〜/枚（6畳で約42,000円〜）
+                8,000円〜/枚（6畳で約48,000円〜）
               </p>
               <p>
                 <span className="font-medium text-sumi">新調（建材床）：</span>
@@ -198,7 +198,7 @@ export default function TatamiGuidePricePage() {
                 使用2〜3年の畳表を裏返す方法。費用が最も安く、短期間で完成します。ただし元の畳の状態が良好であることが前提となります。
               </p>
               <p className="text-xs text-sumi/60">
-                <span className="font-medium">料金：</span>2,500円〜/枚 |{" "}
+                <span className="font-medium">料金：</span>3,300円〜/枚 |{" "}
                 <span className="font-medium">工期：</span>1〜2日
               </p>
             </div>
@@ -267,7 +267,7 @@ export default function TatamiGuidePricePage() {
                   <td className="border border-border p-3 font-medium">
                     熊本産い草（国産上級）
                   </td>
-                  <td className="border border-border p-3">7,000円〜/枚</td>
+                  <td className="border border-border p-3">8,000円〜/枚</td>
                   <td className="border border-border p-3 text-xs">
                     品質重視。香り・色合いが優れた選択
                   </td>
@@ -276,7 +276,7 @@ export default function TatamiGuidePricePage() {
                   <td className="border border-border p-3 font-medium">
                     和紙畳
                   </td>
-                  <td className="border border-border p-3">6,500円〜/枚</td>
+                  <td className="border border-border p-3">8,000円〜/枚</td>
                   <td className="border border-border p-3 text-xs">
                     アレルギー・ペット対応向け
                   </td>
@@ -285,7 +285,7 @@ export default function TatamiGuidePricePage() {
                   <td className="border border-border p-3 font-medium">
                     樹脂畳
                   </td>
-                  <td className="border border-border p-3">8,000円〜/枚</td>
+                  <td className="border border-border p-3">9,000円〜/枚</td>
                   <td className="border border-border p-3 text-xs">
                     完全防水。飲食店・ペット向け
                   </td>
@@ -332,17 +332,17 @@ export default function TatamiGuidePricePage() {
                   <td className="border border-border p-3 font-medium">
                     4.5畳
                   </td>
-                  <td className="border border-border p-3">3枚</td>
-                  <td className="border border-border p-3">7,500円〜</td>
-                  <td className="border border-border p-3">13,500円〜</td>
-                  <td className="border border-border p-3">45,000円〜</td>
+                  <td className="border border-border p-3">4.5枚分</td>
+                  <td className="border border-border p-3">14,850円〜</td>
+                  <td className="border border-border p-3">20,250円〜</td>
+                  <td className="border border-border p-3">67,500円〜</td>
                 </tr>
                 <tr className="bg-sumi/2">
                   <td className="border border-border p-3 font-medium">
                     6畳
                   </td>
                   <td className="border border-border p-3">6枚</td>
-                  <td className="border border-border p-3">15,000円〜</td>
+                  <td className="border border-border p-3">19,800円〜</td>
                   <td className="border border-border p-3">27,000円〜</td>
                   <td className="border border-border p-3">90,000円〜</td>
                 </tr>
@@ -351,7 +351,7 @@ export default function TatamiGuidePricePage() {
                     8畳
                   </td>
                   <td className="border border-border p-3">8枚</td>
-                  <td className="border border-border p-3">20,000円〜</td>
+                  <td className="border border-border p-3">26,400円〜</td>
                   <td className="border border-border p-3">36,000円〜</td>
                   <td className="border border-border p-3">120,000円〜</td>
                 </tr>
@@ -360,7 +360,7 @@ export default function TatamiGuidePricePage() {
                     10畳
                   </td>
                   <td className="border border-border p-3">10枚</td>
-                  <td className="border border-border p-3">25,000円〜</td>
+                  <td className="border border-border p-3">33,000円〜</td>
                   <td className="border border-border p-3">45,000円〜</td>
                   <td className="border border-border p-3">150,000円〜</td>
                 </tr>
@@ -368,8 +368,11 @@ export default function TatamiGuidePricePage() {
             </table>
           </div>
           <p className="text-xs text-sumi/60 mt-4">
-            注：関東で一般的な江戸間を基準としています。古い住宅のサイズが異なる場合は別途調整費用が発生することがあります。
+            注：関東で一般的な江戸間を基準としています。古い住宅のサイズが異なる場合は別途調整費用が発生することがあります。金額はすべて税込の目安です。
           </p>
+          <p className="mt-4">
+              <Link href="/price#calc" className="text-sm text-ai underline decoration-border underline-offset-4 hover:decoration-ai">お部屋の広さから、料金の目安を計算する →</Link>
+            </p>
         </section>
 
         {/* ─── 費用が変動する要因 ─── */}

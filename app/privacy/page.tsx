@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { OPERATOR, OPERATOR_ADDRESS, SITE_EMAIL, SITE_NAME, SITE_TEL, SITE_URL } from "@/lib/site";
+import { GA_ID } from "@/lib/analytics";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-base text-sumi mb-3" style={{ fontFamily: "var(--font-serif)" }}>1. 個人情報の収集について</h2>
             <p className="text-sm text-sumi/70 leading-relaxed">
-              お問い合わせフォームから収集する情報：氏名、会社名/施設名、電話番号、メールアドレス、施工場所（住所）、お問い合わせ内容。サービス利用に必要な最低限の情報のみ収集します。
+              お問い合わせフォームから収集する情報：氏名、会社名・施設名、電話番号、メールアドレス、施工場所（市区町村など）、お問い合わせ内容、お客様が添付された写真。サービス利用に必要な最低限の情報のみ収集します。葛飾畳店は、{OPERATOR.name}が運営しています。
             </p>
           </div>
 
@@ -54,7 +55,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-base text-sumi mb-3" style={{ fontFamily: "var(--font-serif)" }}>4. 業務委託について</h2>
             <p className="text-sm text-sumi/70 leading-relaxed">
-              施工業務の一部を協力業者に委託する場合があります。委託先に対しては、個人情報の適切な取り扱いを指導・監督します。
+              施工業務の一部を協力業者に委託する場合があります。委託先に対しては、個人情報の適切な取り扱いを指導・監督します。お問い合わせフォームの内容は、メール送信サービス（Resend）を使って、運営会社（{OPERATOR.name}）のメールアドレスに届きます。
             </p>
           </div>
 
@@ -75,18 +76,26 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-base text-sumi mb-3" style={{ fontFamily: "var(--font-serif)" }}>7. Cookieおよびアクセス解析について</h2>
             <p className="text-sm text-sumi/70 leading-relaxed">
-              当サイトではCookieおよびGoogleアナリティクスを使用し、利用状況の分析を行います。Googleアナリティクスはデータを匿名で収集するものであり、個人を特定する情報は含みません。ブラウザの設定でCookieを無効にすることができますが、一部機能が使用できなくなる場合があります。
+              {GA_ID
+                ? "当サイトでは、利用状況の分析のためにGoogleアナリティクスを使用しています。Cookieを使って、見たページや、電話・お問い合わせのボタンが押されたことを記録します。お客様がフォームに入力された内容は送りません。ブラウザの設定でCookieを無効にすることができます。"
+                : "当サイトでは、現在、アクセス解析のためのCookieを使用していません。使用を始めるときは、このページでお知らせします。"}
             </p>
           </div>
 
           <div>
             <h2 className="text-base text-sumi mb-3" style={{ fontFamily: "var(--font-serif)" }}>8. お問い合わせ窓口</h2>
             <p className="text-sm text-sumi/70 leading-relaxed">
-              個人情報の取り扱いに関するご質問・ご要望は、サイト内のお問い合わせフォームよりご連絡ください。
+              個人情報の取り扱いに関するご質問・ご要望は、下記までご連絡ください。
+              <br />
+              {OPERATOR.name}（{SITE_NAME}の運営会社）
+              <br />
+              {OPERATOR_ADDRESS}
+              <br />
+              電話：{SITE_TEL}　メール：{SITE_EMAIL}
             </p>
           </div>
 
-          <p className="text-xs text-sumi/40 pt-4 border-t border-border">制定日：2026年6月21日</p>
+          <p className="text-xs text-sumi/40 pt-4 border-t border-border">制定日：2026年6月21日　改定日：2026年12月26日</p>
         </div>
       </div>
     </>

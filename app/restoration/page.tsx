@@ -338,9 +338,9 @@ export default function RestorationPage() {
         title="原状回復工事のご相談"
         subtitle="退去後の物件状況・規模をお知らせいただければ、スムーズにご提案できます。"
         primaryLabel="原状回復の相談をする"
-        primaryHref="/contact"
+        primaryHref="/contact#form"
         secondaryLabel="管理会社・法人のご相談"
-        secondaryHref="/contact#business"
+        secondaryHref="/contact?topic=business#form"
       />
     </>
   );

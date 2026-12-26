@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import Marquee from "@/components/ui/motion/Marquee";
-import { SITE_NAME, SITE_TEL, SITE_EMAIL } from "@/lib/site";
+import { GROUP_SITES, OPERATOR, OPERATOR_ADDRESS, SITE_NAME, SITE_TEL, SITE_EMAIL } from "@/lib/site";
 
 const hasTel = (SITE_TEL as string).trim() !== "";
 const hasEmail = (SITE_EMAIL as string).trim() !== "";
@@ -46,7 +46,7 @@ const FOOTER_LINKS = [
       { label: "ブログ", href: "/blog" },
       { label: "専門コラム", href: "/column" },
       { label: "よくある質問", href: "/faq" },
-      { label: "お問い合わせ", href: "/contact" },
+      { label: "お問い合わせ", href: "/contact#form" },
       { label: "プライバシーポリシー", href: "/privacy" },
     ],
   },
@@ -87,7 +87,7 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-sumi text-white overflow-hidden pb-14 md:pb-0">
+    <footer className="relative bg-sumi text-white overflow-hidden pb-16 md:pb-0">
       <div className="absolute inset-0 tatami-dark pointer-events-none" aria-hidden="true" />
       {/* 金色の光 */}
       <div
@@ -129,10 +129,27 @@ export default function Footer() {
                   {SITE_EMAIL}
                 </a>
               )}
-              <Link href="/contact" className="link-draw inline-block text-xs text-kincya hover:text-kincya transition-colors pb-0.5 mt-1">
+              <Link href="/contact#form" className="link-draw inline-block text-xs text-kincya hover:text-kincya transition-colors pb-0.5 mt-1">
                 お問い合わせフォーム →
               </Link>
             </div>
+            <div className="mt-6 space-y-1 text-xs leading-relaxed text-white/55">
+              <p>
+                運営会社：
+                <a href={OPERATOR.url} className="underline decoration-white/25 underline-offset-4 hover:text-white">{OPERATOR.name}</a>
+              </p>
+              <p>{OPERATOR_ADDRESS}</p>
+            </div>
+            <ul className="mt-5 space-y-2 text-xs text-white/55">
+              {GROUP_SITES.map((g) => (
+                <li key={g.url}>
+                  <a href={g.url} className="hover:text-white">
+                    <span className="inline-block">{g.what}：</span>
+                    <span className="inline-block underline decoration-white/25 underline-offset-4">{g.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Links */}

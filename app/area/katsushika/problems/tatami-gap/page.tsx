@@ -434,7 +434,7 @@ export default function TatamiGapPage() {
               葛飾区の畳・ふすま・障子の定期メンテナンス →
             </Link>
             <Link
-              href="/contact"
+              href="/contact#form"
               className="border border-border rounded-sm p-4 text-sm text-sumi/80 hover:border-kincya transition-colors"
             >
               お問い合わせ・無料見積もり →

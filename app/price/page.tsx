@@ -5,6 +5,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import CTASection from "@/components/ui/CTASection";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import FaqAccordion from "@/components/templates/FaqAccordion";
+import PriceCalculator from "@/components/price/PriceCalculator";
+import { BUILDING_PRICES, INTERIOR_PRICES, RESTORATION_PRICES, TATAMI_PRICES, type PriceRow } from "@/data/prices";
 
 export const metadata: Metadata = buildMetadata({
   title: `工事別料金目安｜畳・襖・障子・クロス・床・原状回復 | ${SITE_NAME}`,
@@ -12,52 +14,6 @@ export const metadata: Metadata = buildMetadata({
     "畳表替え・裏返し・新調・縁なし・和紙・樹脂、襖・障子・網戸、クロス・床、原状回復、店舗内装の詳細料金表を網羅。費用が変わる要因、見積もり例、相見積もりの注意点、法人・大量施工、FAQ20問を掲載。現地確認・お見積もり無料。",
   path: "/price",
 });
-
-type Row = { service: string; price: string; unit: string; note: string };
-
-const TATAMI_PRICES: Row[] = [
-  { service: "畳 裏返し", price: "3,300円〜", unit: "1枚あたり（税込）", note: "使用2〜3年の畳表が対象" },
-  { service: "畳 表替え（中国産い草）", price: "4,500円〜", unit: "1枚あたり（税込）", note: "コスト重視" },
-  { service: "畳 表替え（国産い草・機械すき）", price: "5,500円〜", unit: "1枚あたり（税込）", note: "標準グレード" },
-  { service: "畳 表替え（国産い草・手刈り）", price: "8,000円〜", unit: "1枚あたり（税込）", note: "高品質グレード" },
-  { service: "畳 表替え（和紙畳）", price: "8,000円〜", unit: "1枚あたり（税込）", note: "耐久・撥水性重視" },
-  { service: "畳 表替え（樹脂畳）", price: "9,000円〜", unit: "1枚あたり（税込）", note: "水拭き可能" },
-  { service: "畳 新調（建材床・国産い草）", price: "15,000円〜", unit: "1枚あたり（税込）", note: "床+表+縁" },
-  { service: "畳 新調（わら床・国産い草）", price: "20,000円〜", unit: "1枚あたり（税込）", note: "旅館・茶室向け" },
-  { service: "畳 新調（建材床・和紙畳）", price: "18,000円〜", unit: "1枚あたり（税込）", note: "ペット・子育て向け" },
-  { service: "縁なし畳（和紙・半畳）", price: "8,000円〜", unit: "1枚あたり（税込）", note: "和モダン" },
-  { service: "縁なし畳（樹脂・半畳）", price: "10,000円〜", unit: "1枚あたり（税込）", note: "水拭き可能" },
-  { service: "琉球畳（七島い草）", price: "18,000円〜", unit: "1枚あたり（税込）", note: "旅館・茶室向け高品質" },
-  { service: "紋縁・特注縁", price: "別途見積もり", unit: "—", note: "寺社・旅館向け" },
-];
-
-const BUILDING_PRICES: Row[] = [
-  { service: "ふすま張替え（量産紙）", price: "3,000円〜", unit: "1枚あたり（税込）", note: "賃貸・標準" },
-  { service: "ふすま張替え（上級・鳥の子）", price: "別途見積もり", unit: "—", note: "格式ある空間向け" },
-  { service: "障子張替え（普通紙）", price: "2,000円〜", unit: "1枚あたり（税込）", note: "標準" },
-  { service: "障子張替え（強化・プラ障子紙）", price: "別途見積もり", unit: "—", note: "破れにくい" },
-  { service: "網戸張替え（標準ネット）", price: "2,500円〜", unit: "1枚あたり（税込）", note: "18・20メッシュ" },
-  { service: "網戸張替え（ペット・防虫・防塵）", price: "別途見積もり", unit: "—", note: "機能性ネット" },
-];
-
-const INTERIOR_PRICES: Row[] = [
-  { service: "クロス張替え（壁・量産）", price: "800円〜", unit: "m²あたり（税込）", note: "スタンダード" },
-  { service: "クロス張替え（天井）", price: "900円〜", unit: "m²あたり（税込）", note: "" },
-  { service: "機能性クロス（防汚・消臭等）", price: "1,200円〜", unit: "m²あたり（税込）", note: "目的に応じて" },
-  { service: "フローリング張替え（上貼り）", price: "5,000円〜", unit: "m²あたり（税込）", note: "下地が健全な場合" },
-  { service: "フローリング張替え（張替え）", price: "8,000円〜", unit: "m²あたり（税込）", note: "下地補修含む" },
-  { service: "クッションフロア張替え", price: "2,500円〜", unit: "m²あたり（税込）", note: "水回りに多用" },
-  { service: "フロアタイル張替え", price: "4,000円〜", unit: "m²あたり（税込）", note: "" },
-];
-
-const RESTORATION_PRICES: Row[] = [
-  { service: "賃貸退去後の原状回復（1R・畳含む）", price: "50,000円〜", unit: "一式（税込）", note: "範囲により変動" },
-  { service: "賃貸退去後の原状回復（1LDK）", price: "100,000円〜", unit: "一式（税込）", note: "範囲により変動" },
-  { service: "賃貸退去後の原状回復（2DK・畳2室）", price: "120,000円〜", unit: "一式（税込）", note: "畳・建具・クロス含む" },
-  { service: "店舗退去後の原状回復", price: "別途見積もり", unit: "—", note: "規模・状況により大きく変動" },
-  { service: "不動産売買前の内装整備", price: "別途見積もり", unit: "—", note: "複合施工一括対応可" },
-  { service: "店舗内装（小上がり造作含む）", price: "別途見積もり", unit: "—", note: "規模により変動" },
-];
 
 const FACTORS = [
   { t: "素材・グレード", d: "い草の産地・等級、和紙・樹脂、手刈り/機械すきで価格が変わります。" },
@@ -150,7 +106,7 @@ const PRICE_SCHEMA = {
   },
 };
 
-function PriceTable({ title, rows, unitHeader }: { title: string; rows: Row[]; unitHeader: string }) {
+function PriceTable({ title, rows, unitHeader }: { title: string; rows: PriceRow[]; unitHeader: string }) {
   return (
     <div className="mt-12 first:mt-0">
       <h2 className="text-2xl text-sumi mb-6" style={{ fontFamily: "var(--font-serif)" }}>{title}</h2>
@@ -205,6 +161,12 @@ export default function PricePage() {
             <span className="text-kincya font-medium">現地確認・お見積もりは無料です。</span>
             見積もり後のキャンセルも費用は発生しません。まずはお気軽にご相談ください。
           </p>
+        </div>
+      </section>
+
+      <section id="calc" className="scroll-mt-20 bg-kiji/50 py-14">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <PriceCalculator />
         </div>
       </section>
 
@@ -290,10 +252,10 @@ export default function PricePage() {
           </div>
 
           <div className="text-center mt-12 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="inline-block bg-sumi text-white text-sm px-10 py-4 tracking-wider hover:bg-sumi-light transition-colors duration-300">
+            <Link href="/contact#form" className="inline-block bg-sumi text-white text-sm px-10 py-4 tracking-wider hover:bg-sumi-light transition-colors duration-300">
               無料見積もりを依頼する
             </Link>
-            <Link href="/contact#business" className="inline-block border border-sumi text-sumi text-sm px-10 py-4 tracking-wider hover:bg-sumi/5 transition-colors duration-300">
+            <Link href="/contact?topic=business#form" className="inline-block border border-sumi text-sumi text-sm px-10 py-4 tracking-wider hover:bg-sumi/5 transition-colors duration-300">
               法人・管理会社のご相談
             </Link>
           </div>
@@ -312,7 +274,7 @@ export default function PricePage() {
               { label: "葛飾区の原状回復", href: "/area/katsushika/restoration" },
               { label: "亀有の畳張替え", href: "/area/katsushika/kameari" },
               { label: "新小岩の畳張替え", href: "/area/katsushika/shinkoiwa" },
-              { label: "お問い合わせ・見積もり", href: "/contact" },
+              { label: "お問い合わせ・見積もり", href: "/contact#form" },
               { label: "葛飾区の対応エリア", href: "/area/katsushika" },
             ].map((item) => (
               <Link key={item.href} href={item.href} className="text-xs text-center text-sumi/60 hover:text-ai border border-border py-2 px-3 bg-white hover:border-ai/30 transition-colors">

@@ -39,7 +39,7 @@ export default function BusinessSection() {
                     法人向けサービスを見る
                   </Link>
                 </Magnetic>
-                <Link href="/contact#business" className="link-draw pb-0.5 text-xs tracking-wide text-white/55 hover:text-white">
+                <Link href="/contact?topic=business#form" className="link-draw pb-0.5 text-xs tracking-wide text-white/55 hover:text-white">
                   法人・管理会社のご相談はこちら →
                 </Link>
               </div>

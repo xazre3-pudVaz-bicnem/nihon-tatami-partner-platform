@@ -239,7 +239,7 @@ export default function ForTempleShrinePageRoute() {
           { label: "店舗向けページ", href: "/area/katsushika/for-store" },
           { label: "柴又の畳張替え", href: "/area/katsushika/shibamata" },
           { label: "堀切の畳張替え", href: "/area/katsushika/horikiri" },
-          { label: "お問い合わせ", href: "/contact" },
+          { label: "お問い合わせ", href: "/contact#form" },
         ]}
         canonicalPath="/area/katsushika/for-temple-shrine"
         serviceTypeName="寺院・神社向け畳・内装工事"

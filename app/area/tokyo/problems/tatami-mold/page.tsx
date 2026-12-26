@@ -334,7 +334,7 @@ export default function TatamiMoldTokyoPage() {
               <tbody className="divide-y divide-border">
                 <tr className="bg-white">
                   <td className="px-4 py-3">裏返し</td>
-                  <td className="px-4 py-3">2,500円〜</td>
+                  <td className="px-4 py-3">3,300円〜</td>
                   <td className="px-4 py-3 text-sumi/70">軽度の場合・使用2〜3年以内</td>
                 </tr>
                 <tr className="bg-shiro">
@@ -344,7 +344,7 @@ export default function TatamiMoldTokyoPage() {
                 </tr>
                 <tr className="bg-white">
                   <td className="px-4 py-3">表替え（和紙・樹脂）</td>
-                  <td className="px-4 py-3">6,500円〜</td>
+                  <td className="px-4 py-3">8,000円〜</td>
                   <td className="px-4 py-3 text-sumi/70">カビに強い素材への変更</td>
                 </tr>
                 <tr className="bg-shiro">
@@ -406,7 +406,7 @@ export default function TatamiMoldTokyoPage() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-kincya hover:underline">
+              <Link href="/contact#form" className="text-kincya hover:underline">
                 お問い合わせ・無料見積もり →
               </Link>
             </li>

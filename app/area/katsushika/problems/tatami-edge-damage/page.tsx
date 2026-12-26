@@ -96,7 +96,7 @@ const faqSchema = {
       name: "縁の表替えはどのくらいの費用がかかりますか？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "縁付きの表替えはい草素材で4,500円〜/枚、和紙素材で6,500円〜/枚が目安です。縁なし畳（半畳）は7,000円〜/枚が目安です。素材・枚数・サイズにより変動します。正確な費用は現地確認後にご案内します。",
+        text: "縁付きの表替えはい草素材で4,500円〜/枚、和紙素材で8,000円〜/枚が目安です。縁なし畳（半畳）は8,000円〜/枚が目安です。素材・枚数・サイズにより変動します。正確な費用は現地確認後にご案内します。",
       },
     },
     {
@@ -176,7 +176,7 @@ const faqs: { q: string; a: string; category: "general" | "price" | "timing" | "
   {
     category: "price",
     q: "縁の表替えはどのくらいの費用がかかりますか？",
-    a: "縁付きの表替えはい草素材で4,500円〜/枚、和紙素材で6,500円〜/枚が目安です。縁なし畳（半畳）は7,000円〜/枚が目安です。素材・枚数・サイズにより変動します。正確な費用は現地確認後にご案内します。",
+    a: "縁付きの表替えはい草素材で4,500円〜/枚、和紙素材で8,000円〜/枚が目安です。縁なし畳（半畳）は8,000円〜/枚が目安です。素材・枚数・サイズにより変動します。正確な費用は現地確認後にご案内します。",
   },
   {
     category: "general",
@@ -366,12 +366,12 @@ export default function TatamiEdgeDamagePage() {
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-sumi/80">表替え（縁付き）和紙</td>
-                  <td className="py-3 px-4 text-sumi/80">6,500円〜</td>
+                  <td className="py-3 px-4 text-sumi/80">8,000円〜</td>
                   <td className="py-3 px-4 text-sumi/60">耐久性・耐湿性に優れた素材</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-sumi/80">縁なし（半畳）</td>
-                  <td className="py-3 px-4 text-sumi/80">7,000円〜</td>
+                  <td className="py-3 px-4 text-sumi/80">8,000円〜</td>
                   <td className="py-3 px-4 text-sumi/60">和紙・樹脂など。デザイン性が高い</td>
                 </tr>
               </tbody>
@@ -425,7 +425,7 @@ export default function TatamiEdgeDamagePage() {
               葛飾区の対応エリア一覧 →
             </Link>
             <Link
-              href="/contact"
+              href="/contact#form"
               className="border border-border rounded-sm p-4 text-sm text-sumi/80 hover:border-kincya transition-colors"
             >
               お問い合わせ・無料見積もり →

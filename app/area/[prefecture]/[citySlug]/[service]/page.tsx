@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 import { AREAS, AREA_SERVICES, getPrefecture, getCity, getAreaService, generatedCities } from "@/data/areas";
 import { getLocalAreaContent } from "@/data/katsushika-areas";
+import { areaRobots, isIndexedArea } from "@/lib/area-index";
 import AreaPageTemplate from "@/components/templates/AreaPageTemplate";
 
 type Props = { params: Promise<{ prefecture: string; citySlug: string; service: string }> };
@@ -26,11 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = getCity(prefecture, citySlug);
   const svc = getAreaService(service);
   if (!found || !svc) return { title: { absolute: `ページが見つかりません | ${SITE_NAME}` } };
-  return buildMetadata({
+  return { ...areaRobots(isIndexedArea(prefecture, citySlug, service)), ...buildMetadata({
     title: `${found.pref.name}${found.city.name}の${svc.name} | ${SITE_NAME}`,
     description: `${found.pref.name}${found.city.name}で${svc.name}に対応。現地確認・お見積もり無料。素材や枚数により費用は変動します。法人・複数物件もご相談ください。`,
     path: `/area/${prefecture}/${citySlug}/${service}`,
-  });
+  }) };
 }
 
 export default async function CityServicePage({ params }: Props) {

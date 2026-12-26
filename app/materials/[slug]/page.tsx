@@ -115,7 +115,7 @@ export default async function MaterialPage({ params }: Props) {
             <div className="bg-sumi text-white p-5">
               <h3 className="text-sm mb-3" style={{ fontFamily: "var(--font-serif)" }}>素材選びのご相談</h3>
               <p className="text-xs text-white/60 mb-4 leading-relaxed">用途やご予算に合わせて最適な素材をご提案します。現地確認・お見積もりは無料です。</p>
-              <Link href="/contact" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">無料で相談する</Link>
+              <Link href="/contact#form" className="block text-xs text-center border border-kincya text-kincya py-2.5 hover:bg-kincya hover:text-white transition-all duration-300">無料で相談する</Link>
             </div>
 
             {m.relatedServices && m.relatedServices.length > 0 && (

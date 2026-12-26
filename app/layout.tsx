@@ -6,10 +6,11 @@ import Footer from "@/components/layout/Footer";
 import IntroCurtain, { INTRO_SCRIPT } from "@/components/ui/IntroCurtain";
 import FontActivator, { FONTS_SCRIPT } from "@/components/ui/FontActivator";
 import StickyContactBar from "@/components/ui/StickyContactBar";
+import Analytics from "@/components/layout/Analytics";
 import MotionProvider from "@/components/ui/motion/MotionProvider";
 import SmoothScroll from "@/components/ui/motion/SmoothScroll";
 import ScrollProgress from "@/components/ui/motion/ScrollProgress";
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SITE_TEL, SITE_EMAIL, AREA_SERVED_SCHEMA } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SITE_TEL, SITE_EMAIL, AREA_SERVED_SCHEMA, ADDRESS_SCHEMA, PARENT_ORG_SCHEMA } from "@/lib/site";
 
 // 見出しの明朝体は next/font で自己ホスト（外部CSSの読み込み待ちをなくし、表示を速くする）。
 // 適用はタブレット・PCのみ、ページ読み込み後（FontActivator が html に .fonts-ready を付ける / globals.css 参照）。
@@ -70,7 +71,8 @@ const GLOBAL_SCHEMA = {
       image: `${SITE_URL}/og-image.jpg`,
       priceRange: "¥¥",
       currenciesAccepted: "JPY",
-      paymentAccepted: "Cash, Credit Card, Bank Transfer",
+      address: ADDRESS_SCHEMA,
+      parentOrganization: PARENT_ORG_SCHEMA,
       areaServed: AREA_SERVED_SCHEMA,
       knowsAbout: [
         "畳工事",
@@ -131,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <StickyContactBar />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

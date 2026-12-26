@@ -85,7 +85,7 @@ export default function ShojiStrongPaperPage() {
       price={[
         { service: "強化紙", price: "2,200円〜/枚", note: "和紙の風合い＋強度" },
         { service: "プラスチック障子紙", price: "2,500円〜/枚", note: "最も破れにくい" },
-        { service: "普通紙（参考）", price: "1,500円〜/枚", note: "標準" },
+        { service: "普通紙（参考）", price: "2,000円〜/枚", note: "標準" },
       ]}
       faqs={faqs}
       relatedServices={[

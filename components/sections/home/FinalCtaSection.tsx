@@ -55,7 +55,7 @@ export default function FinalCtaSection() {
             <p className="mb-9 text-sm leading-relaxed text-white/60">現地確認・お見積もりは無料です。素材・施工方法について丁寧にご説明します。</p>
             <Magnetic>
               <Link
-                href="/contact"
+                href="/contact#form"
                 className="btn-shine group inline-flex items-center gap-3 bg-kincya px-8 py-4 text-xs tracking-[0.2em] text-white transition-colors duration-300 hover:bg-do"
               >
                 無料見積もりを依頼する
@@ -91,7 +91,7 @@ export default function FinalCtaSection() {
             <p className="mb-9 text-sm leading-relaxed text-white/60">複数物件・継続取引に対応。スピーディーな現地対応・写真付き報告書の発行。</p>
             <Magnetic strength={0.2}>
               <Link
-                href="/contact#business"
+                href="/contact?topic=business#form"
                 className="inline-flex items-center gap-3 border border-white/30 px-8 py-4 text-xs tracking-[0.2em] text-white transition-colors duration-300 hover:bg-white/10"
               >
                 法人向けお問い合わせ

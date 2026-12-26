@@ -207,7 +207,7 @@ export default function BusinessPage() {
 
       <CTASection
         primaryLabel="法人・管理会社のご相談"
-        primaryHref="/contact#business"
+        primaryHref="/contact?topic=business#form"
         secondaryLabel="施工事例を見る"
         secondaryHref="/works"
         title="法人のお客様のご相談をお待ちしています"

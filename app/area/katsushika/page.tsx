@@ -251,7 +251,7 @@ export default function KatsushikaPage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/contact"
+              href="/contact#form"
               className="inline-block bg-kincya text-white text-sm px-6 py-3 tracking-wide hover:bg-kincya/90 transition-colors"
             >
               無料で見積もりを相談する
@@ -510,16 +510,16 @@ export default function KatsushikaPage() {
                 </thead>
                 <tbody>
                   {[
-                    { label: "畳 裏返し", price: "2,500円〜/枚", note: "使用2〜3年・表面に損傷がない場合" },
+                    { label: "畳 裏返し", price: "3,300円〜/枚", note: "使用2〜3年・表面に損傷がない場合" },
                     { label: "畳 表替え（い草）", price: "4,500円〜/枚", note: "素材・グレードにより変動" },
-                    { label: "畳 表替え（和紙）", price: "6,500円〜/枚", note: "ダニ対策・ペット向け" },
-                    { label: "畳 表替え（樹脂）", price: "7,500円〜/枚", note: "防水・水拭き可能" },
+                    { label: "畳 表替え（和紙）", price: "8,000円〜/枚", note: "ダニ対策・ペット向け" },
+                    { label: "畳 表替え（樹脂）", price: "9,000円〜/枚", note: "防水・水拭き可能" },
                     { label: "畳 新調（建材床）", price: "15,000円〜/枚", note: "床ごと交換。サイズにより変動" },
                     { label: "畳 新調（わら床）", price: "20,000円〜/枚", note: "本格畳。旅館・寺社向け" },
                     { label: "縁なし畳（琉球畳）", price: "18,000円〜/枚", note: "半畳サイズ" },
                     { label: "襖 張替え", price: "3,000円〜/枚", note: "素材により変動" },
-                    { label: "障子 張替え", price: "2,500円〜/枚", note: "機能紙は別途" },
-                    { label: "網戸 張替え", price: "1,500円〜/枚", note: "素材により変動" },
+                    { label: "障子 張替え", price: "2,000円〜/枚", note: "機能紙は別途" },
+                    { label: "網戸 張替え", price: "2,500円〜/枚", note: "素材により変動" },
                     { label: "クロス張替え", price: "800円〜/m²", note: "壁・天井別途" },
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-kiji/20"}>
@@ -531,7 +531,10 @@ export default function KatsushikaPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-sumi/40 mt-2">税別表示。正確な費用は現地確認後にお見積もりします。</p>
+            <p className="text-xs text-sumi/60 mt-2">すべて税込の目安です。正確な費用は現地確認後にお見積もりします。</p>
+            <p className="mt-4">
+              <Link href="/price#calc" className="text-sm text-ai underline decoration-border underline-offset-4 hover:decoration-ai">お部屋の広さから、料金の目安を計算する →</Link>
+            </p>
           </div>
 
           {/* 施工の流れ */}
@@ -611,7 +614,7 @@ export default function KatsushikaPage() {
               { label: "葛飾区の原状回復", href: "/area/katsushika/restoration" },
               { label: "葛飾区の畳料金ガイド", href: "/area/katsushika/guide-tatami-price" },
               { label: "料金目安", href: "/price" },
-              { label: "お問い合わせ", href: "/contact" },
+              { label: "お問い合わせ", href: "/contact#form" },
             ].map((link) => (
               <Link
                 key={link.href}

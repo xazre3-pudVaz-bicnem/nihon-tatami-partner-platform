@@ -346,7 +346,7 @@ export default function TatamiSmellPage() {
               <tbody className="divide-y divide-border">
                 <tr className="bg-white">
                   <td className="px-4 py-3">裏返し</td>
-                  <td className="px-4 py-3">2,500円〜</td>
+                  <td className="px-4 py-3">3,300円〜</td>
                   <td className="px-4 py-3 text-sumi/70">軽度・使用2〜3年の場合</td>
                 </tr>
                 <tr className="bg-shiro">
@@ -428,7 +428,7 @@ export default function TatamiSmellPage() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-kincya hover:underline">
+              <Link href="/contact#form" className="text-kincya hover:underline">
                 お問い合わせ・無料見積もり →
               </Link>
             </li>

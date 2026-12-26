@@ -22,7 +22,7 @@ export default function NotFound() {
             { label: "原状回復", href: "/restoration" },
             { label: "料金の目安", href: "/price" },
             { label: "施工対応例", href: "/works" },
-            { label: "お問い合わせ", href: "/contact" },
+            { label: "お問い合わせ", href: "/contact#form" },
           ].map((l) => (
             <Link
               key={l.href}

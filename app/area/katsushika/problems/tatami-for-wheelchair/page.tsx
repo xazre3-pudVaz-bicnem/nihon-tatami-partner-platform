@@ -315,12 +315,12 @@ export default function TatamiForWheelchairPage() {
               <tbody className="divide-y divide-border">
                 <tr>
                   <td className="py-3 pr-6 text-sumi/80">樹脂畳 表替え</td>
-                  <td className="py-3 pr-6 text-sumi/80">6,500円〜</td>
+                  <td className="py-3 pr-6 text-sumi/80">9,000円〜</td>
                   <td className="py-3 text-sumi/60">車いす対応・水拭き可</td>
                 </tr>
                 <tr>
                   <td className="py-3 pr-6 text-sumi/80">和紙畳 表替え</td>
-                  <td className="py-3 pr-6 text-sumi/80">6,500円〜</td>
+                  <td className="py-3 pr-6 text-sumi/80">8,000円〜</td>
                   <td className="py-3 text-sumi/60">耐久性・撥水性が高い</td>
                 </tr>
                 <tr>
@@ -387,7 +387,7 @@ export default function TatamiForWheelchairPage() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-kincya hover:underline">
+              <Link href="/contact#form" className="text-kincya hover:underline">
                 お問い合わせ・無料見積もり →
               </Link>
             </li>

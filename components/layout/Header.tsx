@@ -137,7 +137,7 @@ export default function Header() {
           <div className="flex items-center gap-3 shrink-0">
             {/* 法人のご相談（1280px 以上） */}
             <Link
-              href="/contact#business"
+              href="/contact?topic=business#form"
               className={`hidden xl:inline-block text-[11px] px-4 py-2 border transition-all duration-300 whitespace-nowrap tracking-wider ${
                 scrolled
                   ? "border-sumi/20 text-sumi/60 hover:border-sumi/50 hover:text-sumi"
@@ -148,7 +148,7 @@ export default function Header() {
             </Link>
             {/* 無料見積もり（640px 以上） */}
             <Link
-              href="/contact"
+              href="/contact#form"
               className={`btn-shine hidden sm:inline-block text-[11px] px-5 py-2.5 tracking-wider whitespace-nowrap transition-colors duration-300 ${
                 solid && !open ? "bg-sumi text-white hover:bg-ai" : "bg-kincya text-white hover:bg-do"
               }`}
@@ -231,14 +231,14 @@ export default function Header() {
                 className="mt-8 grid sm:grid-cols-2 gap-2.5"
               >
                 <Link
-                  href="/contact"
+                  href="/contact#form"
                   onClick={() => setOpen(false)}
                   className="btn-shine flex items-center justify-center py-4 text-xs text-white tracking-[0.25em] bg-kincya hover:bg-do transition-colors"
                 >
                   無料見積もりを依頼する
                 </Link>
                 <Link
-                  href="/contact#business"
+                  href="/contact?topic=business#form"
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-center py-4 text-xs text-white/75 tracking-[0.2em] border border-white/15 hover:bg-white/5 transition-colors"
                 >

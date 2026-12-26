@@ -197,7 +197,7 @@ export default function TokyoForRealEstatePage() {
           { service: "表替え（上位グレード）", price: "8,000円〜/枚", note: "高品質素材で印象アップ" },
           { service: "新調（建材床・薄型）", price: "15,000円〜/枚", note: "老朽化が進んでいる場合。マンション薄型対応" },
           { service: "ふすま張替え", price: "3,500円〜/枚", note: "畳とセット依頼で和室全体を整備" },
-          { service: "障子張替え", price: "2,500円〜/枚", note: "同上" },
+          { service: "障子張替え", price: "2,000円〜/枚", note: "同上" },
         ]}
         faqs={faqItems}
         relatedServices={[
