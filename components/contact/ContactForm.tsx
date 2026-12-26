@@ -385,7 +385,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status !== "idle"}
-        className="w-full bg-kincya py-4 text-base tracking-wider text-white transition-colors duration-300 hover:bg-do disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full bg-kincya-ink py-4 text-base tracking-wider text-white transition-colors duration-300 hover:bg-do disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "sending" ? "送信しています" : "この内容で送る"}
       </button>

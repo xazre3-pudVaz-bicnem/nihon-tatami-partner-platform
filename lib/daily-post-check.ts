@@ -9,68 +9,32 @@
  *   一般の助言は止めない（止めると、まともな記事まで落ちて投稿が止まる）。規則を足したら scripts/test-daily-post-check.ts に例を足す。
  */
 
+import { GUIDE_PAGES } from "@/data/pages";
+
 export const SITE_ORIGIN = "https://www.tatami-partners.jp";
+
+/** 案内のページ（data/pages.ts）のほかに、本文からつないでよいページ */
+const CORE_LINKS: Record<string, string> = {
+  "/services": "工事の一覧と、傷み方ごとの選び方",
+  "/interior": "壁紙・床・和室リフォーム",
+  "/restoration": "原状回復",
+  "/business": "法人・施設向けの工事",
+  "/problems": "畳・襖・障子・床のお悩み",
+  "/purpose": "法事・引っ越し・ペットなど、目的ごとの畳と和室",
+  "/works": "施工実績と工事の例",
+  "/flow": "ご相談から工事までの流れ",
+  "/price": "料金表",
+  "/contact": "お問い合わせ",
+  "/about": "会社案内",
+};
+
+/** 都県と近くの市区のページ。記事は葛飾区の話だけを書き、「埼玉」は使わない言葉なので、つなぐ先に出さない */
+const NEIGHBOUR_PAGE = /^\/area\/(?:tokyo|chiba|saitama)(?:\/|$)/;
 
 /** 本文からつないでよい、サイトに実在するページ（これ以外のリンクがある記事は落とす。test-daily-post-check.ts が実在を確かめる） */
 export const INTERNAL_LINKS: Record<string, string> = {
-  "/services": "サービス一覧",
-  "/services/tatami": "畳工事",
-  "/services/tatami-omotegae": "畳の表替え",
-  "/services/tatami-uragaeshi": "畳の裏返し",
-  "/services/tatami-shinchou": "畳の新調",
-  "/services/tatami-beri": "畳の縁",
-  "/services/washi-tatami": "和紙畳",
-  "/services/herinashi-tatami": "縁なし畳",
-  "/services/ryukyu-tatami": "琉球畳",
-  "/services/fusuma-shoji-amido": "襖・障子・網戸の張替え",
-  "/fusuma": "襖の張替え",
-  "/fusuma/replacement": "襖の張替えの進め方",
-  "/shoji": "障子の張替え",
-  "/shoji/replacement": "障子の張替えの進め方",
-  "/shoji/strong-paper": "破れにくい障子紙",
-  "/interior": "内装工事",
-  "/interior/house-renovation": "和室リフォーム",
-  "/interior/cross": "壁紙の張替え",
-  "/interior/floor": "床の張替え",
-  "/flooring": "床工事",
-  "/restoration": "原状回復",
-  "/restoration/rental": "賃貸の原状回復",
-  "/restoration/owner": "オーナー向けの原状回復",
-  "/restoration/management-company": "管理会社向けの原状回復",
-  "/business": "法人・施設向けの工事",
-  "/business/ryokan": "旅館・ホテルの畳",
-  "/business/store": "店舗の畳",
-  "/business/temple-shrine": "寺院・神社の畳",
-  "/business/property-management": "管理会社の方へ",
-  "/business/rental-owner": "賃貸オーナーの方へ",
-  "/for-temple": "寺院・神社の方へ",
-  "/needs/mold": "畳のカビ",
-  "/needs/dani": "畳のダニ",
-  "/needs/sasakure": "畳のささくれ",
-  "/needs/sunken-tatami": "畳の沈み",
-  "/needs/children": "子どものいる家の畳",
-  "/needs/before-sale": "売却前の畳と内装",
-  "/needs/before-guest-arrival": "お客様を迎える前の畳替え",
-  "/problems/shoji-tear": "障子の破れ",
-  "/purpose/modern-japanese-room": "和モダンの部屋づくり",
-  "/materials/igusa": "い草の畳表",
-  "/materials/japanese-igusa": "国産い草",
-  "/guide/how-to-choose-tatami": "畳の選び方",
-  "/guide/tatami-maintenance": "畳のお手入れ",
-  "/compare/omotegae-uragaeshi-shinchou": "表替え・裏返し・新調の違い",
-  "/compare/igusa-washi-resin": "い草・和紙・樹脂の比較",
-  "/works": "施工例",
-  "/flow": "ご相談から工事までの流れ",
-  "/price": "料金の目安",
-  "/contact": "お問い合わせ",
-  "/about": "会社案内",
-  "/area/katsushika": "葛飾区の畳工事",
-  "/area/katsushika/guide-tatami-price": "葛飾区の畳の料金ガイド",
-  "/area/katsushika/guide-tatami-maintenance": "葛飾区の畳のお手入れガイド",
-  "/area/katsushika/problems/tatami-mold": "葛飾区の畳のカビ",
-  "/area/katsushika/problems/tatami-gap": "畳のすき間",
-  "/area/katsushika/problems/tatami-edge-damage": "畳の縁の傷み",
-  "/area/katsushika/problems/tatami-flood-damage": "畳の水濡れ・浸水",
+  ...CORE_LINKS,
+  ...Object.fromEntries(GUIDE_PAGES.filter((page) => !NEIGHBOUR_PAGE.test(page.path)).map((page) => [page.path, page.title])),
 };
 
 /** 自社の名前・自社を指す語（このあとの「実績」「保証」などは、確認できない自社の話） */

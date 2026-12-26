@@ -25,8 +25,8 @@ export default function FinalCtaSection() {
             <h2 className="mb-4 text-2xl text-white" style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.08em" }}>
               対応エリア
             </h2>
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/60">
-              東京都葛飾区の全域を中心に、東京・千葉・埼玉・神奈川・群馬・栃木・茨城の1都6県に対応。旅館・寺社・大規模法人案件については、遠方への対応も承ります。
+            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/75">
+              東京都葛飾区の全域に伺います。東京・千葉・埼玉・神奈川・群馬・栃木・茨城の1都6県のご相談もお受けしています。
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:gap-8">
               <Link href="/area/katsushika" className="link-draw mx-auto pb-0.5 text-sm text-kincya sm:mx-0">
@@ -47,18 +47,18 @@ export default function FinalCtaSection() {
             <p className="mb-5 text-[10px] tracking-[0.42em] text-kincya uppercase">For Individual</p>
           </ScrollReveal>
           <RevealText
-            lines={["畳の張替え・内装工事の", "ご相談はこちら"]}
+            lines={["お部屋の写真を、", "送ってください"]}
             className="mb-5 text-2xl leading-snug text-white sm:text-3xl"
             style={{ fontFamily: "var(--font-serif)" }}
           />
           <ScrollReveal delay={0.2}>
-            <p className="mb-9 text-sm leading-relaxed text-white/60">現地確認・お見積もりは無料です。素材・施工方法について丁寧にご説明します。</p>
+            <p className="mb-9 text-sm leading-relaxed text-white/75">部屋全体と、傷んだ所の写真、枚数があれば、直し方と概算をお返事します。現地の確認とお見積もりは無料です。</p>
             <Magnetic>
               <Link
                 href="/contact#form"
-                className="btn-shine group inline-flex items-center gap-3 bg-kincya px-8 py-4 text-xs tracking-[0.2em] text-white transition-colors duration-300 hover:bg-do"
+                className="btn-shine group inline-flex items-center gap-3 bg-kincya-ink px-8 py-4 text-sm tracking-[0.12em] text-white transition-colors duration-300 hover:bg-do"
               >
-                無料見積もりを依頼する
+                写真を付けて相談する
                 <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
               </Link>
             </Magnetic>
@@ -71,7 +71,7 @@ export default function FinalCtaSection() {
                 >
                   {SITE_TEL}
                 </a>
-                <span className="ml-3 text-xs text-white/35">9:00〜18:00</span>
+                <span className="ml-3 text-xs text-white/65">9:00〜18:00</span>
               </div>
             )}
           </ScrollReveal>
@@ -83,23 +83,23 @@ export default function FinalCtaSection() {
             <p className="mb-5 text-[10px] tracking-[0.42em] text-white/40 uppercase">For Business</p>
           </ScrollReveal>
           <RevealText
-            lines={["法人・管理会社様の", "継続案件もご相談ください。"]}
+            lines={["会社・管理会社の方は、", "こちらから"]}
             className="mb-5 text-2xl leading-snug text-white sm:text-3xl"
             style={{ fontFamily: "var(--font-serif)" }}
           />
           <ScrollReveal delay={0.2}>
-            <p className="mb-9 text-sm leading-relaxed text-white/60">複数物件・継続取引に対応。スピーディーな現地対応・写真付き報告書の発行。</p>
+            <p className="mb-9 text-sm leading-relaxed text-white/75">工事ごとに分けた見積もりと、前と後の写真を付けた報告書をお出しします。1部屋からお受けします。</p>
             <Magnetic strength={0.2}>
               <Link
                 href="/contact?topic=business#form"
-                className="inline-flex items-center gap-3 border border-white/30 px-8 py-4 text-xs tracking-[0.2em] text-white transition-colors duration-300 hover:bg-white/10"
+                className="inline-flex items-center gap-3 border border-white/30 px-8 py-4 text-sm tracking-[0.12em] text-white transition-colors duration-300 hover:bg-white/10"
               >
-                法人向けお問い合わせ
+                会社・管理会社の相談
               </Link>
             </Magnetic>
             <div className="mt-6">
-              <Link href="/business" className="link-draw pb-0.5 text-xs text-white/50 hover:text-white">
-                法人向けサービス詳細 →
+              <Link href="/business" className="link-draw pb-0.5 text-sm text-white/75 hover:text-white">
+                会社・施設のページを見る →
               </Link>
             </div>
           </ScrollReveal>

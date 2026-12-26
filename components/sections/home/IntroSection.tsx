@@ -13,7 +13,7 @@ export default function IntroSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-shiro py-28 sm:py-36">
+    <section className="relative overflow-hidden bg-shiro py-24 sm:py-32">
       {/* 大きな輪郭文字（装飾） */}
       <p
         aria-hidden="true"
@@ -33,18 +33,13 @@ export default function IntroSection() {
         />
 
         <div className="mt-20 grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="md:col-span-6 space-y-5 text-sm leading-[2] text-sumi/70">
+          <div className="md:col-span-6 space-y-5 text-[15px] leading-[2] text-sumi/80">
             <ScrollReveal>
-              <p>葛飾畳店は、畳の表替え・裏返し・新調を中心に、襖・障子・内装工事・原状回復までご相談いただける専門窓口です。</p>
+              <p>葛飾区亀有の会社、株式会社サイプレスが運営する畳の店です。畳のほかに、襖・障子・網戸の張替え、壁紙や床の工事、賃貸の部屋の原状回復もお受けしています。</p>
             </ScrollReveal>
             <ScrollReveal delay={0.08}>
               <p>
-                一般住宅の和室から、賃貸物件の退去後整備、不動産会社・管理会社の継続案件、旅館・寺社・店舗の空間整備まで、用途に合わせた施工相談を受け付けています。
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={0.16}>
-              <p>
-                東京都葛飾区の全域（亀有・金町・柴又・新小岩・立石・堀切など）を中心に、1都6県（東京・千葉・埼玉・神奈川・群馬・栃木・茨城）のご相談に対応しています。い草・和紙・樹脂・縁なし畳など幅広い素材と施工方法に対応し、現地確認・お見積もりは無料です。
+                畳は、すぐに替えなくてよいことも多いものです。拭き方や、置き方を変えるだけで済む傷みもあります。写真を送っていただければ、替えたほうがよいか、まだ使えるかからお答えします。
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.24}>
@@ -53,7 +48,7 @@ export default function IntroSection() {
                   会社情報を見る →
                 </Link>
                 <Link href="/contact#form" className="link-draw pb-0.5 text-sm text-kincya-ink tracking-wide">
-                  お問い合わせはこちら →
+                  写真を付けて相談する →
                 </Link>
               </div>
             </ScrollReveal>
@@ -66,7 +61,7 @@ export default function IntroSection() {
                 delay={0.05 + i * 0.06}
                 className="group flex gap-6 border-b border-border py-4 transition-colors duration-300 hover:border-kincya/50"
               >
-                <dt className="w-28 shrink-0 text-xs tracking-wide text-sumi/65 pt-0.5">{row.label}</dt>
+                <dt className="w-28 shrink-0 text-sm tracking-wide text-sumi/65">{row.label}</dt>
                 <dd className="text-sm text-sumi/80 [word-break:auto-phrase]">{row.value}</dd>
               </ScrollReveal>
             ))}

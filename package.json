@@ -11,6 +11,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.110.0",
     "@vercel/blob": "^2.9.0",
+    "budoux": "^0.9.3",
     "framer-motion": "^12.40.0",
     "gray-matter": "^4.0.3",
     "lenis": "^1.1.20",

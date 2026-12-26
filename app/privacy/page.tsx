@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/metadata";
 import { OPERATOR, OPERATOR_ADDRESS, SITE_EMAIL, SITE_NAME, SITE_TEL, SITE_URL } from "@/lib/site";
 import { GA_ID } from "@/lib/analytics";
 import Breadcrumb from "@/components/ui/Breadcrumb";

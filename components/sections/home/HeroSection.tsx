@@ -26,7 +26,7 @@ function EstimateBadge() {
         </text>
       </svg>
       <span
-        className="relative flex h-20 w-20 flex-col items-center justify-center rounded-full bg-kincya text-white transition-transform duration-500 group-hover:scale-110"
+        className="relative flex h-20 w-20 flex-col items-center justify-center rounded-full bg-kincya-ink text-white transition-transform duration-500 group-hover:scale-110"
         style={{ fontFamily: "var(--font-serif)" }}
       >
         <span className="text-[11px] tracking-[0.2em] leading-tight">見積</span>
@@ -91,7 +91,7 @@ export default function HeroSection({ areas }: { areas: string[] }) {
 
           <div className="anim-draw-x mt-7 h-px w-20" style={{ ...d(1150), background: "linear-gradient(90deg, #B88942, transparent)" }} aria-hidden="true" />
 
-          <p className="mt-7 text-sm text-white/60 leading-relaxed max-w-xl anim-fade-up" style={d(1250)}>
+          <p className="mt-7 text-sm text-white/75 leading-relaxed max-w-xl anim-fade-up" style={d(1250)}>
             葛飾区を中心に、住宅・旅館・寺社・店舗まで。畳と内装の専門パートナー。
             <br className="hidden sm:block" />
             畳の表替え・新調から内装工事・原状回復まで一括でご相談いただけます。
@@ -101,7 +101,7 @@ export default function HeroSection({ areas }: { areas: string[] }) {
             <Magnetic>
               <Link
                 href="/contact#form"
-                className="btn-shine group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-kincya px-8 py-4 text-sm text-white tracking-[0.15em] transition-colors duration-300 hover:bg-do"
+                className="btn-shine group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-kincya-ink px-8 py-4 text-sm text-white tracking-[0.15em] transition-colors duration-300 hover:bg-do"
               >
                 無料で見積もりを相談する
                 <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>

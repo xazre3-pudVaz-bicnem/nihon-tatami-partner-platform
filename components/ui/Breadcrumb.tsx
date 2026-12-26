@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Phrase from "@/components/ui/Phrase";
 import { SITE_URL } from "@/lib/site";
 
 type BreadcrumbItem = {
@@ -49,10 +50,12 @@ export default function Breadcrumb({ items, variant = "dark" }: Props) {
               <span aria-hidden="true">/</span>
               {item.href ? (
                 <Link href={item.href} className={`${hover} transition-colors duration-200`}>
-                  {item.label}
+                  <Phrase>{item.label}</Phrase>
                 </Link>
               ) : (
-                <span className={active}>{item.label}</span>
+                <span className={active}>
+                  <Phrase>{item.label}</Phrase>
+                </span>
               )}
             </li>
           ))}

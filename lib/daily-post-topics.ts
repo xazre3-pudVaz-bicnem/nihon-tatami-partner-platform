@@ -161,7 +161,7 @@ export type TopicContext = {
   pool: AutoTopic[];
   recentFailed: FailedTopic[];
   columns: { slug: string; title: string; keyword?: string }[];
-  /** 固定ページの題名（お悩み・素材・目的。題名の近さを比べる相手） */
+  /** 固定ページの題名（工事・お悩み・目的など。題名の近さを比べる相手） */
   pages: { url: string; title: string }[];
   /** 正規化した検索語 → 受け持つページ */
   owned: Map<string, string>;
@@ -169,23 +169,13 @@ export type TopicContext = {
   ownedForPrompt: string[];
 };
 
-/** コラム（/column）の題名と、お悩み・素材・目的の固定ページの題名。データが大きいので、補充するときだけ読む */
+/** コラム（/column）の題名と、工事・お悩み・目的などの固定ページの題名（data/pages.ts） */
 export async function loadPageTitles(): Promise<{ columns: TopicContext["columns"]; pages: TopicContext["pages"] }> {
-  const [{ COLUMN_ARTICLES }, { PROBLEMS }, { PROBLEM_PAGES }, { MATERIALS }, { PURPOSE_PAGES }] = await Promise.all([
-    import("@/data/column"),
-    import("@/data/problems"),
-    import("@/data/problems-pages"),
-    import("@/data/materials"),
-    import("@/data/purpose"),
-  ]);
+  const { GUIDE_PAGES } = await import("@/data/pages");
+  const isColumn = (path: string) => path.startsWith("/column/");
   return {
-    columns: COLUMN_ARTICLES.map((c) => ({ slug: c.slug, title: c.title })),
-    pages: [
-      ...PROBLEMS.map((p) => ({ url: `/problems/${p.slug}`, title: p.title })),
-      ...PROBLEM_PAGES.map((p) => ({ url: `/problems/${p.slug}`, title: p.h1 })),
-      ...MATERIALS.map((m) => ({ url: `/materials/${m.slug}`, title: m.name })),
-      ...PURPOSE_PAGES.map((p) => ({ url: `/purpose/${p.slug}`, title: p.h1 })),
-    ],
+    columns: GUIDE_PAGES.filter((p) => isColumn(p.path)).map((p) => ({ slug: p.path.slice("/column/".length), title: p.title })),
+    pages: GUIDE_PAGES.filter((p) => !isColumn(p.path)).map((p) => ({ url: p.path, title: p.title })),
   };
 }
 

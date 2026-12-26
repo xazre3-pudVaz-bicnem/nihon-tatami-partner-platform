@@ -1,11 +1,14 @@
 import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { after } from "next/server";
+import { getAllPosts, getUsedCategories } from "@/lib/blog";
 import { BLOB_TAG, isBlobConfigured, jstTime, runPath, vercelBlobOps } from "@/lib/blog-blob";
 import { MODEL, SITE, runDailyPost, todayStr, type RunResult } from "@/lib/daily-post";
 import { REVIEW_MODEL, TOPICS_MODEL, emptyUsage } from "@/lib/daily-post-claude";
 import { BlobStore } from "@/lib/daily-post-store";
 import { MIN_UNUSED_TOPICS, runTopicsSlot, type TopicsRunResult } from "@/lib/daily-post-topics";
 import { verifyPublishedPage, type PageCheck } from "@/lib/daily-post-verify";
+import { warmPages } from "@/lib/warm-pages";
 
 /**
  * 毎日1本のブログ記事の自動投稿（Vercel Cron：vercel.json の crons。2026-12-26 から。手本は同じ運営者の cypress）。
@@ -39,7 +42,7 @@ function authorized(req: Request): boolean {
 
 /**
  * サイトを描き直す（応答を返したあとに効く）。記事の一覧のキャッシュ（BLOB_TAG）と、記事が出るページだけ
- * （トップの新着・ブログの一覧・カテゴリ・記事の「関連記事」）。エリアのページなど 2,600 ページは記事を出さないので描き直さない。
+ * （トップの新着・ブログの一覧・カテゴリ・記事の「関連記事」）。案内のページ（工事・お悩み・エリアなど）は記事を出さないので描き直さない。
  * sitemap.xml は revalidatePath では描き直せない（app/sitemap.ts）→ 中身を BLOB_TAG のキャッシュに置いているので、
  * 上の revalidateTag(BLOB_TAG) で新しい記事が載る
  */
@@ -49,6 +52,18 @@ function refreshSite() {
   revalidatePath("/blog");
   revalidatePath("/blog/[slug]", "page");
   revalidatePath("/blog/category/[category]", "page");
+}
+
+/** 描き直したページを、応答を返したあとに一度ずつ開いておく（最初に開いた方を待たせない。結果は Logs の "site.warm"） */
+async function warmSite(slug?: string) {
+  if (process.env.VERCEL_ENV !== "production") return;
+  try {
+    const [posts, categories] = await Promise.all([getAllPosts(), getUsedCategories()]);
+    const paths = ["/", "/blog", ...(slug ? [`/blog/${slug}`] : []), ...categories.map((c) => `/blog/category/${c.slug}`), ...posts.map((p) => `/blog/${p.slug}`)];
+    console.log(JSON.stringify({ evt: "site.warm", ...(await warmPages(SITE.url, paths)) }));
+  } catch (e) {
+    console.warn("[site.warm] 描き直したページを先に開けませんでした", e);
+  }
 }
 
 /** 実行の記録を Blob に残す（失敗しても本体は止めない）。検査に落ちた記事の本文も残す */
@@ -115,6 +130,7 @@ export async function GET(req: Request) {
     result = await runDailyPost({ store: new BlobStore(), deadline: started + BUDGET_MS });
     if (result.status === "published") {
       refreshSite();
+      after(() => warmSite(result.slug));
     } else if (result.status === "skipped") {
       // その日の記事がある回：本番のページで公開を確かめる。出ていなければ、描き直しをもう一度指示する
       const today = await new BlobStore().todaysPost(result.date).catch(() => null);

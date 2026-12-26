@@ -24,7 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { LOCKS_PREFIX, POSTS_PREFIX, lockPath, memoryBlobOps, parseRunPath, runPath } from "../lib/blog-blob";
-import { getAllPosts, getPostBySlug, getUsedCategories, mergePosts, readBlobPosts, readLocalPosts, type BlogPost } from "../lib/blog";
+import { getAllPosts, getPostBySlug, getUsedCategories, mergePosts, published, readBlobPosts, readLocalPosts, type BlogPost } from "../lib/blog";
 import { TOPICS, runDailyPost, todayStr } from "../lib/daily-post";
 import { BlobStore, LOCK_STALE_MS } from "../lib/daily-post-store";
 import { FileStore } from "./daily-post-file-store";
@@ -193,8 +193,12 @@ async function main() {
       assert.equal(partial.ok, false, "読めなかった記事があることを伝える（1分で描き直す）");
 
       // Blob につないでいない（手元）：Git の記事だけ
-      const git = readLocalPosts();
-      assert.ok(git.length >= 80, `content/blog の記事（${git.length} 本）`);
+      const files = readLocalPosts();
+      assert.ok(files.length >= 80, `content/blog の記事（${files.length} 本）`);
+      const git = published(files);
+      assert.ok(git.length > 0 && git.length < files.length, `ほかのページにまとめた記事は出さない（出すのは ${git.length} 本。lib/merged-pages.ts）`);
+      const hidden = files.find((p) => !git.includes(p))!;
+      assert.equal(await getPostBySlug(hidden.slug), null, "まとめた記事は、記事としては開かない（next.config.ts が残した側へ転送する）");
       assert.equal((await getAllPosts()).length, git.length);
       assert.equal(await getPostBySlug("no-such-post"), null, "無い記事は 404");
       assert.equal(errors.length, 2, "つないでいないだけなら、エラーを残さない（上の2本の分だけ）");
@@ -204,11 +208,11 @@ async function main() {
       const all = await getAllPosts();
       assert.equal(all.length, git.length, "Git の記事は全部出る");
       assert.ok(all.every((p, i) => i === 0 || all[i - 1].date >= p.date), "日付の新しい順");
-      assert.ok((await getUsedCategories()).length >= 5);
+      assert.deepEqual((await getUsedCategories()).reduce((sum, c) => sum + c.count, 0), git.length, "どの記事も、どれかのカテゴリに入る");
       assert.equal((await getPostBySlug(git[0].slug))?.title, git[0].title, "Git の記事は開ける");
       await assert.rejects(() => getPostBySlug("no-such-post"), /確かめられません/, "見つからない slug を 404 と決めない（公開済みの記事を消さない）");
       assert.ok(errors.length > 2, "読めなかったことをログに残す");
-      ok(`サイトの読み出し：Git ${git.length} 本に Blob の記事を日付順で合わせ、Blob を読めないときは Git の記事だけで壊れない`);
+      ok(`サイトの読み出し：Git ${files.length} 本のうち、ほかのページにまとめていない ${git.length} 本に Blob の記事を日付順で合わせ、Blob を読めないときは Git の記事だけで壊れない`);
     } finally {
       console.error = quietErrors;
       delete process.env.BLOB_READ_WRITE_TOKEN;

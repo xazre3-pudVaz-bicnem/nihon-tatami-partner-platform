@@ -48,6 +48,9 @@ export const RESTORATION_PRICES: PriceRow[] = [
   { service: "店舗内装（小上がり造作含む）", price: "別途見積もり", unit: "—", note: "規模により変動" },
 ];
 
+/** すべての料金の行。お悩み・案内のページは、行の名前（service）で引く（lib/guide.ts の priceLines） */
+export const ALL_PRICES: PriceRow[] = [...TATAMI_PRICES, ...BUILDING_PRICES, ...INTERIOR_PRICES, ...RESTORATION_PRICES];
+
 /** 「5,500円〜」→ 5500。金額の無い行（別途見積もり）は null */
 export function yenFrom(row: PriceRow): number | null {
   const m = row.price.match(/^([\d,]+)円〜$/);

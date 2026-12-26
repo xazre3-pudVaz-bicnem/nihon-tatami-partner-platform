@@ -53,6 +53,8 @@ import {
   titleDice,
   validateCandidates,
 } from "../lib/daily-post-topics";
+import { isMerged } from "../lib/merged-pages";
+import { GUIDE_PAGES } from "../data/pages";
 import { ARTICLE, fakeClient, localPostsIn, makeContentDir, type FakeReply } from "./daily-post-test-helpers";
 
 /** 検査を通るはずの案（本物の固定ページ・コラム・既存の記事・用意したテーマと重ならない題名と検索語） */
@@ -134,11 +136,16 @@ async function main() {
     {
       const posts = readLocalPosts();
       const { columns, pages } = await loadPageTitles();
-      assert.ok(posts.length >= 80 && columns.length >= 90 && pages.length >= 40, `比べる相手を読めている（${posts.length}・${columns.length}・${pages.length}）`);
+      assert.ok(posts.length >= 80 && columns.length >= 10 && pages.length >= 50, `比べる相手を読めている（${posts.length}・${columns.length}・${pages.length}）`);
       assert.deepEqual([...CATEGORIES].sort(), BLOG_CATEGORIES.map((c) => c.name).sort(), "カテゴリは lib/blog.ts と同じ");
       assert.ok(TOPICS.length >= 40, `用意したテーマは ${TOPICS.length} 件`);
       assert.equal(new Set(TOPICS.map((t) => t.slug)).size, TOPICS.length, "slug は重ならない");
-      const owned = new Map(OWNED_KEYWORDS.flatMap((o) => o.keywords.map((k) => [normalizeKeyword(k), o.url] as const)));
+      const ownedList = OWNED_KEYWORDS.flatMap((o) => o.keywords.map((k) => [normalizeKeyword(k), o.url] as const));
+      const owned = new Map(ownedList);
+      assert.deepEqual(ownedList.filter(([k, url]) => owned.get(k) !== url), [], "1つの検索語は、1つのページだけが受け持つ（lib/daily-post-owned.ts）");
+      assert.deepEqual(OWNED_KEYWORDS.map((o) => o.url).filter(isMerged), [], "検索語の一覧に、まとめた URL が残っていない（lib/merged-pages.ts）");
+      const ownedUrls = new Set(OWNED_KEYWORDS.map((o) => o.url));
+      assert.deepEqual(GUIDE_PAGES.map((p) => p.path).filter((p) => !ownedUrls.has(p)), [], "案内のページ（data/pages.ts）は、どれも受け持つ検索語がある");
       const keywords = new Map<string, string>();
       const others = [...posts.map((p) => ({ title: p.title, where: `記事 ${p.slug}` })), ...columns.map((c) => ({ title: c.title, where: `コラム ${c.slug}` })), ...pages.map((p) => ({ title: p.title, where: p.url }))];
       const problems: string[] = [];
@@ -204,7 +211,7 @@ async function main() {
     // 2. テーマ案の検査（本物の固定ページ・コラムのデータと比べる）
     const existingAll = ALL_USED.map((p) => ({ slug: p.slug, title: p.title, category: p.category }));
     const ctx = await buildTopicContext(existingAll, [], []);
-    assert.ok(ctx.columns.length > 90 && ctx.pages.length > 40, "コラムと固定ページの題名を読めている");
+    assert.ok(ctx.columns.length >= 10 && ctx.pages.length >= 50, "コラムと固定ページの題名を読めている");
     assert.ok(ctx.owned.size > 50, "固定ページの検索語を読めている");
     const v = validateCandidates([...GOOD, ...BAD.map((b) => b.c)], ctx, "2026-12-26T00:00:00.000Z");
     assert.deepEqual(v.accepted.map((t) => t.slug), GOOD.map((g) => g.slug), JSON.stringify(v.rejected, null, 1));

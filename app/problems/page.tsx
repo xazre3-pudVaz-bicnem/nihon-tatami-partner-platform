@@ -1,56 +1,45 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
+import { itemListSchema } from "@/lib/list-schema";
 import { SITE_NAME } from "@/lib/site";
 import { PROBLEMS, PROBLEM_CATEGORIES } from "@/data/problems";
 import CTASection from "@/components/ui/CTASection";
-import Breadcrumb from "@/components/ui/Breadcrumb";
+import { GuideIndexGroup, GuideIndexHero, GuideIndexLinks } from "@/components/guide/GuideIndex";
 
 export const metadata: Metadata = buildMetadata({
-  title: `畳・襖・障子・内装のお悩み解決ガイド | ${SITE_NAME}`,
-  description: "畳のカビ・ダニ・臭い・ささくれ・沈み、襖や障子の破れ、クロス・床の傷みなど、和室・内装のお悩みの原因と対処法を専門家が解説します。",
+  title: `畳・襖・障子・壁紙・床のお悩みと直し方 | ${SITE_NAME}`,
+  description:
+    "畳のカビ・ダニ・臭い・ささくれ・沈み・シミ、襖や障子の破れ、壁紙や床の傷み。症状ごとに、自分でできる手当てと、張替えに進む目安、費用の目安を説明します。",
   path: "/problems",
 });
+
+const itemOf = (p: (typeof PROBLEMS)[number]) => ({ href: `/problems/${p.slug}`, title: p.title, summary: p.summary });
 
 export default function ProblemsPage() {
   return (
     <>
-      <section className="bg-sumi py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 tatami-pattern opacity-20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: "畳・内装のお悩み" }]} />
-          <p className="text-xs text-kincya tracking-[0.3em] mb-4 uppercase">Trouble Guide</p>
-          <h1 className="text-3xl sm:text-4xl text-white mb-4" style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.06em" }}>
-            畳・内装のお悩み解決ガイド
-          </h1>
-          <p className="text-sm text-white/60 max-w-xl leading-relaxed">
-            畳のカビ・ダニ・臭い・沈み、襖や障子の破れ、クロス・床の傷みなど、和室と内装のお悩みごとに、
-            原因・対処法・費用の目安をまとめました。
-          </p>
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema(PROBLEMS.map(itemOf))) }} />
 
-      <section className="py-16 bg-shiro">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {PROBLEM_CATEGORIES.filter((c) => c.value !== "all").map((cat) => {
-            const items = PROBLEMS.filter((p) => p.category === cat.value);
-            if (items.length === 0) return null;
-            return (
-              <div key={cat.value} className="mb-12">
-                <h2 className="text-xl text-sumi mb-5 pl-4 border-l-2 border-kincya" style={{ fontFamily: "var(--font-serif)" }}>{cat.label}</h2>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {items.map((p) => (
-                    <Link key={p.slug} href={`/problems/${p.slug}`} className="block bg-kiji/40 border border-border p-4 hover:border-kincya transition-colors">
-                      <span className="text-sm text-sumi" style={{ fontFamily: "var(--font-serif)" }}>{p.title}</span>
-                      <span className="block text-xs text-sumi/55 mt-1 line-clamp-2">{p.symptom}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <GuideIndexHero crumb="畳・襖・床のお悩み" title="畳・襖・障子・壁紙・床の、お悩みと直し方">
+        症状に近いものを選んでください。自分でできる手当てと、張替えに進む目安、費用の目安を、それぞれのページで説明しています。
+      </GuideIndexHero>
+
+      <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        {PROBLEM_CATEGORIES.map((cat) => (
+          <GuideIndexGroup key={cat.value} id={`cat-${cat.value}`} heading={cat.label} items={PROBLEMS.filter((p) => p.category === cat.value).map(itemOf)} />
+        ))}
+
+        <GuideIndexLinks
+          id="cat-public"
+          heading="お住まいごとの案内"
+          links={[
+            { href: "/area/katsushika/public-housing", label: "都営住宅・UR・公社の、畳と襖の張替え（誰が払うか）" },
+            { href: "/column/rental-tatami-guide-tenant", label: "賃貸の退去で、畳・襖・障子の費用は誰が払うか" },
+            { href: "/area/katsushika/kaigo-jutaku-kaishu", label: "介護保険で、畳を板の床に替える（葛飾区）" },
+            { href: "/column/katsushika-tatami-shobun", label: "葛飾区で、古い畳を処分する" },
+          ]}
+        />
+      </div>
 
       <CTASection />
     </>

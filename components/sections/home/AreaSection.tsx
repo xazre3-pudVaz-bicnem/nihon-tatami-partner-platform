@@ -6,16 +6,17 @@ import Magnetic from "@/components/ui/motion/Magnetic";
 
 type AreaCard = { slug: string; name: string; reading?: string; station?: string };
 
+/** 葛飾区で暮らす人だけに要る案内 */
 const FEATURED = [
-  { title: "葛飾区の畳張替え", desc: "表替え・裏返し・新調", href: "/area/katsushika/tatami" },
-  { title: "素材選びガイド", desc: "い草・和紙・樹脂の選び方", href: "/area/katsushika/guide-tatami-buying" },
-  { title: "一戸建て・マンション", desc: "個人のお客様向け", href: "/area/katsushika/for-homeowner" },
-  { title: "賃貸オーナー向け", desc: "空室対策・原状回復", href: "/area/katsushika/for-rental-owner" },
+  { title: "都営住宅・UR・公社", desc: "畳と襖の費用を、誰が払うか", href: "/area/katsushika/public-housing" },
+  { title: "マンションの和室", desc: "届け出と、薄い畳のこと", href: "/column/katsushika-manshon-tatami" },
+  { title: "介護保険の住宅改修", desc: "畳を、滑りにくい床に", href: "/area/katsushika/kaigo-jutaku-kaishu" },
+  { title: "畳の捨て方", desc: "粗大ごみの手数料と申し込み", href: "/column/katsushika-tatami-shobun" },
 ];
 
 export default function AreaSection({ areas }: { areas: AreaCard[] }) {
   return (
-    <section className="relative overflow-hidden bg-kiji py-28 sm:py-36">
+    <section className="relative overflow-hidden bg-kiji py-24 sm:py-32">
       <div className="absolute inset-0 tatami-bg pointer-events-none" aria-hidden="true" />
       {/* 背景を流れる大きな輪郭文字 */}
       <div className="pointer-events-none absolute inset-x-0 top-6 sm:top-10">
@@ -35,9 +36,9 @@ export default function AreaSection({ areas }: { areas: AreaCard[] }) {
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-16 sm:pt-24">
         <SectionHeading
           en="Katsushika Area"
-          title={["葛飾区での畳工事なら", "葛飾畳店"]}
+          title={["葛飾区の全域に、", "伺います"]}
           align="center"
-          lead="亀有・金町・柴又・新小岩・立石・堀切など、葛飾区の全域に伺います。住宅から賃貸、店舗、寺社まで、あらゆる畳工事をご相談ください。"
+          lead="町ごとに、家の建ち方や畳の傷み方が違います。お住まいの町のページに、最寄り駅と、よくあるご相談をまとめました。"
         />
 
         {/* 区内12エリア */}
@@ -53,20 +54,19 @@ export default function AreaSection({ areas }: { areas: AreaCard[] }) {
                     aria-hidden="true"
                     className="absolute inset-0 origin-bottom scale-y-0 bg-sumi transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
                   />
-                  <span className="relative text-[10px] text-kincya-ink tabular-nums transition-colors duration-500 group-hover:text-kincya">{String(i + 1).padStart(2, "0")}</span>
                   <span
-                    className="relative mt-2 text-lg text-sumi transition-colors duration-500 group-hover:text-white"
+                    className="relative text-lg text-sumi transition-colors duration-500 group-hover:text-white"
                     style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.12em" }}
                   >
                     {a.name}
                   </span>
                   {a.reading && (
-                    <span className="relative text-[10px] tracking-[0.2em] text-sumi/65 transition-colors duration-500 group-hover:text-white/60">
+                    <span className="relative text-xs tracking-[0.15em] text-sumi/65 transition-colors duration-500 group-hover:text-white/60">
                       {a.reading}
                     </span>
                   )}
                   {a.station && (
-                    <span className="relative mt-3 text-[10px] leading-relaxed text-sumi/65 transition-colors duration-500 group-hover:text-kincya line-clamp-2">
+                    <span className="relative mt-3 text-xs leading-relaxed text-sumi/70 transition-colors duration-500 group-hover:text-kincya line-clamp-2">
                       {a.station}
                     </span>
                   )}
@@ -91,7 +91,7 @@ export default function AreaSection({ areas }: { areas: AreaCard[] }) {
                   <span className="block text-base text-sumi" style={{ fontFamily: "var(--font-serif)" }}>
                     {item.title}
                   </span>
-                  <span className="mt-1 block text-xs text-sumi/70">{item.desc}</span>
+                  <span className="mt-1 block text-sm text-sumi/75">{item.desc}</span>
                 </span>
                 <span
                   aria-hidden="true"
@@ -111,7 +111,7 @@ export default function AreaSection({ areas }: { areas: AreaCard[] }) {
                 href="/area/katsushika"
                 className="btn-shine group inline-flex items-center gap-3 bg-ai px-10 py-4 text-sm text-white tracking-[0.15em] transition-colors duration-300 hover:bg-ai-light"
               >
-                葛飾区の対応エリアを見る
+                葛飾区のページを見る
                 <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
               </Link>
             </Magnetic>

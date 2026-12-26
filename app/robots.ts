@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        // /_next/ は閉じない（CSS・JS・画像があり、読めないと、検索エンジンがページを正しく描けない。2026-12-26 まで閉じていた）
+        disallow: ["/api/"],
       },
       // AI検索エンジンのクロールを明示的に許可（AIO対策）
       { userAgent: "GPTBot", allow: "/" },

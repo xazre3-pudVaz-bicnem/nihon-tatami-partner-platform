@@ -1,76 +1,49 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { COLUMN_ARTICLES } from "@/data/column";
-import ColumnFilter from "@/components/ui/ColumnFilter";
+import { itemListSchema } from "@/lib/list-schema";
+import { SITE_NAME } from "@/lib/site";
+import { COLUMNS, COLUMN_GROUPS } from "@/data/column";
+import { GUIDE_LIST } from "@/data/guides";
 import CTASection from "@/components/ui/CTASection";
-import Breadcrumb from "@/components/ui/Breadcrumb";
+import { GuideIndexGroup, GuideIndexHero, GuideIndexLinks } from "@/components/guide/GuideIndex";
 
 export const metadata: Metadata = buildMetadata({
-  title: `専門コラム | 畳・内装・原状回復の専門知識 | ${SITE_NAME}`,
-  description: "畳の表替え・裏返し・新調の違い、素材選び、賃貸物件の空室対策、旅館・寺院の畳整備など。畳・内装のプロが書く専門コラム。",
+  title: `畳・襖・障子の選び方と基礎知識 | ${SITE_NAME}`,
+  description:
+    "畳の選び方、裏返し・表替え・新調の違い、畳の寿命と大きさ、畳屋の見積書の見方、賃貸の退去の費用、葛飾区での畳の処分、襖紙・障子紙・網戸の種類まで。公的な資料と料金表をもとに説明します。",
   path: "/column",
 });
 
-const COLLECTION_PAGE_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${SITE_URL}/column#page`,
-  url: `${SITE_URL}/column`,
-  name: `畳・内装工事コラム｜${SITE_NAME}`,
-  description: "畳の種類・選び方・お手入れ方法から業者選びまで。畳と和室に関する専門コラムを提供しています。",
-  inLanguage: "ja",
-  isPartOf: { "@id": `${SITE_URL}/#website` },
-  publisher: { "@id": `${SITE_URL}/#organization` },
-};
-
-const COLUMN_LIST_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "畳・内装・原状回復 専門コラム一覧",
-  description: "畳工事・内装・原状回復に関する専門コラム記事一覧",
-  url: `${SITE_URL}/column`,
-  numberOfItems: COLUMN_ARTICLES.length,
-  itemListElement: COLUMN_ARTICLES.map((article, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "Article",
-      name: article.title,
-      url: `${SITE_URL}/column/${article.slug}`,
-      description: article.excerpt,
-      datePublished: article.publishedAt,
-    },
-  })),
-};
+const GUIDE_ITEMS = GUIDE_LIST.map((g) => ({ href: g.path, title: g.title, summary: g.summary, image: g.image.src }));
+const columnItems = (group: string) =>
+  COLUMNS.filter((c) => c.group === group).map((c) => ({ href: `/column/${c.slug}`, title: c.title, summary: c.summary, image: c.image.src }));
+const ALL_ITEMS = [...GUIDE_ITEMS, ...COLUMN_GROUPS.flatMap((g) => columnItems(g.id))];
 
 export default function ColumnPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(COLLECTION_PAGE_SCHEMA) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(COLUMN_LIST_SCHEMA) }} />
-      <section className="bg-sumi py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 tatami-pattern opacity-20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: "専門コラム" }]} />
-          <p className="text-xs text-kincya tracking-[0.3em] mb-4 uppercase">Knowledge Column</p>
-          <h1 className="text-3xl sm:text-4xl text-white mb-4" style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.06em" }}>
-            専門コラム
-          </h1>
-          <p className="text-sm text-white/60 max-w-xl leading-relaxed">
-            畳・内装・原状回復のプロが書く、信頼性の高い専門コンテンツ。
-            素材選び・施工タイミング・法人向け活用まで、役立つ情報をまとめています。
-          </p>
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema(ALL_ITEMS)) }} />
 
-      {/* Interactive category filter + article grid (client component) */}
-      <ColumnFilter articles={COLUMN_ARTICLES} />
+      <GuideIndexHero crumb="選び方と基礎知識" title="畳・襖・障子の、選び方と基礎知識">
+        頼む前に知っておくと、見積もりの話が早くなることをまとめました。制度・手数料・寸法は、国や自治体の資料で確かめたものだけを載せ、確かめた日を書いています。
+      </GuideIndexHero>
 
-      <div className="py-8 bg-kiji/40 text-center">
-        <p className="text-sm text-sumi/60 mb-3">日々の施工レポートはブログで公開しています。</p>
-        <Link href="/blog" className="text-sm text-ai hover:underline">ブログ・施工レポートを見る →</Link>
+      <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <GuideIndexGroup id="group-choose" heading="畳の選び方と手入れ" items={GUIDE_ITEMS} />
+        {COLUMN_GROUPS.map((g) => (
+          <GuideIndexGroup key={g.id} id={`group-${g.id}`} heading={g.label} items={columnItems(g.id)} />
+        ))}
+
+        <GuideIndexLinks
+          id="group-more"
+          heading="ほかの探し方"
+          links={[
+            { href: "/problems", label: "カビ・ダニ・ささくれ・沈みなど、症状から探す" },
+            { href: "/purpose", label: "法事の前・入居の前など、目的から探す" },
+            { href: "/price", label: "料金表と、枚数を入れて計算する" },
+            { href: "/blog", label: "畳と和室のブログ" },
+          ]}
+        />
       </div>
 
       <CTASection />

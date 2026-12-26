@@ -1,51 +1,54 @@
+import Image from "next/image";
 import Link from "next/link";
 import SectionHeading from "@/components/ui/motion/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import WorksCard from "@/components/ui/WorksCard";
-import Magnetic from "@/components/ui/motion/Magnetic";
-import { WORKS } from "@/data/works";
+import WorkExampleList from "@/components/ui/WorkExampleList";
+import { PARTNER_WORKS } from "@/data/partner-works";
+import { pickExamples } from "@/data/work-examples";
 
+const EXAMPLES = pickExamples(["omotegae-6", "washitsu-all", "herinashi-12", "shinchou-6", "rental-washitsu", "store-koagari"]);
+
+/** 実際の現場の前と後の写真（提携の施工店の施工）と、料金表の金額で計算した工事の例 */
 export default function WorksSection() {
+  const work = PARTNER_WORKS[0];
   return (
-    <section className="relative bg-shiro py-28 sm:py-36">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-        <SectionHeading
-          en="Works"
-          title={["施工対応例"]}
-          lead="住宅・旅館・寺社・店舗・賃貸物件など、さまざまなご依頼への施工対応例・施工イメージをご紹介します。実際の素材・費用は現地確認後にご案内します。"
-          className="mb-16"
-        />
+    <section className="relative bg-shiro py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+        <SectionHeading en="Works" title={["施工実績と、", "金額つきの工事の例"]} className="mb-12" />
 
-        {/* スマホは横スワイプ、タブレット以上はグリッド */}
-        <div
-          role="region"
-          aria-label="施工対応例の一覧"
-          tabIndex={0}
-          className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kincya [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
-        >
-          {WORKS.slice(0, 8).map((work, i) => (
-            <div key={work.id} className="w-[80%] shrink-0 snap-start sm:w-auto">
-              <WorksCard work={work} index={i} />
+        <ScrollReveal>
+          <figure className="border border-border bg-white p-4 sm:p-6">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+              {(
+                [
+                  ["施工前", work.before],
+                  ["施工後", work.after],
+                ] as const
+              ).map(([label, photo]) => (
+                <div key={label} className="relative overflow-hidden bg-kiji">
+                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 639px) 90vw, 560px" className="h-auto w-full" />
+                  <span className="absolute left-0 top-0 bg-sumi px-3 py-1.5 text-xs tracking-wider text-white">{label}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        <p aria-hidden="true" className="mt-4 text-center text-[10px] tracking-[0.35em] text-sumi/70 sm:hidden">
-          SWIPE →
-        </p>
-
-        <ScrollReveal delay={0.2}>
-          <div className="mt-14 text-center">
-            <Magnetic strength={0.2}>
-              <Link
-                href="/works"
-                className="group inline-flex items-center gap-3 border border-sumi px-10 py-4 text-xs tracking-[0.2em] text-sumi transition-colors duration-300 hover:bg-sumi hover:text-white"
-              >
-                施工対応例をすべて見る
-                <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-              </Link>
-            </Magnetic>
-          </div>
+            <figcaption className="mt-4 text-sm leading-relaxed text-sumi/75">
+              {work.text}提携の施工店が施工しました。
+            </figcaption>
+          </figure>
         </ScrollReveal>
+
+        <h3 className="mb-2 mt-14 text-xl text-sumi sm:text-2xl">この部屋なら、いくらくらい</h3>
+        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-sumi/75">料金表の金額に、枚数を掛けて計算した例です。正式な金額は、現地を見てからお出しします（無料）。</p>
+        <WorkExampleList examples={EXAMPLES} columns={3} headingLevel="h4" />
+
+        <p className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+          <Link href="/works" className="link-draw pb-0.5 text-ai">
+            ほかの例を見る →
+          </Link>
+          <Link href="/price#calc" className="link-draw pb-0.5 text-ai">
+            部屋の広さを入れて計算する →
+          </Link>
+        </p>
       </div>
     </section>
   );

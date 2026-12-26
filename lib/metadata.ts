@@ -40,6 +40,6 @@ export function buildMetadata({
 }
 
 export const defaultMetadata: Metadata = buildMetadata({
-  title: `${SITE_NAME} | 畳・内装・原状回復の専門パートナー`,
+  title: `${SITE_NAME} | 葛飾区の畳・襖・障子・内装`,
   description: SITE_DESCRIPTION,
 });

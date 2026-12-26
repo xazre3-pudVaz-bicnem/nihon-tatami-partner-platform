@@ -6,9 +6,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { SITE_NAME, NAV_LINKS, SITE_TEL } from "@/lib/site";
+import { MENU_LINKS, NAV_LINKS, SITE_NAME, SITE_TEL } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+const TEL_HREF = `tel:${SITE_TEL.replace(/-/g, "")}`;
 
 export default function Header() {
   const pathname = usePathname();
@@ -88,7 +90,7 @@ export default function Header() {
         transition={{ duration: 0.5, ease }}
         onFocusCapture={() => setHidden(false)}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-3 sm:gap-6">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label={`${SITE_NAME} トップへ`}>
             <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10 group-hover:ring-kincya/60 transition-all duration-500 group-hover:rotate-[20deg]">
@@ -102,7 +104,7 @@ export default function Header() {
                 {SITE_NAME}
               </span>
               <span
-                className={`block text-[9px] tracking-[0.25em] -mt-0.5 transition-colors duration-500 ${
+                className={`block text-[9px] tracking-[0.25em] -mt-0.5 transition-colors duration-500 max-[389px]:hidden ${
                   solid && !open ? "text-sumi/70" : "text-white/65"
                 }`}
               >
@@ -112,7 +114,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav（1280px 以上） */}
-          <nav className="hidden xl:flex items-center gap-x-6 flex-1 justify-center" aria-label="メインナビゲーション">
+          <nav className="hidden xl:flex items-center gap-x-5 flex-1 justify-center" aria-label="メインナビゲーション">
             {NAV_LINKS.map((n) => {
               const active = isActive(n.href);
               return (
@@ -120,12 +122,12 @@ export default function Header() {
                   key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-1 text-[11px] tracking-[0.1em] whitespace-nowrap transition-colors duration-300 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:bg-kincya after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`relative py-1 text-[13px] tracking-[0.04em] whitespace-nowrap transition-colors duration-300 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:origin-left after:bg-kincya after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
                   } ${
                     scrolled
-                      ? active ? "text-sumi" : "text-sumi/55 hover:text-sumi"
-                      : active ? "text-white" : "text-white/60 hover:text-white"
+                      ? active ? "text-sumi" : "text-sumi/75 hover:text-sumi"
+                      : active ? "text-white" : "text-white/80 hover:text-white"
                   }`}
                 >
                   {n.label}
@@ -135,26 +137,34 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            {/* 法人のご相談（1280px 以上） */}
-            <Link
-              href="/contact?topic=business#form"
-              className={`hidden xl:inline-block text-[11px] px-4 py-2 border transition-all duration-300 whitespace-nowrap tracking-wider ${
-                scrolled
-                  ? "border-sumi/20 text-sumi/60 hover:border-sumi/50 hover:text-sumi"
-                  : "border-white/20 text-white/60 hover:border-white/50 hover:text-white"
-              }`}
+            {/* 電話番号（1280px 以上） */}
+            <a
+              href={TEL_HREF}
+              className={`hidden xl:inline-block whitespace-nowrap text-[15px] tabular-nums tracking-wide transition-colors duration-300 ${scrolled ? "text-sumi hover:text-kincya-ink" : "text-white hover:text-kincya"}`}
             >
-              法人のご相談
-            </Link>
+              {SITE_TEL}
+            </a>
             {/* 無料見積もり（640px 以上） */}
             <Link
               href="/contact#form"
-              className={`btn-shine hidden sm:inline-block text-[11px] px-5 py-2.5 tracking-wider whitespace-nowrap transition-colors duration-300 ${
-                solid && !open ? "bg-sumi text-white hover:bg-ai" : "bg-kincya text-white hover:bg-do"
+              className={`btn-shine hidden sm:inline-block text-[13px] px-5 py-2.5 tracking-wide whitespace-nowrap transition-colors duration-300 ${
+                solid && !open ? "bg-sumi text-white hover:bg-ai" : "bg-kincya-ink text-white hover:bg-do"
               }`}
             >
               無料見積もり
             </Link>
+
+            {/* 電話（1280px 未満） */}
+            <a
+              href={TEL_HREF}
+              aria-label={`電話で相談する（${SITE_TEL}）`}
+              className={`xl:hidden flex h-10 items-center gap-1.5 border px-3 text-[13px] transition-colors ${solid && !open ? "border-sumi/25 text-sumi" : "border-white/30 text-white"}`}
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6.6 3.5h3l1.5 4.2-2 1.5a12 12 0 0 0 5.7 5.7l1.5-2 4.2 1.5v3c0 1.2-1 2.1-2.2 2.1C11.4 19.5 4.5 12.6 4.5 5.7c0-1.2.9-2.2 2.1-2.2Z" />
+              </svg>
+              電話
+            </a>
 
             {/* Hamburger（1280px 未満） */}
             <button
@@ -193,14 +203,13 @@ export default function Header() {
           >
             <div className="absolute inset-0 tatami-dark pointer-events-none" aria-hidden="true" />
             <div className="relative max-w-3xl mx-auto px-6 sm:px-10 py-8 sm:py-12 min-h-full flex flex-col">
-              <p className="text-[9px] text-kincya/80 tracking-[0.4em] mb-6 uppercase">Navigation</p>
               <nav aria-label="モバイルナビゲーション" className="grid sm:grid-cols-2 gap-x-10">
-                {NAV_LINKS.map((n, i) => (
+                {MENU_LINKS.map((n, i) => (
                   <motion.div
                     key={n.href}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 + i * 0.045, duration: 0.6, ease }}
+                    transition={{ delay: 0.1 + i * 0.03, duration: 0.5, ease }}
                     className="border-b border-white/[0.07]"
                   >
                     <Link
@@ -209,9 +218,6 @@ export default function Header() {
                       aria-current={isActive(n.href) ? "page" : undefined}
                       className="group flex items-center gap-4 py-3.5"
                     >
-                      <span className="text-[10px] text-kincya/60 tabular-nums w-5" style={{ fontFamily: "var(--font-serif)" }}>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       <span
                         className={`flex-1 text-lg sm:text-xl transition-colors duration-300 ${isActive(n.href) ? "text-kincya" : "text-white/85 group-hover:text-white"}`}
                         style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.1em" }}
@@ -233,14 +239,14 @@ export default function Header() {
                 <Link
                   href="/contact#form"
                   onClick={() => setOpen(false)}
-                  className="btn-shine flex items-center justify-center py-4 text-xs text-white tracking-[0.25em] bg-kincya hover:bg-do transition-colors"
+                  className="btn-shine flex items-center justify-center py-4 text-sm text-white tracking-[0.08em] bg-kincya-ink hover:bg-do transition-colors"
                 >
                   無料見積もりを依頼する
                 </Link>
                 <Link
                   href="/contact?topic=business#form"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center py-4 text-xs text-white/75 tracking-[0.2em] border border-white/15 hover:bg-white/5 transition-colors"
+                  className="flex items-center justify-center py-4 text-sm text-white/85 tracking-[0.08em] border border-white/25 hover:bg-white/5 transition-colors"
                 >
                   法人・管理会社のご相談
                 </Link>
@@ -249,12 +255,11 @@ export default function Header() {
                 <motion.a
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.7, duration: 0.6 }}
-                  href={`tel:${SITE_TEL.replace(/-/g, "")}`}
-                  className="mt-6 text-center text-sm text-white/50 tracking-widest hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-serif)" }}
+                  transition={{ delay: 0.6, duration: 0.5 }}
+                  href={TEL_HREF}
+                  className="mt-6 pb-4 text-center text-base text-white/85 tracking-wide hover:text-white transition-colors"
                 >
-                  TEL {SITE_TEL}
+                  電話で相談する {SITE_TEL}
                 </motion.a>
               )}
             </div>

@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
+import { AREA_REDIRECTS, MERGED_PAGES, resolveMerged } from "./lib/merged-pages";
 
 // ─────────────────────────────────────────────────────────────
 // 主対象エリア変更（埼玉県 → 東京都葛飾区）に伴う恒久リダイレクト
 // ─────────────────────────────────────────────────────────────
 
 // 旧 /area/saitama/ 配下の独自ページ → /area/katsushika/ の同等ページ
-// （埼玉県の市区・サービスの汎用ページは対応エリアとして存続するため対象外）
+// （ほかの /area/saitama/◯◯ は、下の AREA_REDIRECTS で埼玉県のページへ送る）
 const MOVED_AREA_PAGES = [
   "for-homeowner",
   "for-rental-owner",
@@ -24,6 +25,11 @@ const MOVED_AREA_PAGES = [
   "guide-tatami-buying",
   "guide-tatami-price",
   "guide-tatami-maintenance",
+];
+
+const MOVED_PROBLEM_PAGES = [
+  "tatami-mold", "tatami-dani", "tatami-sasakure", "tatami-smell", "tatami-sunken", "pet-urine",
+  "tatami-discoloration", "tatami-edge-damage", "tatami-gap", "tatami-flood-damage", "tatami-for-wheelchair", "tatami-renovation",
 ];
 
 // スラッグに地域名を含むコラム・ブログ（saitama → katsushika）
@@ -69,6 +75,9 @@ const RENAMED_BLOG_SLUGS = [
 
 const toKatsushika = (slug: string) => slug.replace("saitama", "katsushika");
 
+/** 恒久的な転送。転送先が、あとからまとめたページ（lib/merged-pages.ts）なら、残した側へ1回で送る（転送を2回つなげない） */
+const move = (source: string, destination: string) => ({ source, destination: resolveMerged(destination), permanent: true });
+
 const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
@@ -94,25 +103,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ...MOVED_AREA_PAGES.map((page) => ({
-        source: `/area/saitama/${page}`,
-        destination: `/area/katsushika/${page}`,
-        permanent: true,
-      })),
-      { source: "/area/saitama/problems/:slug", destination: "/area/katsushika/problems/:slug", permanent: true },
-      // 東京都の汎用「葛飾区」ページ → 葛飾区専用ページ
-      { source: "/area/tokyo/katsushika", destination: "/area/katsushika", permanent: true },
+      // 同じ検索意図のページを、1つにまとめたもの（2026-12-26。一覧と理由は lib/merged-pages.ts）
+      ...Object.entries(MERGED_PAGES).map(([source, destination]) => ({ source, destination, permanent: true })),
+
+      ...MOVED_AREA_PAGES.map((page) => move(`/area/saitama/${page}`, `/area/katsushika/${page}`)),
+      ...MOVED_PROBLEM_PAGES.map((slug) => move(`/area/saitama/problems/${slug}`, `/area/katsushika/problems/${slug}`)),
+      // 東京都の「葛飾区」の下のページ → 葛飾区のページ
+      ...["tatami", "washi-tatami", "resin-tatami"].map((slug) => move(`/area/tokyo/katsushika/${slug}`, `/area/katsushika/${slug}`)),
       { source: "/area/tokyo/katsushika/:service", destination: "/area/katsushika/:service", permanent: true },
-      ...RENAMED_COLUMN_SLUGS.map((slug) => ({
-        source: `/column/${slug}`,
-        destination: `/column/${toKatsushika(slug)}`,
-        permanent: true,
-      })),
-      ...RENAMED_BLOG_SLUGS.map((slug) => ({
-        source: `/blog/${slug}`,
-        destination: `/blog/${toKatsushika(slug)}`,
-        permanent: true,
-      })),
+      // 市区の名前だけが違うページ → 都県か、近くの市区のページ。上の独自ページの転送より後に置く
+      ...AREA_REDIRECTS.map((redirect) => ({ ...redirect, permanent: true })),
+      ...RENAMED_COLUMN_SLUGS.map((slug) => move(`/column/${slug}`, `/column/${toKatsushika(slug)}`)),
+      ...RENAMED_BLOG_SLUGS.map((slug) => move(`/blog/${slug}`, `/blog/${toKatsushika(slug)}`)),
     ];
   },
 };

@@ -11,23 +11,23 @@ export default function NotFound() {
         <h1 className="text-2xl sm:text-3xl text-sumi mb-4 -mt-4" style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.04em" }}>
           ページが見つかりません
         </h1>
-        <p className="text-sm text-sumi/60 leading-relaxed mb-10">
-          お探しのページは移動・削除された可能性があります。
-          以下からご覧になりたいページをお探しください。
+        <p className="text-sm text-sumi/75 leading-relaxed mb-10">
+          お探しのページは、ほかのページにまとめたか、アドレスが変わったのかもしれません。
+          下からお選びください。
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
           {[
-            { label: "畳工事", href: "/services/tatami" },
-            { label: "内装工事", href: "/interior" },
-            { label: "原状回復", href: "/restoration" },
+            { label: "畳の張替え", href: "/services/tatami" },
+            { label: "襖・障子・網戸", href: "/services/fusuma-shoji-amido" },
+            { label: "お悩みから選ぶ", href: "/problems" },
             { label: "料金の目安", href: "/price" },
-            { label: "施工対応例", href: "/works" },
+            { label: "葛飾区の町", href: "/area/katsushika" },
             { label: "お問い合わせ", href: "/contact#form" },
           ].map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="border border-border text-xs text-sumi py-3 px-2 text-center hover:border-kincya hover:text-kincya transition-colors duration-200"
+              className="border border-border bg-white text-sm text-sumi py-3.5 px-2 text-center hover:border-kincya hover:text-kincya-ink transition-colors duration-200"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               {l.label}

@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { BLOB_TAG, POSTS_PREFIX, dateFromPath, isBlobConfigured, mapLimit, slugFromPath, vercelBlobOps, type BlobEntry } from "./blog-blob";
+import { isMerged } from "./merged-pages";
 
 // ─────────────────────────────────────────────────────────────
 // ブログの記事の読み出し口（一覧・カテゴリ・記事・トップの新着・sitemap.xml はここだけを使う）。
@@ -183,8 +184,11 @@ const load = cache(async (): Promise<BlobPosts> => {
     throw new Error("content/blog の記事を読めませんでした");
   }
   const { posts, ok } = await blobPosts();
-  return { posts: mergePosts(git, posts), ok };
+  return { posts: published(mergePosts(git, posts)), ok };
 });
+
+/** ほかのページにまとめた記事（lib/merged-pages.ts。URL は残した側へ転送する）を除いた、いま出している記事 */
+export const published = (posts: BlogPost[]): BlogPost[] => posts.filter((p) => !isMerged(`/blog/${p.slug}`));
 
 // ─── ページから使う関数 ───────────────────────────────────────
 

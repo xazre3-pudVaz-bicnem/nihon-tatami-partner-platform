@@ -134,7 +134,7 @@ export default function PriceCalculator() {
         <Link
           href={contactHref(topicOf(result.service))}
           onClick={keepDraft}
-          className="mt-6 flex min-h-14 w-full items-center justify-center bg-kincya px-6 text-center text-sm tracking-wider text-white transition-colors duration-300 hover:bg-do"
+          className="mt-6 flex min-h-14 w-full items-center justify-center bg-kincya-ink px-6 text-center text-[15px] tracking-wider text-white transition-colors duration-300 hover:bg-do"
         >
           <span>
             <span className="inline-block">この内容で</span>

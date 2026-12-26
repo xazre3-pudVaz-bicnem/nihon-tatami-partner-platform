@@ -38,9 +38,10 @@ html.fonts-ready {
     line-break: strict;
   }
 
-  /* 見出しは文節単位で改行（対応ブラウザのみ）、本文は最終行が1〜2文字だけにならないよう調整 */
+  /* 見出しは文節単位で改行し（Safari では Phrase が受け持つ）、行の長さをそろえる。本文は最終行が1〜2文字だけにならないよう調整 */
   h1, h2, h3, h4 {
     word-break: auto-phrase;
+    text-wrap: balance;
   }
   p, li, dd {
     text-wrap: pretty;
@@ -79,6 +80,12 @@ html.fonts-ready {
 }
 
 @layer utilities {
+  /* 文節の間（<wbr>）だけで折り返す短い文字（components/ui/Phrase.tsx）。1行に収まらない文節は、途中でも折り返す */
+  .phrase {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
   /* Tatami grid patterns */
   .tatami-pattern {
     background-image:
@@ -115,75 +122,129 @@ html.fonts-ready {
     padding-left: 1rem;
   }
 
-  /* Prose tatami (article body) */
+  /* 記事の本文（ブログ）。案内のページの本文（components/guide）と、文字の大きさ・行間・見出しをそろえる */
   .prose-tatami h2 {
     font-family: var(--font-serif);
     font-size: 1.25rem;
-    color: var(--color-sumi);
+    line-height: 1.5;
     border-left: 2px solid var(--color-kincya);
     padding-left: 1rem;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 7rem;
+  }
+
+  .prose-tatami > :first-child {
+    margin-top: 0;
   }
 
   .prose-tatami h3 {
     font-family: var(--font-serif);
-    font-size: 1rem;
-    color: var(--color-sumi);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     margin-top: 2rem;
     margin-bottom: 0.75rem;
   }
 
-  .prose-tatami p {
-    font-size: 0.9375rem;
-    line-height: 1.9;
-    color: var(--color-sumi);
-    opacity: 0.8;
-    margin-bottom: 1.25rem;
-  }
-
-  .prose-tatami ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .prose-tatami ul {
-    margin-bottom: 1.25rem;
-  }
-
-  .prose-tatami ul li::before {
-    content: "—  ";
-    color: var(--color-igusa);
-  }
-
+  .prose-tatami p,
   .prose-tatami li {
     font-size: 0.9375rem;
-    line-height: 1.9;
-    color: var(--color-sumi);
-    opacity: 0.8;
+    line-height: 1.95;
+    color: rgb(30 28 26 / 0.85);
+  }
+
+  .prose-tatami p {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose-tatami ul,
+  .prose-tatami ol {
+    margin-bottom: 1.5rem;
+  }
+
+  .prose-tatami ul > li {
+    position: relative;
+    padding-left: 1.5rem;
     margin-bottom: 0.5rem;
+  }
+
+  .prose-tatami ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--color-igusa);
   }
 
   .prose-tatami ol {
     list-style: decimal;
     padding-left: 1.5rem;
-    margin-bottom: 1.25rem;
+  }
+
+  .prose-tatami ol > li {
+    margin-bottom: 0.75rem;
+    padding-left: 0.25rem;
+  }
+
+  .prose-tatami li > p {
+    margin-bottom: 0.25rem;
   }
 
   .prose-tatami a {
     color: var(--color-ai);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-color: rgb(30 45 58 / 0.3);
+    text-underline-offset: 4px;
+    transition: color 0.2s;
   }
 
   .prose-tatami a:hover {
-    color: var(--color-kincya);
+    color: var(--color-kincya-ink);
   }
 
   .prose-tatami strong {
     font-weight: 600;
     color: var(--color-sumi);
-    opacity: 1;
+  }
+
+  /* 列の多い表は、表の中だけを横に動かす（ページは横に動かさない） */
+  .prose-tatami .table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .prose-tatami table {
+    width: 100%;
+    min-width: 30rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .prose-tatami th,
+  .prose-tatami td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.75rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose-tatami th {
+    font-weight: 500;
+    background: rgb(246 241 231 / 0.7);
+  }
+
+  @media (min-width: 640px) {
+    .prose-tatami h2 {
+      font-size: 1.5rem;
+    }
+
+    .prose-tatami p,
+    .prose-tatami li {
+      font-size: 1rem;
+    }
   }
 
   /* Line clamp */
@@ -241,6 +302,24 @@ html.fonts-ready {
   .cv-auto {
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
+  }
+
+  /* よくある質問（details）。印を消し、対応しているブラウザでは高さをなめらかに変える */
+  .faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.35s allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      height: auto;
+    }
   }
 
   /* 無限に流れるテキスト帯 */

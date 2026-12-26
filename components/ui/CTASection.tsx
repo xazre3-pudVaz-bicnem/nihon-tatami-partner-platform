@@ -17,8 +17,8 @@ type Props = {
 };
 
 export default function CTASection({
-  title = "まずはお気軽にご相談ください",
-  subtitle = "畳の張替え・内装工事・原状回復まで、無料でお見積もりいたします。",
+  title = "畳1枚、襖1枚から伺います",
+  subtitle = "現地の確認とお見積もりは無料です。見積もりのあとに断っても、費用はかかりません。",
   variant = "dark",
   showLine = true,
   showTel = true,
@@ -29,7 +29,7 @@ export default function CTASection({
 }: Props) {
   const dark = variant === "dark";
   const bgClass = dark ? "bg-sumi text-white" : variant === "light" ? "bg-shiro text-sumi" : "bg-kiji text-sumi";
-  const subtitleColor = dark ? "text-white/60" : "text-sumi/60";
+  const subtitleColor = dark ? "text-white/75" : "text-sumi/75";
   const borderClass = dark ? "border-white/20" : "border-sumi/20";
 
   return (
@@ -67,7 +67,7 @@ export default function CTASection({
             <Magnetic>
               <Link
                 href={primaryHref}
-                className="btn-shine group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-kincya text-white text-sm px-9 py-4 tracking-wider hover:bg-do transition-colors duration-300"
+                className="btn-shine group inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-kincya-ink text-white text-[15px] px-9 py-4 tracking-wide hover:bg-do transition-colors duration-300"
               >
                 {primaryLabel}
                 <span aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1">→</span>
@@ -76,7 +76,7 @@ export default function CTASection({
             <Magnetic strength={0.2}>
               <Link
                 href={secondaryHref}
-                className={`inline-flex w-full sm:w-auto items-center justify-center border ${borderClass} text-sm px-9 py-4 tracking-wider transition-colors duration-300 ${
+                className={`inline-flex w-full sm:w-auto items-center justify-center border ${borderClass} text-[15px] px-9 py-4 tracking-wide transition-colors duration-300 ${
                   dark ? "hover:bg-white/10" : "hover:bg-sumi/5"
                 }`}
               >
@@ -90,7 +90,7 @@ export default function CTASection({
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-6 pt-8 border-t ${borderClass}`}>
             {showTel && (SITE_TEL as string).trim() !== "" && (
               <div className="text-center">
-                <p className={`text-xs ${subtitleColor} mb-1 tracking-wide`}>お急ぎの場合はお電話でのご相談も可能です</p>
+                <p className={`text-sm ${subtitleColor} mb-1`}>お電話でも相談できます</p>
                 <a
                   href={`tel:${SITE_TEL.replace(/-/g, "")}`}
                   className="text-2xl tracking-wider hover:text-kincya transition-colors"

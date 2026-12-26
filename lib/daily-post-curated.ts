@@ -3,10 +3,10 @@ import type { Topic } from "./daily-post";
 /**
  * 用意したテーマ（毎日の自動投稿。lib/daily-post.ts の pickTopic が選ぶ）。2026-12-26 に用意した。
  *
- * 選び方：既存のブログ（同じ題材の焼き直しが多い）・コラム（data/column.ts）・固定ページ（README の「SEO キーワードマップ」、
- *   /needs・/problems・/guide・/compare・/services・/area/katsushika の下のページ）が答えていない、具体的な困りごとだけ。
- *   外した例：ペットの爪（/needs/pet・/problems/tatami-cat-scratch がある）、飲み物のシミ（/problems/tatami-stain）、
- *   畳のきしみ（/problems/tatami-sunken）、畳と襖・障子の費用（/price・コラムの費用の記事）。
+ * 選び方：既存のブログ・コラム（data/column.ts）・固定ページ（data/pages.ts）が答えていない、具体的な困りごとだけ。
+ *   外した例：ペットの爪（/purpose/pet-friendly-room・/problems/tatami-cat-scratch がある）、飲み物のシミ（/problems/tatami-stain）、
+ *   畳のきしみ（/problems/tatami-sunken）、畳と襖・障子の費用（/price と、それぞれの工事のページ）、
+ *   畳の上げ方（/column/tatami-diy-vs-professional）。
  *
  * 足すとき・直すとき
  *   - 1つのテーマは1つの検索意図。keyword（tags の先頭）が、固定ページ（lib/daily-post-owned.ts）やほかのテーマと同じにならないこと
@@ -34,7 +34,7 @@ export const TOPICS: Topic[] = [
     tags: ["窓際 畳 結露", "結露対策", "畳の湿気", "和室の冬"],
     searchIntent: "窓の結露で濡れる窓際の畳を、黒ずませずに守る方法を知りたい",
     points: "窓の水滴は畳に落ちる前に拭く。畳の上にタオルや吸水シートを敷きっぱなしにすると湿気がこもるので、使ったら外して乾かす。濡れた畳は乾いた布で押さえてから風を当てる。黒ずみやふかつきが残るときは畳床まで湿っていることがあり、上げて確かめる。",
-    links: ["/needs/mold", "/guide/tatami-maintenance"],
+    links: ["/problems/tatami-mold", "/guide/tatami-maintenance"],
   },
   {
     title: "加湿器の近くの畳が湿る｜冬の置き場所と拭き取りの手順",
@@ -43,7 +43,7 @@ export const TOPICS: Topic[] = [
     tags: ["加湿器 畳 湿る", "加湿器の置き場所", "畳の湿気", "和室の冬"],
     searchIntent: "和室で加湿器を使うと畳が湿るので、置き場所と後始末を知りたい",
     points: "霧が直接当たる床の近くは湿りやすい。畳へ直置きせず、台の上に置き、吹き出し口を畳・襖・障子へ向けない。使ったあとは周りの畳を手で触って確かめ、乾いた布で拭いて風を通す。加湿しすぎは結露やカビにつながる。",
-    links: ["/needs/mold", "/area/katsushika/guide-tatami-maintenance"],
+    links: ["/problems/tatami-mold", "/guide/tatami-maintenance"],
   },
   {
     title: "こたつを置く和室の畳｜敷く前の掃除と片づけるときの確認",
@@ -52,7 +52,7 @@ export const TOPICS: Topic[] = [
     tags: ["こたつ 畳 掃除", "こたつ敷き", "畳のお手入れ", "和室の冬"],
     searchIntent: "こたつを出す前と片づけるときに、畳に何をしておけばよいか知りたい",
     points: "出す前に畳の目に沿って掃除機をかけ、乾いた状態で敷物を敷く。使っている間もときどき布団と敷物をめくって風を通し、食べこぼしを取る。片づけるときは、色の違い・脚の跡・湿りを確かめる。敷いていた所だけ色が残るのは日の当たり方の差で、傷みとは別。",
-    links: ["/guide/tatami-maintenance", "/needs/dani"],
+    links: ["/guide/tatami-maintenance", "/problems/tatami-dani"],
   },
   {
     title: "畳の上のホットカーペット｜熱と乾燥から畳表を守る敷き方",
@@ -88,7 +88,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 家具の跡 戻す", "畳のへこみ", "模様替え", "畳のお手入れ"],
     searchIntent: "模様替えで出てきた家具の脚の跡が、自分で戻せるものかを見分けたい",
     points: "い草の目がつぶれただけの跡は、霧吹きで軽く湿らせ、当て布の上から低めの温度のアイロンを短く当て、よく乾かすと目立ちにくくなることがある。目が切れている・芯まで沈んでいる跡は戻らない。和紙・樹脂の畳表は熱で傷むことがあるので同じ方法を使わない。目立たない所で試してから。",
-    links: ["/guide/tatami-maintenance", "/needs/sunken-tatami"],
+    links: ["/guide/tatami-maintenance", "/problems/tatami-sunken"],
   },
   {
     title: "畳の上にカーペットを敷くなら｜湿気をためない敷き方と外す頻度",
@@ -97,7 +97,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 カーペット 敷き方", "カーペットの下の畳", "畳の湿気", "ダニ対策"],
     searchIntent: "和室の畳の上にカーペットを敷きたいが、カビやダニを招かない敷き方を知りたい",
     points: "敷きっぱなしは湿気とほこりがこもるので、できれば避ける。敷くなら、部屋の全部を覆わず、新しい畳や湿気の多い時期は控え、こまめにめくって掃除と風通しをする。めくったときに見る所は、色の違い・におい・湿り・白い粉のようなカビ。画びょうや粘着テープで留めると畳表が傷む。",
-    links: ["/needs/dani", "/needs/mold"],
+    links: ["/problems/tatami-dani", "/problems/tatami-mold"],
   },
   {
     title: "畳に小さな虫がいるとき｜ダニとの見分けと掃除の進め方",
@@ -106,7 +106,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 小さな虫", "チャタテムシ", "畳の掃除", "和室の湿気"],
     searchIntent: "畳の上を動く小さな虫が何なのか、どう掃除すればよいか知りたい",
     points: "ダニはとても小さく、肉眼で動きが見えることは少ない。目で見える薄い色の小さな虫は、カビをえさにするチャタテムシのことがあり、湿気の多い部屋の合図になる。掃除機→乾拭き→換気と除湿の順に進め、数日続けて見る。薬剤は製品の説明に従い、数が多い・刺されるときは駆除の専門業者へ。虫の種類を断定しない。",
-    links: ["/needs/dani", "/needs/mold"],
+    links: ["/problems/tatami-dani", "/problems/tatami-mold"],
   },
   {
     title: "新しい畳の粉が服や靴下につく｜染土の落とし方と慣れるまで",
@@ -124,7 +124,7 @@ export const TOPICS: Topic[] = [
     tags: ["和室 部屋干し", "畳の湿気", "除湿", "和室の換気"],
     searchIntent: "和室で洗濯物を干しているが、畳が傷まないか、どう干せばよいか知りたい",
     points: "洗濯物の水分は部屋の空気に移り、畳が吸う。しずくが落ちる位置に干さない、窓や扇風機・除湿機で空気を動かす、押入れの前をふさがない、毎日同じ場所に干さない。干したあとは畳を触って湿りを確かめる。",
-    links: ["/needs/mold", "/guide/tatami-maintenance"],
+    links: ["/problems/tatami-mold", "/guide/tatami-maintenance"],
   },
   {
     title: "畳にロボット掃除機は使える？｜畳表を傷めにくい設定と確認",
@@ -133,7 +133,7 @@ export const TOPICS: Topic[] = [
     tags: ["ロボット掃除機 畳", "畳の掃除", "掃除機のかけ方", "畳のささくれ"],
     searchIntent: "和室でロボット掃除機を使ってよいか、畳が傷まないか知りたい",
     points: "使えるかどうかは製品の説明書で確かめる。水拭きの機能は畳では切る。回るブラシや車輪がささくれを広げることがあるので、傷んだ畳では使わない。目に逆らって動くことがあるので、ときどき手で目に沿ってかける。敷居の段差や畳の縁の引っかかりも見ておく。特定の製品名を挙げない。",
-    links: ["/needs/sasakure", "/guide/tatami-maintenance"],
+    links: ["/problems/tatami-sasakure", "/guide/tatami-maintenance"],
   },
   {
     title: "畳にジョイントマットを敷くとき｜色移りと湿気を防ぐ確認",
@@ -142,7 +142,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 ジョイントマット", "マットの色移り", "畳の湿気", "子どものいる和室"],
     searchIntent: "子どものために畳の上へジョイントマットを敷きたいが、畳が傷まないか知りたい",
     points: "樹脂やゴムのマットは空気を通しにくく、下に湿気がこもる。長く敷くと変色や貼りつきが起きることがある。部屋の全部に敷きつめない、定期的に外して両面を拭き、畳も乾かす。滑り止めの付いた敷物は、目立たない所で色移りを確かめる。",
-    links: ["/needs/children", "/needs/mold"],
+    links: ["/column/tatami-for-baby-child", "/problems/tatami-mold"],
   },
   {
     title: "畳にアルコール消毒はしていい？｜色抜けとしみを防ぐ確認",
@@ -151,7 +151,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 アルコール 消毒", "畳の拭き掃除", "畳の変色", "畳の洗剤"],
     searchIntent: "畳をアルコールで消毒したいが、傷まないか知りたい",
     points: "消毒用アルコールは色が抜けたり、畳縁の染料がにじんだりすることがあるので、目立たない所で試し、布に少し含ませて手早く拭き、よく乾かす。じかに吹きつけない。火の気のそばで使わない。塩素系の漂白剤や、アルカリ性の洗剤は、い草の変色のもとになるので使わない。病気への効果は書かない。",
-    links: ["/guide/tatami-maintenance", "/needs/mold"],
+    links: ["/guide/tatami-maintenance", "/problems/tatami-mold"],
   },
   {
     title: "畳にワックスは必要？｜樹脂コートや防汚スプレーを使う前に",
@@ -169,7 +169,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 観葉植物", "鉢の輪じみ", "畳の湿気", "和室のインテリア"],
     searchIntent: "和室に観葉植物を置きたいが、畳にしみやカビを作らない置き方を知りたい",
     points: "受け皿だけでは結露や水のこぼれで輪じみができる。脚のある台に載せて鉢と畳の間に風を通す、水やりは別の場所でして水が切れてから戻す、ときどき動かして畳を触って確かめる。輪じみができたら、乾いた布で押さえて乾かす。",
-    links: ["/needs/mold", "/guide/tatami-maintenance"],
+    links: ["/problems/tatami-mold", "/guide/tatami-maintenance"],
   },
   {
     title: "畳の焦げ跡はどう直す？｜線香・アイロン・たばこ別の考え方",
@@ -187,7 +187,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 ベッド 置く", "ベッドの脚の跡", "畳の湿気", "和室の寝室"],
     searchIntent: "和室にベッドを置きたいが、畳がへこんだりカビたりしない置き方を知りたい",
     points: "脚の下に広めの板や敷板をはさんで重さを分ける。ベッドの下は掃除と風通しができる高さがあると安心。壁にぴったり付けず、すき間をあける。敷物を全面に敷くと湿気がこもる。長く使う寝室なら、畳を残すか床を替えるかも考える。賃貸では敷板を使い、跡が残ることを前提にする。",
-    links: ["/needs/sunken-tatami", "/interior/house-renovation"],
+    links: ["/problems/tatami-sunken", "/interior/house-renovation"],
   },
   {
     title: "和室で在宅ワークをするとき｜キャスター椅子と机の脚から畳を守る",
@@ -196,7 +196,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 キャスター 椅子", "在宅ワークの和室", "チェアマット", "畳のささくれ"],
     searchIntent: "和室を仕事部屋にしたいが、キャスター付きの椅子で畳が傷まないか知りたい",
     points: "キャスターは同じ所を何度もこすり、畳の目を切ってささくれを作る。硬めのチェアマットや板を敷く、キャスターのない椅子か座卓にする。マットの下は湿気がこもるので、ときどき上げて乾かす。机の脚には当て板をする。",
-    links: ["/needs/sasakure", "/interior/house-renovation"],
+    links: ["/problems/tatami-sasakure", "/interior/house-renovation"],
   },
 
   // ─── 畳の基礎知識 ───
@@ -225,7 +225,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 入れ替え 場所", "畳の採寸", "畳の大きさ", "畳の並べ方"],
     searchIntent: "傷んだ畳とあまり踏まない畳を入れ替えて使えるのか知りたい",
     points: "部屋は少しずつゆがんでいて、畳は一枚ずつその場所に合わせて作るため、大きさが少しずつ違う。入れ替えると、すき間や重なりが出やすい。畳を上げるときは、裏や床に場所と向きの印を付ける。日の当たる所と踏む所の差をならしたいときは、裏返しや表替えの相談になる。",
-    links: ["/services/tatami-uragaeshi", "/area/katsushika/problems/tatami-gap"],
+    links: ["/services/tatami-uragaeshi", "/problems/tatami-gap"],
   },
   {
     title: "畳寄せとは｜壁と畳の間の細い木が傷んだときの考え方",
@@ -234,7 +234,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳寄せ とは", "和室の造作", "壁と畳のすき間", "和室の補修"],
     searchIntent: "壁ぎわの畳の横にある細い木の役目と、傷んだときにどうするか知りたい",
     points: "畳寄せは、壁と畳の間を埋めて高さをそろえる細い木。敷居の無い壁ぎわに入り、壁の下の端の納まりにもなる。水や湿気で傷む・外れると、畳の端が動いたり、すき間にほこりがたまったりする。畳だけ替えても直らないことがあるので、畳を上げたときに一緒に見る。",
-    links: ["/interior/house-renovation", "/area/katsushika/problems/tatami-gap"],
+    links: ["/interior/house-renovation", "/problems/tatami-gap"],
   },
   {
     title: "目積表とは｜縁なし畳で見かける細かい目の畳表の特徴",
@@ -252,7 +252,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳表 麻糸 綿糸", "畳表の選び方", "い草の密度", "表替えの素材"],
     searchIntent: "畳表の見本で綿糸・麻糸と書かれているが、何が違うのか知りたい",
     points: "畳表は、い草を横に、糸を縦にして織る。糸が丈夫なほど、い草を多く打ち込め、厚みのある畳表になりやすい。綿糸は手ごろな畳表に、麻糸やその組み合わせは厚みのある畳表に使われることが多い。糸だけで良し悪しは決まらず、い草の長さや色のそろいも見る。客間・寝室・貸す部屋など、使い方で選ぶ。",
-    links: ["/materials/japanese-igusa", "/guide/how-to-choose-tatami"],
+    links: ["/materials/igusa", "/guide/how-to-choose-tatami"],
   },
   {
     title: "畳の縁を踏まないのはなぜ？｜和室の作法と縁の傷み方",
@@ -261,7 +261,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳の縁 踏まない 理由", "和室の作法", "畳縁の傷み", "敷居を踏まない"],
     searchIntent: "畳の縁を踏んではいけないと言われる理由を知りたい",
     points: "縁に家の紋や格式を表す柄を入れた時代があり、踏まないのが礼儀とされた、縁は布なので踏むと擦れて傷みやすい、つまずきやすい、など、いくつかの説を「と言われる」として紹介する。茶道などの作法は流派で違う。ふだんの住まいで気にしすぎなくてよいことと、縁が擦り切れたら表替えのときに替えられることを添える。",
-    links: ["/services/tatami-beri", "/area/katsushika/problems/tatami-edge-damage"],
+    links: ["/services/tatami-beri", "/problems/tatami-edge-damage"],
   },
 
   // ─── 畳工事・張替え ───
@@ -281,7 +281,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳の下 床板 傷み", "荒床", "畳を上げる", "床下の湿気"],
     searchIntent: "畳を上げたら床板が黒ずんでいた・沈むので、どこから直せばよいか知りたい",
     points: "畳の下には荒床と呼ばれる板や合板がある。黒ずみ・ぶよぶよする・釘が浮く・においがする所を写真に撮る。板が傷んだまま新しい畳を敷くと、沈みやカビがくり返す。原因（雨漏り・配管・床下の湿気・虫）を先に確かめる。構造にかかわる傷みは建築の専門家に見てもらう。",
-    links: ["/needs/sunken-tatami", "/interior/house-renovation"],
+    links: ["/problems/tatami-sunken", "/interior/house-renovation"],
   },
   {
     title: "炉のある和室の畳替え｜炉畳の扱いと頼む前の確認",
@@ -299,7 +299,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 上敷き 表替え", "上敷きござ", "畳の傷み隠し", "畳の張替え"],
     searchIntent: "傷んだ畳の上に上敷きを敷いてしのぐか、表替えするか迷っている",
     points: "上敷きは手軽で、短い間のしのぎや来客の前には向く。下の畳の湿気・カビ・ダニ・ささくれは直らず、覆うことで見えにくくなる。留めるための鋲で畳表に穴があく。敷く前に、湿り・におい・沈みを確かめ、どれかがあれば上敷きではなく張替えの相談を。",
-    links: ["/services/tatami-omotegae", "/needs/sasakure"],
+    links: ["/services/tatami-omotegae", "/problems/tatami-sasakure"],
   },
   {
     title: "仏壇がある和室の畳替え｜動かす前の準備と当日の進め方",
@@ -318,15 +318,6 @@ export const TOPICS: Topic[] = [
     searchIntent: "階段が狭い家の二階の畳を、外に運び出せるのか知りたい",
     points: "畳は大きく、曲がれないので、階段の幅・曲がり角・天井の高さ・手すり・廊下の置き物が運び出しを左右する。先に測って写真に撮っておく所、片づけておく所を挙げる。階段で難しいときは窓から出すこともあるが、できるかは現地で確かめる。集合住宅はエレベーターの大きさや共用部の養生の決まりを管理会社に聞く。",
     links: ["/flow", "/services/tatami-omotegae"],
-  },
-  {
-    title: "畳の上げ方と戻し方｜床下の点検や風通しの前に知りたい手順",
-    slug: "how-to-lift-and-reset-tatami",
-    category: "畳工事・張替え",
-    tags: ["畳 上げ方", "畳を外す", "畳の虫干し", "床下の点検"],
-    searchIntent: "床下の点検や掃除のために、畳を自分で持ち上げて戻す方法を知りたい",
-    points: "部屋の端や、すき間の広い所から始める。平たい道具を縁の内側の目に斜めに入れてゆっくり起こし、二人で持つ。畳は重く、指や腰を痛めやすいので無理をしない。外す前に場所と向きの印を付ける。風を通すだけなら、片側を少し持ち上げてすき間をあける方法でも足りる。強い日に長く当てると焼けるので、日陰で風を通す。",
-    links: ["/guide/tatami-maintenance", "/needs/mold"],
   },
 
   // ─── 和室リフォーム ───
@@ -373,7 +364,7 @@ export const TOPICS: Topic[] = [
     tags: ["縁側 床 傷み", "広縁の床", "床の日焼け", "床の張替え"],
     searchIntent: "縁側や広縁の床が色あせてささくれてきたので、直し方を知りたい",
     points: "窓際は日と結露を受けやすく、色あせ・ささくれ・浮きが出る。表面だけの傷みか、踏むと沈む傷みかで直し方が変わる。床材を重ねる・張り替える・畳を敷く、の違いを比べる。畳の部屋との高さをそろえると、つまずきにくい。",
-    links: ["/flooring", "/interior/floor"],
+    links: ["/interior/floor", "/problems/floor-scratch"],
   },
   {
     title: "和室に本棚やピアノを置く前に｜畳の沈みと床の確認",
@@ -382,7 +373,7 @@ export const TOPICS: Topic[] = [
     tags: ["和室 ピアノ 本棚 床", "重い家具と畳", "敷板", "畳の沈み"],
     searchIntent: "和室に重い本棚やピアノを置いても、畳や床が大丈夫か知りたい",
     points: "重さが細い脚に集まると畳が沈む。広い敷板で重さを分ける、壁ぎわや床の骨組みの上に置く、転倒防止をする。長く置くなら、その部分だけ板の床にする方法もある。床が耐えられるかは建物で違うので、大きなピアノや大量の本は、建築の専門家や楽器店に確かめる。重さの数値は書かない。",
-    links: ["/needs/sunken-tatami", "/interior/floor"],
+    links: ["/problems/tatami-sunken", "/interior/floor"],
   },
   {
     title: "フローリングの置き畳がずれる｜すき間と端のめくれの対処",
@@ -402,7 +393,7 @@ export const TOPICS: Topic[] = [
     tags: ["障子 カビ 下", "障子の黒ずみ", "窓の結露", "障子の張替え"],
     searchIntent: "障子の下の方だけ黒ずんできたので、原因と直し方を知りたい",
     points: "窓との間に湿った空気がこもり、結露の水が障子の下に触れて黒ずむ。朝は障子を少し開けて風を通し、窓と敷居の水を拭く。紙のカビは拭いても跡が残り、破れやすいので張替えになることが多い。木の桟まで黒いときは、乾かしてから状態を見る。",
-    links: ["/shoji", "/shoji/replacement"],
+    links: ["/shoji", "/column/shoji-type-material-guide"],
   },
   {
     title: "襖の滑りが悪いとき｜敷居の溝の掃除と確かめる所",
@@ -420,7 +411,7 @@ export const TOPICS: Topic[] = [
     tags: ["襖 引き手 外れた", "引き手の交換", "襖の修理", "襖の張替え"],
     searchIntent: "襖の引き手が取れてしまったので、直し方と張替えのときに替えられるか知りたい",
     points: "引き手は小さな釘で留めた金具で、釘がゆるむと浮く。引っぱると紙が破れるので、浮いたら早めに直す。同じ大きさの金具でないと周りの跡が見えるので、外す前に寸法と形を控える。紙を張り替えるときは引き手を外すので、一緒に替えると手間が少ない。",
-    links: ["/fusuma/replacement", "/fusuma"],
+    links: ["/fusuma", "/problems/fusuma-hole"],
   },
   {
     title: "襖と障子の外し方｜左右の見分けと戻すときの注意点",
@@ -438,7 +429,7 @@ export const TOPICS: Topic[] = [
     tags: ["雪見障子 張り替え", "ガラス入り障子", "上げ下げ障子", "障子の修理"],
     searchIntent: "下にガラスの入った雪見障子の紙を張り替えたいが、ふつうの障子と何が違うのか知りたい",
     points: "ガラスの部分と、上下に動く小さな障子が付いたものがある。動く部分は、ばねや溝で止まっていて、外し方を確かめてから張り替える。落ちてくるときは、止める部品の弱り。ガラスの割れやひびは先に伝える。紙の種類は部屋のほかの障子とそろえる。",
-    links: ["/shoji", "/shoji/replacement"],
+    links: ["/shoji", "/column/shoji-type-material-guide"],
   },
   {
     title: "障子の桟が折れたとき｜張替えの前に確かめる木の傷み",
@@ -447,7 +438,7 @@ export const TOPICS: Topic[] = [
     tags: ["障子 桟 折れた", "障子の骨", "障子の修理", "建具の補修"],
     searchIntent: "障子の細い木が折れてしまい、直せるのか、作り直しになるのか知りたい",
     points: "折れた木は捨てずに取っておく。一か所の折れは接着して紙で補えることがあるが、何本も折れている・枠がゆがんでいるときは、建具の補修や作り替えの相談になる。粘着テープで留めると、はがすときに木が傷む。紙を張る前に、水で湿らせる作業で折れが広がらないかを見る。",
-    links: ["/shoji/replacement", "/problems/shoji-tear"],
+    links: ["/shoji", "/problems/shoji-tear"],
   },
   {
     title: "天袋や地袋の小さな襖｜張り替えるときにそろえたい紙と引き手",
@@ -456,7 +447,7 @@ export const TOPICS: Topic[] = [
     tags: ["天袋 襖 張り替え", "地袋の襖", "襖紙の選び方", "和室の収納"],
     searchIntent: "押入れの上の天袋や、床の間わきの地袋の襖も一緒に張り替えたほうがよいか知りたい",
     points: "天袋は押入れの上、地袋は床の近くの小さな収納の戸。大きい襖だけ替えると色の差が目立つので、同じ紙でそろえるか、あえて別の柄にするかを決める。地袋は床の湿気で裏が傷みやすい。枚数を数えるときに忘れやすいので、写真に入れて伝える。",
-    links: ["/fusuma", "/fusuma/replacement"],
+    links: ["/fusuma", "/column/fusuma-type-material-guide"],
   },
   {
     title: "襖が反って閉まらない｜すき間の原因と張替えでの直り方",
@@ -465,7 +456,7 @@ export const TOPICS: Topic[] = [
     tags: ["襖 反り すき間", "襖が閉まらない", "襖の建て付け", "襖の張替え"],
     searchIntent: "襖が反って柱との間にすき間ができるので、原因と直し方を知りたい",
     points: "表と裏で紙の厚さや湿り気が違うと、引っぱり合って反る。片面だけ張り替えたあとにも起きる。入れ違いの前後や左右を替えて様子を見る。両面の紙をそろえると落ち着くことがある。骨や縁が曲がっているときは作り替えの相談。柱や鴨居の傾きですき間があくこともある。",
-    links: ["/fusuma/replacement", "/services/fusuma-shoji-amido"],
+    links: ["/fusuma", "/services/fusuma-shoji-amido"],
   },
   {
     title: "和室と洋室の境の戸襖｜洋室側を張り替えるときの確認",
@@ -483,7 +474,7 @@ export const TOPICS: Topic[] = [
     tags: ["押入れ 襖 裏 カビ", "押入れの湿気", "布団の収納", "襖のカビ"],
     searchIntent: "押入れの内側の襖にカビが出たので、原因と防ぎ方を知りたい",
     points: "寝起きの布団をすぐしまうと湿気が押入れにこもる。しまう前に少し広げて冷ます、すのこで床と壁からすき間をあける、襖を両側から少しずつ開けて風を通す。外の壁に面した押入れは冷えて湿りやすい。襖の裏紙のカビは広がると表に出るので、張替えのときに裏も見てもらう。",
-    links: ["/fusuma", "/needs/mold"],
+    links: ["/fusuma", "/problems/tatami-mold"],
   },
   {
     title: "障子をカーテンやロールスクリーンに替える前に｜光と断熱の比べ方",
@@ -501,7 +492,7 @@ export const TOPICS: Topic[] = [
     tags: ["障子 張り替え 古いのり", "障子紙のはがし方", "障子の乾かし方", "障子の張替え"],
     searchIntent: "障子を自分で張り替えたいが、古い紙とのりをきれいに落とす方法を知りたい",
     points: "桟に水を含ませてのりをふやかし、紙をゆっくりはがす。残ったのりは、ぬれた布でこすり落とし、木を日陰でよく乾かす。乾く前に張るとたるみや、木のしみのもとになる。プラスチックの紙や両面テープで張ったものは、はがし方が違う。桟が細い・数が多い・建具が古いときは頼むほうが安心。",
-    links: ["/shoji/replacement", "/shoji/strong-paper"],
+    links: ["/shoji", "/shoji/strong-paper"],
   },
 
   // ─── 賃貸・原状回復 ───
@@ -521,7 +512,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 ウッドカーペット 賃貸", "畳の上に敷く床材", "畳のカビ", "退去時の畳"],
     searchIntent: "賃貸の和室にウッドカーペットを敷いて洋室のように使いたいが、問題がないか知りたい",
     points: "板状の敷物は空気を通さず、下の畳が湿って、めくるまでカビに気づきにくい。重くて外しにくいので、点検が続かない。敷くなら、敷く前の畳を写真に残し、防湿の敷物を考え、季節ごとにめくる。退去時の負担は契約で変わるので、敷く前に管理会社に聞く。",
-    links: ["/restoration/rental", "/needs/mold"],
+    links: ["/restoration/rental", "/problems/tatami-mold"],
   },
   {
     title: "募集中の空室の畳｜色むらと湿気を防ぐ見回りのしかた",
@@ -530,7 +521,7 @@ export const TOPICS: Topic[] = [
     tags: ["空室 畳 管理", "募集中の和室", "空室の換気", "賃貸オーナー"],
     searchIntent: "畳を替えた空室がなかなか決まらず、その間に畳が傷まないようにしたい",
     points: "閉め切った部屋は湿気がこもり、窓からの日で畳の一部だけ色が変わる。見回りのたびに窓と押入れを開け、カーテンや紙で日をさえぎる。物を置いた跡も色むらになるので、内覧用の敷物は動かす。替える時期を、募集の始めにするか入居が決まってからにするかも比べる。",
-    links: ["/business/rental-owner", "/restoration/owner"],
+    links: ["/business/rental-owner", "/business/vacancy-measures"],
   },
   {
     title: "空き家になった実家の和室｜畳を傷めにくい換気と見回り",
@@ -539,7 +530,7 @@ export const TOPICS: Topic[] = [
     tags: ["空き家 和室 畳", "実家の管理", "空き家の換気", "畳のカビ"],
     searchIntent: "だれも住んでいない実家の和室の畳が傷まないように、何をすればよいか知りたい",
     points: "人が住まない家は空気が動かず、畳が湿気を吸ったままになる。見回りの日は、窓と押入れを開けて風を通し、畳を触って湿りとにおいを確かめ、雨漏りの跡を見る。敷物や布団は畳の上に置いたままにしない。貸す・売る・片づけるの予定が決まってから張替えを考える。空き家の制度や税の話は書かない。",
-    links: ["/needs/mold", "/needs/before-sale"],
+    links: ["/problems/tatami-mold", "/purpose/before-property-sale"],
   },
 
   // ─── 法人・施設向け ───
@@ -550,7 +541,7 @@ export const TOPICS: Topic[] = [
     tags: ["本堂 畳 椅子", "椅子席の法要", "畳の脚の跡", "寺院の畳"],
     searchIntent: "法要で本堂に椅子を並べるようになり、畳に跡がつくのを減らしたい",
     points: "椅子は細い脚に重さが集まり、引きずると畳の目が切れる。脚が線で当たる形の椅子や脚カバーを選ぶ、通路と椅子の列に敷物を敷く、終わったら敷物を外して風を通す。いつも同じ位置に並べない。跡が目立つ列だけを先に替えることも考える。",
-    links: ["/business/temple-shrine", "/for-temple"],
+    links: ["/business/temple-shrine", "/problems/tatami-sunken"],
   },
   {
     title: "町会会館や集会所の畳替え｜見積もりから日程決めまでの進め方",
@@ -568,7 +559,7 @@ export const TOPICS: Topic[] = [
     tags: ["客室 畳 スーツケース", "旅館の畳の傷", "民泊の和室", "荷物置き場"],
     searchIntent: "宿泊客のスーツケースで客室の畳に跡や傷がつくのを減らしたい",
     points: "キャスターの砂とこすれで、入口から窓までの通り道の目が切れる。入口の板の間に荷物置き場と小さな台を用意する、案内は禁止の言い方より置き場所を絵で見せる、掃除のときに通り道の畳を決めて見る。通り道だけ先に替える・丈夫な畳表にする考え方も。",
-    links: ["/business/ryokan", "/needs/before-guest-arrival"],
+    links: ["/business/ryokan", "/compare/igusa-washi-resin"],
   },
   {
     title: "保育園や幼稚園の畳スペース｜午睡と遊びの場で見たい傷みと掃除",
@@ -613,7 +604,7 @@ export const TOPICS: Topic[] = [
     tags: ["畳 台帳 管理会社", "物件の修繕記録", "退去後の手配", "畳の寸法"],
     searchIntent: "管理している物件の畳の情報を、退去のたびに調べ直さずに済むように残したい",
     points: "控える項目は、部屋・枚数・半畳の有無・厚み・縁の色・畳表の素材・最後に替えた年月・工事の種類・写真。退去の立ち会いで同じ順に撮る。裏返しができるかの判断にも使える。寸法は部屋のゆがみで変わるので、台帳は目安にして、製作の前に測ってもらう。",
-    links: ["/business/property-management", "/restoration/management-company"],
+    links: ["/business/property-management", "/column/tatami-size-guide"],
   },
 
   // ─── 費用・業者選び（金額は書かない。/price へ案内する） ───

@@ -34,7 +34,7 @@ export default function HeroBackdrop({ src, spSrc, alt }: Props) {
         <div className="anim-ken-burns absolute inset-0">
           <picture>
             <source media={SP_MEDIA} srcSet={spSrc} width={506} height={900} />
-            {/* eslint-disable-next-line @next/next/no-img-element -- 画面幅で構図を切り替えるため picture を使う */}
+            {/* 画面幅で構図を切り替えるため、next/image ではなく picture を使う */}
             <img
               src={src}
               alt={alt}

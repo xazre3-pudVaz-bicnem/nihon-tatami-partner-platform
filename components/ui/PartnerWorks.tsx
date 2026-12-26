@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import Phrase from "@/components/ui/Phrase";
 import { PARTNER_WORKS } from "@/data/partner-works";
 
 /**
- * 施工実績（data/partner-works.ts）。/works の、施工対応例・施工イメージの一覧の上に出す。
- * 「提携施工店の施工」という札は付けない。提携の施工店の施工であることは、区画の説明文に書く。
- * 見出しの文節区切り（word-break: auto-phrase）は Chrome だけで効くので、Safari でも語の途中で折り返さないよう、
- * かっこ書きと読点のあとをひとまとまり（inline-block）にしている。
+ * 施工実績（data/partner-works.ts）。/works の、料金表から計算した「工事の例」の上に出す。
+ * 「提携施工店の施工」という札は付けない。提携の施工店の施工であることは、区画の説明文に書く
  */
 export default function PartnerWorks() {
   return (
@@ -18,21 +17,17 @@ export default function PartnerWorks() {
           className="text-2xl sm:text-3xl text-sumi leading-snug mb-4"
           style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.04em" }}
         >
-          施工実績<span className="inline-block">（実際の工事の写真）</span>
+          <Phrase>施工実績（実際の工事の写真）</Phrase>
         </h2>
         <p className="text-sm text-sumi/70 leading-relaxed max-w-3xl mb-10">
-          提携の施工店が施工した現場の写真です。この下の施工対応例・施工イメージとは別に、実際の工事の前と後を載せています。施工した地域と金額は載せていません。
+          提携の施工店が施工した現場の、工事の前と後の写真です。載せてよいと了承をいただいた現場だけを載せています。施工した地域と金額は載せていません。
         </p>
 
         <div className="space-y-10">
           {PARTNER_WORKS.map((w) => (
             <article key={w.id} aria-labelledby={`jisseki-${w.id}`} className="bg-white border border-border p-5 sm:p-8">
               <h3 id={`jisseki-${w.id}`} className="text-lg sm:text-xl text-sumi leading-snug mb-2" style={{ fontFamily: "var(--font-serif)" }}>
-                {w.title.split(/(?<=、)/).map((part) => (
-                  <span key={part} className="inline-block">
-                    {part}
-                  </span>
-                ))}
+                <Phrase>{w.title}</Phrase>
               </h3>
               <p className="text-sm text-sumi/70 leading-relaxed mb-6">{w.text}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -63,7 +58,7 @@ export default function PartnerWorks() {
                   {w.related.map((r) => (
                     <li key={r.href}>
                       <Link href={r.href} className="inline-block py-1 text-sm text-ai hover:underline">
-                        {r.label} →
+                        <Phrase>{r.label}</Phrase> →
                       </Link>
                     </li>
                   ))}

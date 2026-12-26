@@ -26,7 +26,7 @@ const shipporiMincho = Shippori_Mincho({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | 畳・内装・原状回復の専門パートナー`,
+    default: `${SITE_NAME} | 葛飾区の畳・襖・障子・内装`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

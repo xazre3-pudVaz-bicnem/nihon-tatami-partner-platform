@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 import { PROBLEMS, getProblem } from "@/data/problems";
-import ProblemPageTemplate from "@/components/templates/ProblemPageTemplate";
+import GuidePageTemplate from "@/components/templates/GuidePageTemplate";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return PROBLEMS.map((p) => ({ slug: p.slug }));
@@ -16,10 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProblem(slug);
   if (!p) return { title: { absolute: `お悩みが見つかりません | ${SITE_NAME}` } };
   return buildMetadata({
-    title: `${p.title}｜原因と対処法 | ${SITE_NAME}`,
-    description: `${p.title}の原因・対処法・費用の目安を専門家が解説。${p.solution.slice(0, 60)}`,
+    title: `${p.metaTitle} | ${SITE_NAME}`,
+    description: p.description,
     path: `/problems/${slug}`,
-    image: p.heroImage,
+    image: p.image.src,
   });
 }
 
@@ -27,5 +29,13 @@ export default async function ProblemPage({ params }: Props) {
   const { slug } = await params;
   const p = getProblem(slug);
   if (!p) notFound();
-  return <ProblemPageTemplate problem={p} />;
+  return (
+    <GuidePageTemplate
+      guide={p}
+      path={`/problems/${slug}`}
+      parents={[{ label: "畳・襖・床のお悩み", href: "/problems" }]}
+      eyebrow="お悩みと直し方"
+      back={{ label: "お悩みの一覧へ", href: "/problems" }}
+    />
+  );
 }

@@ -1,134 +1,124 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import CTASection from "@/components/ui/CTASection";
+import FaqSection from "@/components/ui/FaqSection";
+import { GuideIndexHero, GuideIndexLinks } from "@/components/guide/GuideIndex";
+import { GuideContact, GuideHeading, GuideSectionBody } from "@/components/guide/GuideParts";
+import { HOME_FLOW } from "@/data/home";
+import { plainText, type GuideSection } from "@/lib/guide";
 import { buildMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
-import CTASection from "@/components/ui/CTASection";
-import Breadcrumb from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = buildMetadata({
-  title: `ご依頼の流れ | ${SITE_NAME}`,
-  description: "畳の表替え・内装工事・原状回復のご依頼からお引き渡しまでの流れをご説明します。お問い合わせ→現地確認→見積もり→施工→確認引き渡し。",
+  title: `畳替えの流れと日数｜相談から敷き戻しまで | ${SITE_NAME}`,
+  description:
+    "畳の張替えを頼むときの流れを、相談、現地の確認（無料）、見積もり、工事、確認の順に説明します。工事ごとの日数と、部屋が使えない時間、前の日までに動かしておく物、会社や空室の工事の進め方も。",
   path: "/flow",
 });
 
-const STEPS_PERSONAL = [
-  { num: "01", title: "お問い合わせ", duration: "当日〜翌日", desc: "フォーム・電話・LINEからお問い合わせください。施工の概要（場所・枚数・状態）をお知らせいただけるとスムーズです。お見積もりは無料です。" },
-  { num: "02", title: "現地確認", duration: "1〜3日後", desc: "ご希望の日程に現地をご訪問します。畳・内装の状態を実際に確認し、素材・施工方法・価格帯の選択肢をご提案します。" },
-  { num: "03", title: "お見積もり・ご提案", duration: "即日〜翌日", desc: "現地確認後、素材・施工方法・金額をわかりやすくご提示します。ご納得いただいてからのご依頼です。追加費用が発生する場合は事前にご説明します。" },
-  { num: "04", title: "施工日のご調整", duration: "ご都合に合わせて", desc: "ご都合に合わせて施工日を設定します。表替え・裏返しは翌日〜当日返しも対応可能です。" },
-  { num: "05", title: "施工", duration: "半日〜数日", desc: "丁寧に施工を行います。養生・清掃も含めて対応します。表替え・裏返しは畳を工場に持ち帰り、新調・内装工事は現地施工が中心です。" },
-  { num: "06", title: "確認・お引き渡し", duration: "施工後即日", desc: "施工後にお客様と仕上がりを確認します。ご満足いただいてからお引き渡しです。疑問点があればその場でご相談ください。" },
+const SECTIONS: GuideSection[] = [
+  {
+    heading: "工事ごとの日数と、部屋の使い方",
+    table: {
+      head: ["工事", "日数の目安", "そのあいだの部屋"],
+      rows: [
+        ["畳の裏返し・表替え", "翌日〜2日ほど。枚数が少なければ、その日のうちに戻せることもある", "床板だけになる。歩けるが、布団は敷けない"],
+        ["畳の新調・縁なし畳", "測ってから数日", "新しい畳を敷く日まで、いまの畳を使える"],
+        ["襖・障子の張替え", "引き取って数日", "戸の無い状態で使う"],
+        ["壁紙の張替え", "6畳の壁と天井で、1日ほど", "その日は入れない。家具は部屋の中央か、ほかの部屋へ"],
+        ["床の上貼り・張替え", "6畳の上貼りで1日ほど。張替えは数日", "終わるまで入れない"],
+      ],
+    },
+    after: ["畳と壁紙と襖を一緒に直すときは、壁紙、床、襖と障子、畳の順に進めます。新しい畳を、のりや粉で汚さないためです。"],
+  },
+  {
+    heading: "前の日までに、しておくこと",
+    list: [
+      "座卓、座布団、小さな棚は、隣の部屋へ移しておきます。大きなタンスや本棚は、見積もりのときに見せてください。",
+      "壁や鴨居に掛けた物、割れやすい物は、外しておきます。",
+      "仏壇のある部屋は、動かすかどうかを、見積もりのときに決めます。",
+      "車を止める場所をお知らせください。マンションは、管理組合への届け出と、作業のできる時間も確かめます。",
+      "犬や猫は、戸を開けたままにする時間があるので、別の部屋に入れておきます。",
+    ],
+  },
+  {
+    heading: "会社・施設・空室の工事の進め方",
+    body: ["部屋の数や、使えない日の決まりがあるときは、日程を先に決めてから進めます。"],
+    steps: [
+      "住所、部屋の数、部屋の写真、終わらせたい日をお知らせください。",
+      "伺って、部屋ごとに枚数と傷みを見ます。空いた部屋なら、鍵をお預かりするか、キーボックスで進めます。",
+      "畳・襖・壁紙・床を、工事ごとに分けた見積書をお出しします。",
+      "旅館は予約の無い日、お店は休みの日、賃貸は次の入居の日に合わせて、部屋の順番を決めます。",
+      "終わったら、前と後の写真を付けた報告書をお渡しします。会社の方は、請求書でのお支払いもご相談ください。",
+    ],
+  },
 ];
 
-const STEPS_BUSINESS = [
-  { num: "01", title: "物件情報・案件概要のご共有", desc: "物件の場所・部屋数・状態・希望納期などをお知らせください。メール・電話どちらでも対応します。" },
-  { num: "02", title: "現地確認・複数現場対応", desc: "複数物件・複数現場の一括確認も承ります。スピーディーな現地対応で、管理業務の効率化をサポートします。" },
-  { num: "03", title: "一括見積もり・複数工種対応", desc: "畳・クロス・床・建具など複数工種をまとめて見積もります。工種別の費用内訳も明記します。" },
-  { num: "04", title: "施工スケジュールの調整", desc: "旅館の稼働状況・賃貸の入居前後・売買のスケジュールに合わせた施工計画を立てます。急ぎの対応にも努めます。" },
-  { num: "05", title: "施工・進捗報告", desc: "施工中は担当者が進捗をご報告します。複数部屋・複数棟の同時施工にも対応。" },
-  { num: "06", title: "写真付き報告書・お引き渡し", desc: "施工完了後、写真付きの報告書を提出します。管理会社・オーナー様への報告資料としてご活用いただけます。" },
+const FAQS = [
+  { q: "見積もりに来てもらうと、どのくらい時間がかかりますか？", a: "部屋の広さと枚数を測り、畳を1枚上げて芯と床板を見ます。見本を見て選ぶ時間もあるので、1部屋なら、ゆっくり話せる時間のある日をお知らせください。" },
+  { q: "見積もりの日に、決めないといけませんか？", a: "いいえ。見積書を見て、家族や管理会社の方と相談してからお返事ください。断っても費用はかかりません。" },
+  { q: "工事の日は、家にいないといけませんか？", a: "畳を引き取る時と、敷き戻す時は、立ち会いをお願いしています。そのあいだは、お出かけになってもかまいません。空いた部屋は、鍵をお預かりして進められます。" },
+  { q: "お金は、いつ払いますか？", a: "工事が終わり、仕上がりを見ていただいたあとに、現金かお振り込みでお願いしています。" },
 ];
-
-const HOWTO_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "畳工事・内装工事の依頼から施工までの流れ",
-  description: "お問い合わせから現地確認・お見積もり・施工・引き渡しまでの流れをご説明します。",
-  step: STEPS_PERSONAL.map((step, i) => ({
-    "@type": "HowToStep",
-    position: i + 1,
-    name: step.title,
-    text: step.desc,
-  })),
-};
 
 export default function FlowPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
+  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_SCHEMA) }} />
-      <section className="bg-sumi py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 tatami-pattern opacity-20" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: "ご依頼の流れ" }]} />
-          <p className="text-xs text-kincya tracking-[0.3em] mb-4 uppercase">Process</p>
-          <h1 className="text-3xl sm:text-4xl text-white mb-4" style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.06em" }}>
-            ご依頼の流れ
-          </h1>
-          <p className="text-sm text-white/60 max-w-xl leading-relaxed">
-            お問い合わせからお引き渡しまで、丁寧にご対応します。
-            個人のお客様・法人のお客様それぞれの流れをご説明します。
-          </p>
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      {/* 個人向け */}
-      <section className="py-16 bg-shiro">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl text-sumi mb-10 flex items-center gap-4" style={{ fontFamily: "var(--font-serif)" }}>
-            個人・一般住宅のお客様の流れ
-            <span className="flex-1 h-px bg-border" />
-          </h2>
-          <div className="space-y-0">
-            {STEPS_PERSONAL.map((step, i) => (
-              <div key={step.num} className="flex gap-6 pb-10 last:pb-0">
-                <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 border border-kincya/40 flex items-center justify-center shrink-0">
-                    <span className="text-xs text-kincya" style={{ fontFamily: "var(--font-serif)" }}>{step.num}</span>
-                  </div>
-                  {i < STEPS_PERSONAL.length - 1 && <div className="w-px flex-1 bg-border mt-3" />}
+      <GuideIndexHero crumb="ご依頼の流れ" title="ご相談から、畳を敷き戻すまで">
+        見に伺うのも、見積もりも無料です。金額を見てから決められるので、まずは傷んだ所の写真を送ってください。
+      </GuideIndexHero>
+
+      <div className="mx-auto max-w-4xl space-y-16 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <section aria-labelledby="steps">
+          <GuideHeading id="steps">住まいの工事の流れ</GuideHeading>
+          <ol className="space-y-7">
+            {HOME_FLOW.map((step, i) => (
+              <li key={step.title} className="flex gap-4 sm:gap-6">
+                <span aria-hidden="true" className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sumi text-sm text-white">
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-lg leading-relaxed text-sumi">{step.title}</h3>
+                  <p className="mt-1 text-[15px] leading-[1.9] text-sumi/85 sm:text-base sm:leading-[1.9]">{step.desc}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-sumi/70">{step.sub}</p>
                 </div>
-                <div className="pb-2">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-base text-sumi" style={{ fontFamily: "var(--font-serif)" }}>{step.title}</h3>
-                    <span className="text-xs border border-igusa/30 text-igusa px-2 py-0.5">{step.duration}</span>
-                  </div>
-                  <p className="text-sm text-sumi/70 leading-relaxed">{step.desc}</p>
-                </div>
-              </div>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      {/* 法人向け */}
-      <section className="py-16 bg-kiji/40">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl text-sumi mb-10 flex items-center gap-4" style={{ fontFamily: "var(--font-serif)" }}>
-            法人・管理会社・不動産会社のお客様
-            <span className="flex-1 h-px bg-border" />
-          </h2>
-          <div className="space-y-0">
-            {STEPS_BUSINESS.map((step, i) => (
-              <div key={step.num} className="flex gap-6 pb-10 last:pb-0">
-                <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 border border-ai/40 bg-ai/5 flex items-center justify-center shrink-0">
-                    <span className="text-xs text-ai" style={{ fontFamily: "var(--font-serif)" }}>{step.num}</span>
-                  </div>
-                  {i < STEPS_BUSINESS.length - 1 && <div className="w-px flex-1 bg-border mt-3" />}
-                </div>
-                <div className="pb-2">
-                  <h3 className="text-base text-sumi mb-2" style={{ fontFamily: "var(--font-serif)" }}>{step.title}</h3>
-                  <p className="text-sm text-sumi/70 leading-relaxed">{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 bg-white border border-border p-6">
-            <h3 className="text-sm text-sumi mb-3" style={{ fontFamily: "var(--font-serif)" }}>法人のお客様へのご案内</h3>
-            <ul className="space-y-2 text-xs text-sumi/70 leading-relaxed">
-              <li>— 複数物件・複数部屋の一括対応が可能です</li>
-              <li>— 写真付き施工報告書を発行します（管理会社・オーナー様向け）</li>
-              <li>— 継続取引・定期メンテナンスのご相談もお受けします</li>
-              <li>— 請求書払い・振込対応可能（要ご相談）</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+        {SECTIONS.map((section, i) => (
+          <section key={section.heading} aria-labelledby={`s${i + 1}`}>
+            <GuideHeading id={`s${i + 1}`}>{section.heading}</GuideHeading>
+            <GuideSectionBody section={section} />
+          </section>
+        ))}
 
-      <div className="py-10 bg-shiro text-center">
-        <Link href="/contact#form" className="inline-block bg-sumi text-white text-sm px-10 py-4 tracking-wider hover:bg-sumi-light transition-colors duration-300">
-          お問い合わせ・無料見積もり
-        </Link>
+        <GuideContact topic="omotegae" />
+
+        <section aria-labelledby="faq">
+          <GuideHeading id="faq">よくある質問</GuideHeading>
+          <div className="border-y border-border">
+            <FaqSection items={FAQS} />
+          </div>
+        </section>
+
+        <GuideIndexLinks
+          id="flow-more"
+          heading="あわせて見る"
+          links={[
+            { href: "/price", label: "料金表と、枚数を入れた計算" },
+            { href: "/services", label: "傷み方から、工事を選ぶ" },
+            { href: "/column/katsushika-manshon-tatami", label: "マンションの和室の畳替え：管理規約と搬出" },
+            { href: "/faq", label: "よくある質問の一覧" },
+          ]}
+        />
       </div>
 
       <CTASection />

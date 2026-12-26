@@ -11,12 +11,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { MATERIALS } from "../data/materials";
-import { PROBLEMS } from "../data/problems";
-import { PURPOSE_PAGES } from "../data/purpose";
+import { GUIDE_PAGES } from "../data/pages";
 import { readLocalPosts } from "../lib/blog";
 import { AREA_FACTS, TOPICS, articleRequest } from "../lib/daily-post";
 import { INTERNAL_LINKS, SITE_ORIGIN, factProblems, internalPath, linksIn } from "../lib/daily-post-check";
+import { isMerged } from "../lib/merged-pages";
 
 const NG: [string, RegExp][] = [
   // 10月までの生成スクリプトの品質チェック
@@ -78,7 +77,7 @@ const OK = [
   "業者を選ぶときは、保証の内容と、これまでの施工例の写真を確かめましょう。",
   "費用は、枚数・畳表の素材・畳床の状態で変わります。[料金の目安](https://www.tatami-partners.jp/price)をご覧ください。",
   "気になるときは、[お問い合わせ](https://www.tatami-partners.jp/contact#form)から葛飾畳店にご相談ください。お気軽にお声がけください。",
-  "[畳のカビ](/needs/mold)と[お手入れ](/guide/tatami-maintenance/)も読んでみてください。",
+  "[畳のカビ](/problems/tatami-mold)と[お手入れ](/guide/tatami-maintenance/)も読んでみてください。",
   "襖の外し方は、DIYに慣れていない人には難しいことがあります。",
   "10円玉くらいの焦げ跡なら、何cmあるかを測っておきます。",
   "円形のシミは、鉢の底の水が原因かもしれません。",
@@ -93,11 +92,7 @@ const OK = [
 function pageExists(p: string): boolean {
   const app = path.join(process.cwd(), "app");
   if (fs.existsSync(path.join(app, p, "page.tsx"))) return true;
-  const [, dir, slug] = p.match(/^\/([a-z-]+)\/([a-z-]+)$/) ?? [];
-  if (dir === "problems") return PROBLEMS.some((x) => x.slug === slug);
-  if (dir === "purpose") return PURPOSE_PAGES.some((x) => x.slug === slug);
-  if (dir === "materials") return MATERIALS.some((x) => x.slug === slug);
-  return false;
+  return GUIDE_PAGES.some((page) => page.path === p);
 }
 
 function main() {
@@ -111,6 +106,8 @@ function main() {
 
   const missing = Object.keys(INTERNAL_LINKS).filter((p) => !pageExists(p));
   assert.deepEqual(missing, [], "つなぐページは全部ある");
+  assert.deepEqual(Object.keys(INTERNAL_LINKS).filter(isMerged), [], "ほかのページにまとめた URL には、つながない（lib/merged-pages.ts）");
+  assert.deepEqual(Object.values(INTERNAL_LINKS).filter((title) => factProblems(title).length > 0), [], "つなぐページの題名に、使わない言葉が無い");
   assert.equal(internalPath(`${SITE_ORIGIN}/price/`), "/price");
   assert.equal(internalPath(`${SITE_ORIGIN}`), "/");
   assert.equal(internalPath("//evil.example/price"), null);
