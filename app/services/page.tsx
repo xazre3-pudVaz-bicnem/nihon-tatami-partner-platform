@@ -124,8 +124,8 @@ export default function ServicesPage() {
           <h2 className="text-2xl sm:text-3xl text-sumi mb-2" style={{ fontFamily: "var(--font-serif)" }}>表替え・裏返し・新調の違い</h2>
           <p className="text-sm text-sumi/70 mb-8 leading-relaxed">畳の状態・使用年数・ご予算に応じて最適な工法は異なります。まずは3つの違いを知りましょう。</p>
           <div className="bg-white border border-border overflow-x-auto">
-            <table className="w-full min-w-[640px]">
-              <thead>
+            <table className="block w-full sm:table sm:min-w-[640px]">
+              <thead className="hidden sm:table-header-group">
                 <tr className="bg-sumi text-white">
                   <th className="text-left text-xs py-3 px-5 font-normal">工法</th>
                   <th className="text-left text-xs py-3 px-5 font-normal">対象の状態</th>
@@ -134,14 +134,14 @@ export default function ServicesPage() {
                   <th className="text-left text-xs py-3 px-5 font-normal">目安サイクル</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="block divide-y divide-border sm:table-row-group">
                 {COMPARE.map((r) => (
-                  <tr key={r.method} className="hover:bg-kiji/30 transition-colors align-top">
-                    <td className="text-sm py-3.5 px-5 text-sumi whitespace-nowrap" style={{ fontFamily: "var(--font-serif)" }}>{r.method}</td>
-                    <td className="text-xs py-3.5 px-5 text-sumi/70">{r.target}</td>
-                    <td className="text-xs py-3.5 px-5 text-sumi/70">{r.appearance}</td>
-                    <td className="text-xs py-3.5 px-5 text-kincya whitespace-nowrap">{r.cost}</td>
-                    <td className="text-xs py-3.5 px-5 text-sumi/70 whitespace-nowrap">{r.cycle}</td>
+                  <tr key={r.method} className="block px-4 py-4 hover:bg-kiji/30 transition-colors align-top sm:table-row sm:p-0">
+                    <td className="block sm:table-cell text-base sm:text-sm py-1 sm:py-3.5 sm:px-5 text-sumi sm:whitespace-nowrap" style={{ fontFamily: "var(--font-serif)" }}>{r.method}</td>
+                    <td data-label="対象の状態" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-5 text-sumi/70">{r.target}</td>
+                    <td data-label="仕上がり" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-5 text-sumi/70">{r.appearance}</td>
+                    <td data-label="費用" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-5 text-kincya sm:whitespace-nowrap">{r.cost}</td>
+                    <td data-label="目安サイクル" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-5 text-sumi/70 sm:whitespace-nowrap">{r.cycle}</td>
                   </tr>
                 ))}
               </tbody>

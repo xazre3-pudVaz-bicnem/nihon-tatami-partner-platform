@@ -111,19 +111,26 @@ function PriceTable({ title, rows, unitHeader }: { title: string; rows: PriceRow
     <div className="mt-12 first:mt-0">
       <h2 className="text-2xl text-sumi mb-6" style={{ fontFamily: "var(--font-serif)" }}>{title}</h2>
       <div className="bg-white border border-border overflow-x-auto">
-        <table className="w-full min-w-[480px]">
+        <table className="w-full sm:min-w-[480px]">
           <thead>
             <tr className="bg-sumi text-white">
-              <th className="text-left text-xs py-3 px-5 font-normal">サービス</th>
-              <th className="text-right text-xs py-3 px-5 font-normal">料金目安</th>
+              <th className="text-left text-xs py-3 px-4 sm:px-5 font-normal">サービス</th>
+              <th className="text-right text-xs py-3 px-4 sm:px-5 font-normal whitespace-nowrap">料金目安</th>
               <th className="text-left text-xs py-3 px-5 font-normal hidden sm:table-cell">{unitHeader}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {rows.map((row, i) => (
               <tr key={i} className="hover:bg-kiji/30 transition-colors">
-                <td className="text-sm py-3.5 px-5 text-sumi" style={{ fontFamily: "var(--font-serif)" }}>{row.service}</td>
-                <td className="text-sm py-3.5 px-5 text-right text-kincya whitespace-nowrap">{row.price}</td>
+                <td className="text-sm py-3.5 px-4 sm:px-5 text-sumi" style={{ fontFamily: "var(--font-serif)" }}>
+                  {row.service}
+                  {/* スマホでは単位・備考の列を出さないので、サービス名の下に添える */}
+                  {row.note && <span className="mt-0.5 block text-xs text-sumi/55 sm:hidden">{row.note}</span>}
+                </td>
+                <td className="text-sm py-3.5 px-4 sm:px-5 text-right text-kincya whitespace-nowrap align-top sm:align-middle">
+                  {row.price}
+                  <span className="mt-0.5 block text-xs text-sumi/55 sm:hidden">{row.unit}</span>
+                </td>
                 <td className="text-xs py-3.5 px-5 text-sumi/50 hidden sm:table-cell">{row.unit}{row.note && ` / ${row.note}`}</td>
               </tr>
             ))}

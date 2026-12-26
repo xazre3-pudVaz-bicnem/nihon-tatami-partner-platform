@@ -267,8 +267,8 @@ export default function FullServicePageTemplate({ data, extraSections = null }: 
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Compare">施工方法の比較</SectionHeading>
             <div className="bg-shiro border border-border overflow-x-auto">
-              <table className="w-full min-w-[760px]">
-                <thead>
+              <table className="block w-full sm:table sm:min-w-[760px]">
+                <thead className="hidden sm:table-header-group">
                   <tr className="bg-kiji text-sumi">
                     <th className="text-left text-xs py-3 px-4 font-normal">施工方法</th>
                     <th className="text-left text-xs py-3 px-4 font-normal">対応できる状態</th>
@@ -279,16 +279,16 @@ export default function FullServicePageTemplate({ data, extraSections = null }: 
                     <th className="text-left text-xs py-3 px-4 font-normal">注意点</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="block divide-y divide-border sm:table-row-group">
                   {data.comparisonTable.map((row, i) => (
-                    <tr key={i} className="hover:bg-kiji/30 transition-colors align-top">
-                      <td className="text-sm py-3.5 px-4 text-sumi whitespace-nowrap" style={{ fontFamily: "var(--font-serif)" }}>{row.method}</td>
-                      <td className="text-xs py-3.5 px-4 text-sumi/70">{row.condition}</td>
-                      <td className="text-xs py-3.5 px-4 text-sumi/70">{row.appearance}</td>
-                      <td className="text-xs py-3.5 px-4 text-kincya whitespace-nowrap">{row.cost}</td>
-                      <td className="text-xs py-3.5 px-4 text-sumi/70 whitespace-nowrap">{row.duration}</td>
-                      <td className="text-xs py-3.5 px-4 text-sumi/70">{row.recommended}</td>
-                      <td className="text-xs py-3.5 px-4 text-sumi/50">{row.notes}</td>
+                    <tr key={i} className="block px-4 py-4 hover:bg-kiji/30 transition-colors align-top sm:table-row sm:p-0">
+                      <td className="block sm:table-cell text-base sm:text-sm py-1 sm:py-3.5 sm:px-4 text-sumi sm:whitespace-nowrap" style={{ fontFamily: "var(--font-serif)" }}>{row.method}</td>
+                      <td data-label="対応できる状態" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-4 text-sumi/70">{row.condition}</td>
+                      <td data-label="見た目" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-4 text-sumi/70">{row.appearance}</td>
+                      <td data-label="費用" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-4 text-kincya sm:whitespace-nowrap">{row.cost}</td>
+                      <td data-label="工期" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-4 text-sumi/70 sm:whitespace-nowrap">{row.duration}</td>
+                      <td data-label="おすすめ" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-4 text-sumi/70">{row.recommended}</td>
+                      <td data-label="注意点" className="grid grid-cols-[5.5rem_1fr] gap-x-3 before:text-sumi/50 before:content-[attr(data-label)] sm:table-cell sm:before:content-none text-xs py-1 sm:py-3.5 sm:px-4 text-sumi/50">{row.notes}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -348,23 +348,28 @@ export default function FullServicePageTemplate({ data, extraSections = null }: 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Price">料金の目安</SectionHeading>
           <div className="bg-white border border-border overflow-x-auto">
-            <table className="w-full min-w-[560px]">
+            <table className="w-full sm:min-w-[560px]">
               <thead>
                 <tr className="bg-sumi text-white">
-                  <th className="text-left text-xs py-3 px-5 font-normal">項目</th>
-                  <th className="text-left text-xs py-3 px-5 font-normal">単位</th>
-                  <th className="text-right text-xs py-3 px-5 font-normal">料金目安</th>
+                  <th className="text-left text-xs py-3 px-4 sm:px-5 font-normal">項目</th>
+                  <th className="text-left text-xs py-3 px-5 font-normal hidden sm:table-cell">単位</th>
+                  <th className="text-right text-xs py-3 px-4 sm:px-5 font-normal whitespace-nowrap">料金目安</th>
                   <th className="text-left text-xs py-3 px-5 font-normal hidden sm:table-cell">備考</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {data.priceTable.map((row, i) => (
                   <tr key={i} className="hover:bg-kiji/30 transition-colors">
-                    <td className="text-sm py-3.5 px-5 text-sumi" style={{ fontFamily: "var(--font-serif)" }}>{row.item}</td>
-                    <td className="text-xs py-3.5 px-5 text-sumi/60 whitespace-nowrap">{row.unit}</td>
-                    <td className="text-sm py-3.5 px-5 text-right text-kincya whitespace-nowrap">
+                    <td className="text-sm py-3.5 px-4 sm:px-5 text-sumi" style={{ fontFamily: "var(--font-serif)" }}>
+                      {row.item}
+                      {/* スマホでは単位・備考の列を出さないので、項目と金額の下に添える */}
+                      {row.notes && <span className="mt-0.5 block text-xs text-sumi/55 sm:hidden">{row.notes}</span>}
+                    </td>
+                    <td className="text-xs py-3.5 px-5 text-sumi/60 whitespace-nowrap hidden sm:table-cell">{row.unit}</td>
+                    <td className="text-sm py-3.5 px-4 sm:px-5 text-right text-kincya whitespace-nowrap align-top sm:align-middle">
                       {row.priceMin}
                       {row.priceMax && row.priceMax !== row.priceMin ? `〜${row.priceMax}` : ""}
+                      <span className="mt-0.5 block text-xs text-sumi/55 sm:hidden">{row.unit}</span>
                     </td>
                     <td className="text-xs py-3.5 px-5 text-sumi/50 hidden sm:table-cell">{row.notes}</td>
                   </tr>
