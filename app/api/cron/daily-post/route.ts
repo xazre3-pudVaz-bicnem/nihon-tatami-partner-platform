@@ -8,6 +8,7 @@ import { REVIEW_MODEL, TOPICS_MODEL, emptyUsage } from "@/lib/daily-post-claude"
 import { BlobStore } from "@/lib/daily-post-store";
 import { MIN_UNUSED_TOPICS, runTopicsSlot, type TopicsRunResult } from "@/lib/daily-post-topics";
 import { verifyPublishedPage, type PageCheck } from "@/lib/daily-post-verify";
+import { pingIndexNow } from "@/lib/indexnow";
 import { warmPages } from "@/lib/warm-pages";
 
 /**
@@ -54,13 +55,17 @@ function refreshSite() {
   revalidatePath("/blog/category/[category]", "page");
 }
 
-/** 描き直したページを、応答を返したあとに一度ずつ開いておく（最初に開いた方を待たせない。結果は Logs の "site.warm"） */
+/**
+ * 描き直したページを、応答を返したあとに一度ずつ開いておく（最初に開いた方を待たせない。結果は Logs の "site.warm"）。
+ * 新しい記事が出たときは、そのあとで Bing などへ URL を知らせる（lib/indexnow.ts。結果は Logs の "indexnow"）
+ */
 async function warmSite(slug?: string) {
   if (process.env.VERCEL_ENV !== "production") return;
   try {
     const [posts, categories] = await Promise.all([getAllPosts(), getUsedCategories()]);
     const paths = ["/", "/blog", ...(slug ? [`/blog/${slug}`] : []), ...categories.map((c) => `/blog/category/${c.slug}`), ...posts.map((p) => `/blog/${p.slug}`)];
     console.log(JSON.stringify({ evt: "site.warm", ...(await warmPages(SITE.url, paths)) }));
+    if (slug) console.log(JSON.stringify({ evt: "indexnow", ...(await pingIndexNow(SITE.url, [`/blog/${slug}`, "/blog"])) }));
   } catch (e) {
     console.warn("[site.warm] 描き直したページを先に開けませんでした", e);
   }

@@ -18,6 +18,9 @@
 - Blob を読めないとき（手元・障害）は `content/blog` の記事だけで表示し、1分で描き直す
 - 検査に落ちた記事は、公開も下書きもしない。同じ回の中で別のテーマで書き直す（3テーマまで）。最近14日に落ちたテーマは後回しにする
 - 同じ日に2本は出ない（鍵 `blog/locks/<日付>.json` と、保存の直前の確認）
+- 公開したあと、描き直したページを一度ずつ開いておき（Logs の `site.warm`）、記事の URL を IndexNow で Bing などへ知らせる（`lib/indexnow.ts`。Logs の `indexnow`）。
+  固定ページを直したときは、本番に出たあとで `npx tsx scripts/indexnow.ts /price /area` のように手で送る（指定なしはサイトマップの全ページ。Git Bash では先頭に
+  `MSYS_NO_PATHCONV=1`）。登録したばかりの鍵は、確認が済むまで 403 が返るので、時間をおいて送り直す。Google は IndexNow を使わない
 
 ## テーマ
 
