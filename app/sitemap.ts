@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { unstable_cache } from "next/cache";
 import { SITE_URL } from "@/lib/site";
 import { COLUMN_ARTICLES } from "@/data/column";
 import { WORKS_DETAIL } from "@/data/works-detail";
@@ -8,6 +9,7 @@ import { AREAS, AREA_SERVICES, PRIMARY_AREA_SLUG, generatedCities } from "@/data
 import { isIndexedArea } from "@/lib/area-index";
 import { PURPOSE_PAGES } from "@/data/purpose";
 import { getAllPosts, getUsedCategories } from "@/lib/blog";
+import { BLOB_TAG } from "@/lib/blog-blob";
 
 const BASE = SITE_URL;
 const LAST_MODIFIED = new Date("2026-10-20");
@@ -25,14 +27,38 @@ function url(
   };
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** ブログの記事の lastmod：サイトの基準日か、記事の日付の新しい方（基準日のあとの自動投稿の記事は、その記事の日付） */
+function postModified(date: string): Date {
+  const d = new Date(date);
+  return Number.isNaN(d.getTime()) || d < LAST_MODIFIED ? LAST_MODIFIED : d;
+}
+
+/**
+ * 毎日の記事は Vercel Blob に入る（再デプロイなし）ので、要求ごとに関数で返す（force-dynamic）。中身は Next.js のキャッシュに1時間置き
+ * （デプロイごとに別の鍵）、Cron が記事を公開したら revalidateTag(BLOB_TAG) で捨てる → 次の要求から新しい記事が載る。
+ * ISR（revalidate）にしない：Vercel の Next.js 16 のビルドは、事前に作った /sitemap.xml をただの静的ファイルにするので、
+ * revalidate も revalidateTag も効かず、次のデプロイまで新しい記事が載らない（同じ運営者のほかのサイトの本番で確認）
+ */
+export const dynamic = "force-dynamic";
+
+const cachedSitemap = unstable_cache(buildSitemap, ["tatami-sitemap-v1", process.env.VERCEL_DEPLOYMENT_ID ?? "local"], {
+  tags: [BLOB_TAG],
+  revalidate: 3600,
+});
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // キャッシュから戻ると日付は文字列（JSON）になるが、lastModified は文字列でも同じ <lastmod> になる
+  return cachedSitemap();
+}
+
+async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
   const columnUrls = COLUMN_ARTICLES.map((a) => url(`/column/${a.slug}`, 0.7, "monthly"));
   const worksUrls = WORKS_DETAIL.map((w) => url(`/works/${w.slug}`, 0.7, "monthly"));
   const materialUrls = MATERIALS.map((m) => url(`/materials/${m.slug}`, 0.7, "monthly"));
   const problemUrls = PROBLEMS.map((p) => url(`/problems/${p.slug}`, 0.7, "monthly"));
   const purposeUrls = PURPOSE_PAGES.map((p) => url(`/purpose/${p.slug}`, 0.7, "monthly"));
-  const blogUrls = getAllPosts().map((p) => url(`/blog/${p.slug}`, 0.6, "weekly"));
-  const blogCategoryUrls = getUsedCategories().map((c) => url(`/blog/category/${c.slug}`, 0.5, "weekly"));
+  const blogUrls = (await getAllPosts()).map((p) => ({ ...url(`/blog/${p.slug}`, 0.6, "weekly"), lastModified: postModified(p.date) }));
+  const blogCategoryUrls = (await getUsedCategories()).map((c) => url(`/blog/category/${c.slug}`, 0.5, "weekly"));
 
   // Area pages: prefecture / city / pref×service / city×service
   // 主対象エリア（葛飾区）は優先度を一段高くする

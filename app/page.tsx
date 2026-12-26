@@ -81,7 +81,10 @@ const WEBSITE_SCHEMA = {
 // 葛飾区向けのコラムを優先して表示
 const FEATURED_COLUMN_SLUGS = ["katsushika-tatami-replacement-guide", "katsushika-manshon-tatami", "katsushika-tatami-kabi-taisaku"];
 
-export default function HomePage() {
+/** 自動投稿の記事（Vercel Blob）を新着に出すため、1時間ごとにも描き直す（公開の直後は cron が描き直しを指示する） */
+export const revalidate = 3600;
+
+export default async function HomePage() {
   const katsushika = AREAS.find((p) => p.slug === PRIMARY_AREA_SLUG)?.cities ?? [];
   const areaCards = katsushika.map((c) => ({
     slug: c.slug,
@@ -93,7 +96,7 @@ export default function HomePage() {
     (a): a is (typeof COLUMN_ARTICLES)[number] => Boolean(a)
   );
   const columns = featuredColumns.length === 3 ? featuredColumns : COLUMN_ARTICLES.slice(0, 3);
-  const latestPosts = getAllPosts().slice(0, 4);
+  const latestPosts = (await getAllPosts()).slice(0, 4);
 
   return (
     <>

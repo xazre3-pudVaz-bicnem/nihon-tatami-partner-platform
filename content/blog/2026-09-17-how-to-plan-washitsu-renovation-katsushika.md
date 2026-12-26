@@ -33,16 +33,16 @@ _theme: 和室リフォームの進め方と考え方
 **軽微なリフォーム（畳関連のみ）**
 - [畳表替え](https://www.tatami-partners.jp/services/tatami-omotegae)：既存の畳床を活かし、い草や和紙の表面のみを新しく張り替えるもの
 - [畳裏返し](https://www.tatami-partners.jp/services/tatami-uragaeshi)：裏面を表にして再利用する工事
-- 費用目安：数万円～20万円程度
+- 費用目安：畳の表替えは1枚あたり4,500円〜（税込）。ほかの工事は、現地を見てお見積もり
 
 **中程度のリフォーム**
 - [畳新調](https://www.tatami-partners.jp/services/tatami-shinchou)：新しい畳を製作・設置する
 - 照明交換や襖の張替え
-- 費用目安：20万円～50万円程度
+- 費用目安：工事の範囲で変わるため、現地を見てお見積もり
 
 **本格的なリフォーム**
 - [和室リフォーム](https://www.tatami-partners.jp/interior/house-renovation)：床全体の変更、壁紙、照明、収納、複数室に渡る工事
-- 費用目安：50万円以上
+- 費用目安：工事の範囲で変わるため、現地を見てお見積もり
 
 実際の施工例を参考にしたい場合は、[施工対応例](https://www.tatami-partners.jp/works)を確認することで、工事規模と対応状況が分かります。
 

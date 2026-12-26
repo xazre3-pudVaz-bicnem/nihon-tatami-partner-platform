@@ -63,7 +63,7 @@ _theme: 旅館の畳張替えで意識したいポイント
 
 旅館などの大型施設での畳施工は、一般住宅とは異なる配慮が必要です。複数客室の同時施工、工程管理、品質のばらつきを抑える工夫など、経験が大きく影響します。
 
-[葛飾畳店では、旅館やホテルといった施設向けの畳工事に多くの実績](https://www.tatami-partners.jp/services)があります。[表替え、裏返し、新調といった施工方法](https://www.tatami-partners.jp/services/tatami-omotegae)の使い分けから、最適な施工時期の提案まで、経営効率とゲスト満足度を両立させるプランニングが可能です。葛飾区を中心に関東エリアにも対応していますので、[施工事例](https://www.tatami-partners.jp/works)の確認や[相談](https://www.tatami-partners.jp/contact)も気軽にご検討ください。
+[葛飾畳店では、旅館やホテルといった施設向けの畳工事のご相談](https://www.tatami-partners.jp/business/ryokan)をお受けしています。[表替え、裏返し、新調といった施工方法](https://www.tatami-partners.jp/services/tatami-omotegae)の使い分けから、最適な施工時期の提案まで、経営効率とゲスト満足度を両立させるプランニングが可能です。葛飾区を中心に関東エリアにも対応していますので、[施工事例](https://www.tatami-partners.jp/works)の確認や[相談](https://www.tatami-partners.jp/contact)も気軽にご検討ください。
 
 ## まとめ
 

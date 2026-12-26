@@ -73,6 +73,18 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // 公開後の描き直し（ISR）と自動投稿の関数が、Git の記事（content/blog）を読めるように同梱する。
+  // public/（写真・約 490MB）は巻き込まない（関数の大きさの上限を超える）
+  outputFileTracingIncludes: {
+    "/": ["./content/blog/**/*"],
+    "/blog": ["./content/blog/**/*"],
+    "/blog/**": ["./content/blog/**/*"],
+    "/sitemap.xml": ["./content/blog/**/*"],
+    "/api/cron/daily-post": ["./content/blog/**/*"],
+  },
+  outputFileTracingExcludes: {
+    "/**": ["./public/**/*"],
+  },
   // お問い合わせフォームの送信先。葛飾畳店の Vercel には送信の設定（Resend の鍵）が無いため、
   // 運営会社（株式会社サイプレス）のサイトの受け口へ転送する（リポジトリ cypress の app/api/contact/tatami）。
   // 手元で試すときは CONTACT_RELAY_ORIGIN に、手元で動かした受け口の URL を入れる

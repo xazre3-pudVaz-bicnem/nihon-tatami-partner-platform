@@ -15,9 +15,12 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 
 type Props = { params: Promise<{ category: string }> };
 
-export function generateStaticParams() {
-  // 記事が存在するカテゴリのみ静的生成
-  return getUsedCategories().map((c) => ({ category: c.slug }));
+// 毎日の自動投稿（Vercel Blob）をデプロイなしで出す
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  // 記事が存在するカテゴリのみ静的生成（あとから記事が入ったカテゴリは、最初に開かれたときに作る）
+  return (await getUsedCategories()).map((c) => ({ category: c.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -36,8 +39,8 @@ export default async function BlogCategoryPage({ params }: Props) {
   const name = categorySlugToName(category);
   if (!name) notFound();
 
-  const posts = getPostsByCategory(name);
-  const categories = getUsedCategories();
+  const posts = await getPostsByCategory(name);
+  const categories = await getUsedCategories();
 
   return (
     <>

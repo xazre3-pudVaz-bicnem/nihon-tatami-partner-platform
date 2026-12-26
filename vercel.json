@@ -1,4 +1,9 @@
 {
+  "crons": [
+    { "path": "/api/cron/daily-post?slot=topics", "schedule": "35 22 * * *" },
+    { "path": "/api/cron/daily-post", "schedule": "50 1 * * *" },
+    { "path": "/api/cron/daily-post?slot=backup", "schedule": "50 6 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

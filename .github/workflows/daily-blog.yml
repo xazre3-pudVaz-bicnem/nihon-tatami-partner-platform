@@ -1,10 +1,18 @@
+# 【2026-12-26 から使っていない】毎日のブログ記事は Vercel Cron（vercel.json の crons → app/api/cron/daily-post）に移した。
+#   この方式は 2026-10-16 から失敗し続け、定時の実行も止まっていた。
+#   新しい記事は Vercel Blob に保存し、サイトは content/blog と Blob の記事を合わせて出す（ISR。push も再デプロイも要らない）。
+#   二重投稿を防ぐため、定時の実行（schedule: "50 1 * * *"）は外した。動かすのは Vercel Cron を止めたときだけ
+#   （入力の legacy に yes と入れないと何もしない）。動かす前に、Blob の記事を content/blog に移しておく（手順は docs/BLOG.md）。
 name: Daily Blog Post
 
-# 毎日10:50 JST（= 01:50 UTC）に1記事を自動生成してmainへ直接コミットする
 on:
-  schedule:
-    - cron: "50 1 * * *"
-  workflow_dispatch: {}
+  # schedule は 2026-12-26 に外した（もとは "50 1 * * *" = 毎日 10:50 JST）。毎日の投稿は Vercel Cron がする
+  workflow_dispatch:
+    inputs:
+      legacy:
+        description: "Vercel Cron を止めたときだけ yes（GitHub の方式で content/blog に書いて push する）"
+        required: true
+        default: "no"
 
 permissions:
   contents: write
@@ -15,6 +23,7 @@ concurrency:
 
 jobs:
   generate:
+    if: ${{ inputs.legacy == 'yes' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,23 +40,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Show model
-        run: echo "ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-haiku-4-5-20251001 (default)}"
-        env:
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
-
       - name: Generate daily blog post
-        id: generate
         run: npx tsx scripts/generate-daily-post.ts
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
 
       - name: Commit and push
-        env:
-          POST_FILE: ${{ steps.generate.outputs.filename }}
-          POST_TITLE: ${{ steps.generate.outputs.title }}
-          POST_MODEL: ${{ steps.generate.outputs.model }}
         run: |
           git config user.name "tatami-blog-bot"
           git config user.email "blog-bot@users.noreply.github.com"
@@ -58,11 +56,7 @@ jobs:
             exit 0
           fi
 
-          echo "生成ファイル: ${POST_FILE}"
-          echo "タイトル:     ${POST_TITLE}"
-          echo "使用モデル:   ${POST_MODEL}"
-
-          git commit -m "chore(blog): 自動投稿 ${POST_TITLE} (model: ${POST_MODEL})"
+          git commit -m "chore(blog): 自動投稿 [$(TZ=Asia/Tokyo date '+%Y-%m-%d')]"
 
           git push origin HEAD:main
           echo "push完了: mainブランチへ反映しました。"

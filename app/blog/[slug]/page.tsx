@@ -10,13 +10,16 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return getAllSlugs().map((slug) => ({ slug }));
+// 毎日の自動投稿（Vercel Blob）をデプロイなしで出す。ビルドのあとに増えた記事は、最初に開かれたときに作る
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await getAllSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) return { title: { absolute: `記事が見つかりません | ${SITE_NAME}` } };
 
   return {
@@ -39,10 +42,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const related = getRelatedPosts(post, 3);
+  const related = await getRelatedPosts(post, 3);
 
   const ARTICLE_SCHEMA = {
     "@context": "https://schema.org",
