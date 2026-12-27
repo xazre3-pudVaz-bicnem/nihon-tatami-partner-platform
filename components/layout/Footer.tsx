@@ -156,7 +156,9 @@ export default function Footer() {
           <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 min-[360px]:gap-x-8 gap-y-10">
             {FOOTER_LINKS.map((col) => (
               <div key={col.heading}>
-                <p className="mb-3 text-[13px] tracking-[0.04em] text-kincya">{col.heading}</p>
+                <p className="mb-3 text-[13px] tracking-[0.04em] text-kincya">
+                  <Phrase>{col.heading}</Phrase>
+                </p>
                 <ul className={col.links.length > 8 ? "columns-2 gap-x-4" : ""}>
                   {col.links.map((link) => (
                     <li key={link.href}>
