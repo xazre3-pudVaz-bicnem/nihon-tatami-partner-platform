@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "ブログ", href: "/blog" }, { label: post.title }]} />
           <p className="mb-3 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <Link href={`/blog/category/${categoryNameToSlug(post.category)}`} className="text-kincya underline decoration-kincya/40 underline-offset-4 hover:text-white">
+            <Link href={`/blog/category/${categoryNameToSlug(post.category)}`} className="text-kincya-ink underline decoration-kincya/40 underline-offset-4 hover:text-white">
               {post.category}
             </Link>
             <time dateTime={post.date} className="text-white/65">

@@ -92,9 +92,9 @@ export default function Header() {
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-3 sm:gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label={`${SITE_NAME} トップへ`}>
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10 group-hover:ring-kincya/60 transition-all duration-500 group-hover:rotate-[20deg]">
-              <Image src="/logo-96.png" alt={`${SITE_NAME} ロゴ`} width={36} height={36} className="w-full h-full object-cover" priority />
+              <Image src="/logo-96.png" alt="" width={36} height={36} className="w-full h-full object-cover" priority />
             </div>
             <div>
               <span
@@ -110,6 +110,7 @@ export default function Header() {
               >
                 KATSUSHIKA TATAMI STORE
               </span>
+              <span className="sr-only">トップへ</span>
             </div>
           </Link>
 

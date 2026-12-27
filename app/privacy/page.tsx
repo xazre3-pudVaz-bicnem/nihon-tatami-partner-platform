@@ -95,7 +95,7 @@ export default function PrivacyPage() {
             </p>
           </div>
 
-          <p className="text-xs text-sumi/40 pt-4 border-t border-border">制定日：2026年6月21日　改定日：2026年12月26日</p>
+          <p className="text-xs text-sumi/70 pt-4 border-t border-border">制定日：2026年6月21日　改定日：2026年12月26日</p>
         </div>
       </div>
     </>

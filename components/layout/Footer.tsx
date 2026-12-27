@@ -99,15 +99,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 mb-14">
           {/* Brand */}
           <div className="lg:col-span-3">
-            <Link href="/" className="group inline-flex items-center gap-3 mb-5" aria-label={`${SITE_NAME} トップへ`}>
+            <Link href="/" className="group inline-flex items-center gap-3 mb-5">
               <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10 transition-transform duration-700 group-hover:rotate-[20deg]">
-                <Image src="/logo-96.png" alt={`${SITE_NAME} ロゴ`} width={44} height={44} className="w-full h-full object-cover" />
+                <Image src="/logo-96.png" alt="" width={44} height={44} className="w-full h-full object-cover" />
               </div>
               <div>
                 <span className="block text-base tracking-[0.14em]" style={{ fontFamily: "var(--font-serif)" }}>
                   {SITE_NAME}
                 </span>
                 <span className="block text-[10px] text-white/60 tracking-[0.16em]">KATSUSHIKA TATAMI STORE</span>
+                <span className="sr-only">トップへ</span>
               </div>
             </Link>
             <p className="mb-6 max-w-sm text-[13px] leading-relaxed text-white/70">

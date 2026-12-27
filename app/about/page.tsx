@@ -16,7 +16,7 @@ const COMPANY_INFO = [
   { label: "所在地", value: OPERATOR_ADDRESS },
   { label: "事業内容", value: "畳工事・内装工事・原状回復工事" },
   { label: "電話番号", value: SITE_TEL, href: `tel:${SITE_TEL.replace(/-/g, "")}` },
-  { label: "メールアドレス", value: SITE_EMAIL, href: `mailto:${SITE_EMAIL}` },
+  { label: "メール", value: SITE_EMAIL, href: `mailto:${SITE_EMAIL}` },
   { label: "対応地域", value: "東京都葛飾区の全域（亀有・金町・柴又・新小岩・立石など）。1都6県のご相談にも対応" },
   { label: "お問い合わせ", value: "お問い合わせフォーム（24時間受付）", href: "/contact#form" },
 ];
@@ -79,7 +79,7 @@ export default function AboutPage() {
 
       <section className="py-20 bg-kiji">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs text-kincya tracking-[0.3em] mb-5 uppercase">Mission</p>
+          <p className="text-xs text-kincya-ink tracking-[0.3em] mb-5 uppercase">Mission</p>
           <h2 className="text-3xl sm:text-4xl text-sumi mb-8 leading-snug" style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.06em" }}>
             畳から、空間の価値を整える。
           </h2>
@@ -113,7 +113,7 @@ export default function AboutPage() {
               <tbody className="divide-y divide-border">
                 {COMPANY_INFO.map((row) => (
                   <tr key={row.label}>
-                    <th className="text-left text-xs text-sumi/50 bg-kiji/40 py-4 px-6 font-normal w-32 sm:w-40 tracking-wide">{row.label}</th>
+                    <th className="text-left text-xs text-sumi/70 bg-kiji/40 py-4 px-6 font-normal w-32 sm:w-40 tracking-wide">{row.label}</th>
                     <td className="text-sm text-sumi py-4 px-6 [overflow-wrap:anywhere]">
                       {"href" in row && row.href ? (
                         <a href={row.href} className="underline decoration-border underline-offset-4 hover:text-ai">{row.value}</a>

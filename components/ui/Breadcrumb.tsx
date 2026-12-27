@@ -14,8 +14,8 @@ type Props = {
 };
 
 export default function Breadcrumb({ items, variant = "dark" }: Props) {
-  const base = variant === "dark" ? "text-white/40" : "text-sumi/40";
-  const active = variant === "dark" ? "text-white/70" : "text-sumi/70";
+  const base = variant === "dark" ? "text-white/65" : "text-sumi/65";
+  const active = variant === "dark" ? "text-white/85" : "text-sumi/85";
   const hover = variant === "dark" ? "hover:text-white" : "hover:text-ai";
 
   const schema = {

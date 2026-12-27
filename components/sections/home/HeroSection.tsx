@@ -15,7 +15,6 @@ function EstimateBadge() {
       href="/contact#form"
       className="group absolute right-8 bottom-32 z-20 hidden lg:flex h-36 w-36 items-center justify-center anim-fade-in"
       style={d(1800)}
-      aria-label="無料見積もりを依頼する"
     >
       <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
@@ -31,6 +30,7 @@ function EstimateBadge() {
       >
         <span className="text-[11px] tracking-[0.2em] leading-tight">見積</span>
         <span className="text-base tracking-[0.2em] leading-tight">無料</span>
+        <span className="sr-only">：現地確認とお見積もりを依頼する</span>
       </span>
     </Link>
   );

@@ -37,7 +37,7 @@ export function GuideAnswer({ paragraphs }: { paragraphs: string[] }) {
 export function GuideToc({ items }: { items: { id: string; label: string }[] }) {
   return (
     <nav aria-label="このページの内容" className="border-y border-border py-5">
-      <p className="mb-2 text-xs tracking-wide text-sumi/60">このページの内容</p>
+      <p className="mb-2 text-xs tracking-wide text-sumi/70">このページの内容</p>
       <ul className="gap-x-8 sm:columns-2">
         {items.map((item) => (
           <li key={item.id} className="break-inside-avoid">

@@ -310,12 +310,12 @@ export default function ContactForm() {
           onChange={set("message")}
           className={inputClass}
         />
-        <p className="mt-1.5 text-xs leading-relaxed text-sumi/60">枚数や状態が分からなければ、空欄のままで構いません。</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-sumi/70">枚数や状態が分からなければ、空欄のままで構いません。</p>
       </div>
 
       <div>
         <p className={labelClass}>畳やお部屋の写真（任意・{PHOTO_LIMITS.count}枚まで）</p>
-        <p className="mb-3 text-xs leading-relaxed text-sumi/60">お部屋の全体と、気になる所の近くを撮った写真があると、お見積もりの話が早く進みます。</p>
+        <p className="mb-3 text-xs leading-relaxed text-sumi/70">お部屋の全体と、気になる所の近くを撮った写真があると、お見積もりの話が早く進みます。</p>
         <div className="flex flex-wrap items-center gap-3">
           {photos.map((photo, index) => (
             <span key={photo.url.slice(-40) + index} className="relative block h-20 w-20 overflow-hidden border border-border">
@@ -389,7 +389,7 @@ export default function ContactForm() {
       >
         {status === "sending" ? "送信しています" : "この内容で送る"}
       </button>
-      <p className="text-center text-xs leading-relaxed text-sumi/60">
+      <p className="text-center text-xs leading-relaxed text-sumi/70">
         <span className="inline-block">現地確認とお見積もりは無料です。</span>
         <span className="inline-block">見積もりのあとで、お断りいただいても構いません。</span>
       </p>

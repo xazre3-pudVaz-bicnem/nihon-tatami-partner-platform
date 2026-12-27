@@ -29,7 +29,7 @@ export default function TermsPage() {
               <p>{sec.p}</p>
             </div>
           ))}
-          <p className="text-xs text-sumi/40">最終更新日：2026年6月19日</p>
+          <p className="text-xs text-sumi/70">最終更新日：2026年6月19日</p>
         </div>
       </div>
     </>

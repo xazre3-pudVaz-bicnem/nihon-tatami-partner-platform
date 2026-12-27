@@ -49,7 +49,7 @@ export default function PartnerWorks() {
                       />
                       <span className="absolute left-0 top-0 bg-sumi text-white text-xs tracking-wider px-3 py-1.5">{label}</span>
                     </div>
-                    <figcaption className="mt-3 text-xs text-sumi/60 leading-relaxed">{photo.caption}</figcaption>
+                    <figcaption className="mt-3 text-xs text-sumi/70 leading-relaxed">{photo.caption}</figcaption>
                   </figure>
                 ))}
               </div>
