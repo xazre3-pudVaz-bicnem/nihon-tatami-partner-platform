@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { OPERATOR, OPERATOR_ADDRESS, SITE_EMAIL, SITE_NAME, SITE_TEL, SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
+import { OPERATOR, OPERATOR_ADDRESS, SITE_EMAIL, SITE_NAME, SITE_TEL } from "@/lib/site";
 import { GA_ID } from "@/lib/analytics";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
-export const metadata: Metadata = {
-  title: { absolute: `プライバシーポリシー | ${SITE_NAME}` },
+export const metadata: Metadata = buildMetadata({
+  title: `プライバシーポリシー | ${SITE_NAME}`,
   description: "葛飾畳店のプライバシーポリシーについてご確認いただけます。",
-  alternates: { canonical: `${SITE_URL}/privacy` },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
